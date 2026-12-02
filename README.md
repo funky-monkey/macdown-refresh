@@ -33,8 +33,6 @@ Download the latest `MacDown Refresh` zip from the [Releases](https://github.com
 
 ![Editor and live preview](assets/screenshot.png)
 
-![Preferences](assets/preferences.png)
-
 ## Themes
 
 Ten extra editor themes and ten matching preview styles, from light to dark, in four families: Sand, Sepia, Teal and Xmas. Each editor theme has a preview style with the same name. Choose the theme under **Preferences → Editor** and the preview style (CSS) under **Preferences → Rendering** for a matched pair.
