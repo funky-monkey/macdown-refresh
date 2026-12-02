@@ -126,6 +126,19 @@ NS_INLINE NSColor *MPGetInstallationIndicatorColor(BOOL installed)
 - (void)lookForShellUtility
 {
     __weak MPTerminalPreferencesViewController *weakSelf = self;
+    [self resolveShellUtilityPath:^(NSString *macdownPath) {
+        if ([[NSFileManager defaultManager] fileExistsAtPath:macdownPath])
+            weakSelf.shellUtilityURL = [NSURL fileURLWithPath:macdownPath];
+    }];
+}
+
+/**
+ * Resolves where the shell utility lives: <Homebrew prefix>/bin/macdown when
+ * Homebrew is present (/opt/homebrew on Apple Silicon), otherwise the default
+ * /usr/local/bin/macdown. Shared by lookup and install so they cannot disagree.
+ */
+- (void)resolveShellUtilityPath:(void (^)(NSString *path))completion
+{
     MPDetectHomebrewPrefixWithCompletionhandler(^(NSString *output) {
         NSString *macdownPath = MPCommandInstallationPath;
         if (output)
@@ -133,12 +146,11 @@ NS_INLINE NSColor *MPGetInstallationIndicatorColor(BOOL installed)
             NSCharacterSet *padding =
                 [NSCharacterSet whitespaceAndNewlineCharacterSet];
             NSString *prefix = [output stringByTrimmingCharactersInSet:padding];
-            macdownPath =
-                [prefix stringByAppendingPathComponent:@"bin/macdown"];
+            if (prefix.length)
+                macdownPath =
+                    [prefix stringByAppendingPathComponent:@"bin/macdown"];
         }
-
-        if ([[NSFileManager defaultManager] fileExistsAtPath:macdownPath])
-            weakSelf.shellUtilityURL = [NSURL fileURLWithPath:macdownPath];
+        completion(macdownPath);
     });
 }
 
@@ -150,14 +162,41 @@ NS_INLINE NSColor *MPGetInstallationIndicatorColor(BOOL installed)
         [sharedSupportURL URLByAppendingPathComponent:@"bin/macdown"].path;
 
     NSFileManager *fm = [NSFileManager defaultManager];
-    if ([fm fileExistsAtPath:utilityBundlePath])
+    if (![fm fileExistsAtPath:utilityBundlePath])
     {
-        BOOL ok = [fm createSymbolicLinkAtPath:MPCommandInstallationPath
-                           withDestinationPath:utilityBundlePath error:NULL];
-        if (ok)
-            [self lookForShellUtility];
-        // TODO: Handle install failure.
+        [self presentShellUtilityError:
+            NSLocalizedString(@"The command line tool was not found inside the application bundle.", @"Shell utility install error")];
+        return;
     }
+
+    __weak MPTerminalPreferencesViewController *weakSelf = self;
+    [self resolveShellUtilityPath:^(NSString *linkPath) {
+        NSError *error = nil;
+        NSString *dir = [linkPath stringByDeletingLastPathComponent];
+        [fm createDirectoryAtPath:dir withIntermediateDirectories:YES
+                       attributes:nil error:NULL];
+        // Replace a stale link (e.g. from a moved app) instead of failing.
+        [fm removeItemAtPath:linkPath error:NULL];
+        if ([fm createSymbolicLinkAtPath:linkPath
+                     withDestinationPath:utilityBundlePath error:&error])
+        {
+            [weakSelf lookForShellUtility];
+            return;
+        }
+        NSString *fmt = NSLocalizedString(@"Could not create %@: %@\n\nYou can install it manually in Terminal:\nsudo ln -sf \"%@\" \"%@\"", @"Shell utility install error");
+        [weakSelf presentShellUtilityError:
+            [NSString stringWithFormat:fmt, linkPath,
+                error.localizedDescription, utilityBundlePath, linkPath]];
+    }];
+}
+
+- (void)presentShellUtilityError:(NSString *)message
+{
+    NSAlert *alert = [[NSAlert alloc] init];
+    alert.alertStyle = NSAlertStyleWarning;
+    alert.messageText = NSLocalizedString(@"Unable to install the command line tool", @"Shell utility install error title");
+    alert.informativeText = message;
+    [alert runModal];
 }
 
 - (void)uninstallShellUtility
@@ -165,10 +204,11 @@ NS_INLINE NSColor *MPGetInstallationIndicatorColor(BOOL installed)
     NSURL *url = self.shellUtilityURL;
     if (!url)
         return;
-    BOOL ok = [[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
-    if (ok)
+    NSError *error = nil;
+    if ([[NSFileManager defaultManager] removeItemAtURL:url error:&error])
         self.shellUtilityURL = nil;
-    // TODO: Handle removal failure.
+    else
+        [self presentShellUtilityError:error.localizedDescription];
 }
 
 /**
