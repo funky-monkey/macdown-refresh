@@ -105,7 +105,6 @@ static void drawLineHighlight(NSRect lineRect, NSColor *lineHighlightColor) {
     borderPath.lineWidth = lineWidth;
     [borderPath stroke];
     [borderPath fill];
-    [NSGraphicsContext restoreGraphicsState];
 }
 
 /**
