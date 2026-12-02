@@ -3,6 +3,7 @@
 (function () {
 
   mermaid.mermaidAPI.initialize({
+    theme: 'forest',
     startOnLoad:false,
     flowchart:{
       htmlLabels: false,
