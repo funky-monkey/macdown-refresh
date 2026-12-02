@@ -4,6 +4,11 @@ A modernized continuation of [MacDown](https://github.com/MacDownApp/macdown), t
 
 **MacDown Refresh is a fork.** MacDown was created by [Tzu-ping Chung (@uranusjr)](https://github.com/uranusjr) and built by many contributors; the full history is kept here. See [CREDITS.md](CREDITS.md) for the original authors and a thank-you to everyone whose pull requests were merged.
 
+## What's new in 1.0.2
+
+- Markdown parsing fixes: fenced code and lists can start right after a paragraph line (like GitHub); lines like `[key]: value` are no longer dropped from fenced code (#1332, #1333, #1344)
+- Front-matter detection is on by default (#1361)
+
 ## What's new in 1.0.1
 
 - Builds and runs natively on Apple Silicon (universal binary) with Xcode 26 / macOS 26
