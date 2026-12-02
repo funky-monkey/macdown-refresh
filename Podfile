@@ -13,7 +13,7 @@ post_install do |installer|
   hoedown_dir = File.join(installer.sandbox.root.to_s, 'hoedown')
   patch_file = File.expand_path('Tools/patches/hoedown-gfm-fixes.patch', __dir__)
   system('chmod', '-R', 'u+w', hoedown_dir)
-  system("patch -N -s -p1 -d '#{hoedown_dir}' < '#{patch_file}'")
+  system("patch -N -s -r - -p1 -d '#{hoedown_dir}' < '#{patch_file}'")
   # Support both Intel and Apple Silicon architectures
   installer.pods_project.targets.each do |target|
     target.build_configurations.each do |config|
@@ -40,8 +40,4 @@ end
 
 target "MacDownTests" do
   pod 'PAPreferences', '~> 0.5'
-end
-
-target "macdown-cmd" do
-  pod 'GBCli', '~> 1.1'
 end

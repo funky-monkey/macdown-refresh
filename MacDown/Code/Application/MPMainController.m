@@ -108,6 +108,26 @@ NS_INLINE void treat()
         setEventHandler:self
             andSelector:@selector(openUrlSchemeAppleEvent:withReplyEvent:)
           forEventClass:kInternetEventClass andEventID:kAEGetURL];
+
+    // The command-line tool (macdown) writes pending files to the preferences
+    // suite and posts this notification, so they open even when the app is not
+    // (or cannot become) the active app. Also pick up anything written before
+    // this launch finished.
+    NSString *handoffName = [[NSBundle mainBundle].bundleIdentifier
+                             stringByAppendingString:@".handoff"];
+    [[NSDistributedNotificationCenter defaultCenter]
+        addObserver:self selector:@selector(handoffNotificationReceived:)
+               name:handoffName object:nil
+ suspensionBehavior:NSNotificationSuspensionBehaviorDeliverImmediately];
+    [self openPendingPipedContent];
+    [self openPendingFiles];
+}
+
+- (void)handoffNotificationReceived:(NSNotification *)notification
+{
+    [self openPendingPipedContent];
+    [self openPendingFiles];
+    [NSApp activateIgnoringOtherApps:YES];
 }
 
 // Open a file from a browser with url of the form :

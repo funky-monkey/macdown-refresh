@@ -88,7 +88,6 @@ All CocoaPods dependencies used in MacDown support Apple Silicon:
 - MASPreferences
 - Sparkle
 - PAPreferences
-- GBCli (macdown-cmd target)
 
 If you need to add new dependencies, ensure they support ARM64 architecture before adding to the Podfile.
 
