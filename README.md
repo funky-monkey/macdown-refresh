@@ -1,20 +1,22 @@
-# macdown-refresh
+# MacDown Refresh
 
 A modernized continuation of [MacDown](https://github.com/MacDownApp/macdown), the open source Markdown editor for macOS, released under the MIT License.
 
-**macdown-refresh is a fork.** MacDown was created by [Tzu-ping Chung (@uranusjr)](https://github.com/uranusjr) and built by many contributors; the full history is kept here. See [CREDITS.md](CREDITS.md) for the original authors and a thank-you to everyone whose pull requests were merged.
+**MacDown Refresh is a fork.** MacDown was created by [Tzu-ping Chung (@uranusjr)](https://github.com/uranusjr) and built by many contributors; the full history is kept here. See [CREDITS.md](CREDITS.md) for the original authors and a thank-you to everyone whose pull requests were merged.
 
 ## What's new in 1.0.1
 
 - Builds and runs natively on Apple Silicon (universal binary) with Xcode 26 / macOS 26
 - Launch-crash and clean-build fixes for modern Xcode
+- Modernized Preferences window: all five tabs are always visible (System Settings–style toolbar) and the Rendering pane layout no longer overlaps
+- The command-line tool installer now uses the Homebrew prefix, creates missing folders and reports errors instead of failing silently
 - Merged community pull requests (task-list continuation, zoom shortcuts, PDF margin fixes, Mermaid upgrade, Wavedrom, French localization, and more — see CREDITS.md)
 - New bundle ID (`nl.funky-monkey.macdown-refresh`), so it installs alongside the original MacDown. Settings are not migrated.
 - Automatic update checks are disabled; the original MacDown update feed is not used.
 
 ## Install
 
-Download the latest `macdown-refresh` zip from the [Releases](https://github.com/funky-monkey/macdown-refresh/releases) page, unzip, and drag the app to Applications. The build is not notarized: on first launch, right-click the app and choose Open.
+Download the latest `MacDown Refresh` zip from the [Releases](https://github.com/funky-monkey/macdown-refresh/releases) page, unzip, and drag the app to Applications. The build is not notarized: on first launch, right-click the app and choose Open.
 
 ## Screenshot
 
@@ -22,7 +24,7 @@ Download the latest `macdown-refresh` zip from the [Releases](https://github.com
 
 ## License
 
-macdown-refresh (like MacDown) is released under the terms of MIT License. You may find the content of the license [here](http://opensource.org/licenses/MIT), or inside the `LICENSE` directory.
+MacDown Refresh (like MacDown) is released under the terms of MIT License. You may find the content of the license [here](http://opensource.org/licenses/MIT), or inside the `LICENSE` directory.
 
 You may find full text of licenses about third-party components in the `LICENSE` directory, or the **About MacDown** panel in the application.
 

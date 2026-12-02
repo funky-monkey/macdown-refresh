@@ -9,7 +9,7 @@
 #import "version.h"
 
 // These should match the main bundle's values.
-static NSString * const kMPApplicationName = @"MacDown";
+static NSString * const kMPApplicationName = @"MacDown Refresh";
 
 #ifdef DEBUG
 static NSString * const kMPApplicationBundleIdentifier = @"nl.funky-monkey.macdown-refresh-debug";

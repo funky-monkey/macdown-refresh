@@ -1,6 +1,6 @@
 # Credits
 
-**macdown-refresh** is a continuation of [MacDown](https://github.com/MacDownApp/macdown),
+**MacDown Refresh** is a continuation of [MacDown](https://github.com/MacDownApp/macdown),
 created by **Tzu-ping Chung ([@uranusjr](https://github.com/uranusjr))** and released under the MIT License.
 All original work remains © 2014–2020 Tzu-ping Chung and the MacDown contributors; the full git history is preserved in this repository.
 
@@ -8,7 +8,7 @@ MacDown itself was inspired by [Mou](http://mouapp.com) by Chen Luo.
 
 ## Thank you
 
-Huge thanks to everyone whose pull requests were merged into macdown-refresh. Each merge keeps the original commits and authorship:
+Huge thanks to everyone whose pull requests were merged into MacDown Refresh. Each merge keeps the original commits and authorship:
 
 | PR | Author | Title |
 |----|--------|-------|

@@ -202,6 +202,9 @@ NS_INLINE void treat()
         typedef MASPreferencesWindowController WC;
         _preferencesWindowController =
             [[WC alloc] initWithViewControllers:vcs title:title];
+        if (@available(macOS 11.0, *))
+            _preferencesWindowController.window.toolbarStyle =
+                NSWindowToolbarStylePreference;
     }
     return _preferencesWindowController;
 }

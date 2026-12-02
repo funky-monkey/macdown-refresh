@@ -114,7 +114,7 @@
                         <binding destination="-2" name="enabled" keyPath="self.preferences.htmlSyntaxHighlighting" id="zSJ-H9-kjZ"/>
                     </connections>
                 </button>
-                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Qe1-sK-Yxe">
+                <button translatesAutoresizingMaskIntoConstraints="NO" id="Qe1-sK-Yxe">
                     <rect key="frame" x="247" y="221" width="69" height="18"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="check" title="Graphviz" bezelStyle="regularSquare" imagePosition="left" controlSize="small" state="on" inset="2" id="Lnj-HG-QHi">
@@ -126,7 +126,7 @@
                         <binding destination="-2" name="enabled" keyPath="self.preferences.htmlSyntaxHighlighting" id="9S7-QA-gUw"/>
                     </connections>
                 </button>
-                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="bWg-uC-6W8">
+                <button translatesAutoresizingMaskIntoConstraints="NO" id="bWg-uC-6W8">
                     <rect key="frame" x="318" y="221" width="68" height="18"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="check" title="Mermaid" bezelStyle="regularSquare" imagePosition="left" controlSize="small" state="on" inset="2" id="bda-Ft-ecb">
@@ -244,7 +244,7 @@
                         </connections>
                     </popUpButtonCell>
                 </popUpButton>
-                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="4bS-gG-kV7">
+                <button translatesAutoresizingMaskIntoConstraints="NO" id="4bS-gG-kV7">
                     <rect key="frame" x="389" y="221" width="78" height="18"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="check" title="Wavedrom" bezelStyle="regularSquare" imagePosition="left" controlSize="small" state="on" inset="2" id="uzd-PV-gnc">
@@ -258,12 +258,19 @@
                 </button>
             </subviews>
             <constraints>
+                <constraint firstItem="Qe1-sK-Yxe" firstAttribute="top" secondItem="ysT-Br-eSf" secondAttribute="bottom" constant="6" id="mdr-01-Qe1"/>
+                <constraint firstItem="Qe1-sK-Yxe" firstAttribute="leading" secondItem="ysT-Br-eSf" secondAttribute="leading" id="mdr-02-Qe1"/>
+                <constraint firstItem="bWg-uC-6W8" firstAttribute="leading" secondItem="Qe1-sK-Yxe" secondAttribute="trailing" constant="12" id="mdr-03-bWg"/>
+                <constraint firstItem="bWg-uC-6W8" firstAttribute="centerY" secondItem="Qe1-sK-Yxe" secondAttribute="centerY" id="mdr-04-bWg"/>
+                <constraint firstItem="4bS-gG-kV7" firstAttribute="leading" secondItem="bWg-uC-6W8" secondAttribute="trailing" constant="12" id="mdr-05-4bS"/>
+                <constraint firstItem="4bS-gG-kV7" firstAttribute="centerY" secondItem="Qe1-sK-Yxe" secondAttribute="centerY" id="mdr-06-4bS"/>
+                <constraint firstItem="Zna-RM-nBO" firstAttribute="top" secondItem="Wgm-Sy-7mr" secondAttribute="bottom" constant="14" id="mdr-07-Zna"/>
                 <constraint firstItem="lxX-Pm-dhn" firstAttribute="leading" secondItem="RCL-iK-kgx" secondAttribute="leading" id="0LF-WD-jr9"/>
                 <constraint firstItem="RCL-iK-kgx" firstAttribute="trailing" secondItem="5mI-gS-xH9" secondAttribute="trailing" id="2Au-ZO-sN1"/>
                 <constraint firstItem="ysT-Br-eSf" firstAttribute="trailing" secondItem="Zna-RM-nBO" secondAttribute="trailing" id="2Dv-QD-tU1"/>
                 <constraint firstItem="vVI-g8-EhH" firstAttribute="trailing" secondItem="Dd4-T9-cLi" secondAttribute="trailing" id="3CP-t8-TSZ"/>
                 <constraint firstItem="vVI-g8-EhH" firstAttribute="leading" secondItem="Zna-RM-nBO" secondAttribute="leading" id="3e9-8I-C7O"/>
-                <constraint firstItem="5mI-gS-xH9" firstAttribute="top" secondItem="ysT-Br-eSf" secondAttribute="bottom" constant="11" id="4eS-8i-EmI"/>
+                <constraint firstItem="5mI-gS-xH9" firstAttribute="top" secondItem="Qe1-sK-Yxe" secondAttribute="bottom" constant="11" id="4eS-8i-EmI"/>
                 <constraint firstItem="2I4-c8-jan" firstAttribute="leading" secondItem="M0W-YD-Ouk" secondAttribute="leading" id="8Mw-X4-Li9"/>
                 <constraint firstItem="u5h-MS-cR3" firstAttribute="trailing" secondItem="5mI-gS-xH9" secondAttribute="trailing" id="9cD-Rw-29O"/>
                 <constraint firstAttribute="trailing" secondItem="bih-Hu-dSj" secondAttribute="trailing" constant="20" id="9gU-rZ-Jh2"/>

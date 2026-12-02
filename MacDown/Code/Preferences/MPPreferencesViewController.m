@@ -15,7 +15,22 @@ NSString * const MPDidRequestPreviewRenderNotification =
 NSString * const MPDidRequestEditorSetupNotification =
     @"MPDidRequestEditorSetupNotificationName";
 
+// Wide enough that all preference tabs fit in the toolbar instead of
+// collapsing into the "»" overflow menu.
+static const CGFloat MPPreferencesMinimumWidth = 560.0;
+
 @implementation MPPreferencesViewController
+
+- (void)loadView
+{
+    [super loadView];
+    NSRect frame = self.view.frame;
+    // Fixed xib sizes predate larger modern controls: never clip a pane, grow
+    // it to the height its Auto Layout content needs.
+    frame.size.height = MAX(NSHeight(frame), self.view.fittingSize.height);
+    frame.size.width = MAX(NSWidth(frame), MPPreferencesMinimumWidth);
+    self.view.frame = frame;
+}
 
 - (id)init
 {
