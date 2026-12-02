@@ -2,7 +2,7 @@
 
 A modernized continuation of [MacDown](https://github.com/MacDownApp/macdown), the open source Markdown editor for macOS, released under the MIT License.
 
-**MacDown Refresh is a fork.** MacDown was created by [Tzu-ping Chung (@uranusjr)](https://github.com/uranusjr) and built by many contributors; the full history is kept here. See [CREDITS.md](CREDITS.md) for the original authors and a thank-you to everyone whose pull requests were merged.
+**MacDown Refresh is a fork**, maintained by [Sidney de Koning (@funky-monkey)](https://github.com/funky-monkey). MacDown was created by [Tzu-ping Chung (@uranusjr)](https://github.com/uranusjr) and built by many contributors; the full history is kept here. See [CREDITS.md](CREDITS.md) for the original authors and a thank-you to everyone whose pull requests were merged.
 
 ## What's new in 1.0.2
 
@@ -23,9 +23,11 @@ A modernized continuation of [MacDown](https://github.com/MacDownApp/macdown), t
 
 Download the latest `MacDown Refresh` zip from the [Releases](https://github.com/funky-monkey/macdown-refresh/releases) page, unzip, and drag the app to Applications. The build is not notarized: on first launch, right-click the app and choose Open.
 
-## Screenshot
+## Screenshots
 
-![screenshot](assets/screenshot.png)
+![Editor and live preview](assets/screenshot.png)
+
+![Preferences](assets/preferences.png)
 
 ## License
 

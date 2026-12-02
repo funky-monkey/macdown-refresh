@@ -4,6 +4,8 @@
 created by **Tzu-ping Chung ([@uranusjr](https://github.com/uranusjr))** and released under the MIT License.
 All original work remains © 2014–2020 Tzu-ping Chung and the MacDown contributors; the full git history is preserved in this repository.
 
+**MacDown Refresh** is maintained by **Sidney de Koning ([@funky-monkey](https://github.com/funky-monkey))**, who forked the project, merged the community pull requests and shipped the 1.0.x releases.
+
 MacDown itself was inspired by [Mou](http://mouapp.com) by Chen Luo.
 
 ## Thank you
@@ -51,6 +53,7 @@ Everyone who ever committed to MacDown (commit counts from the preserved history
 - XevilA (25)
 - Alexander Käßner (20)
 - Adam Wulf (17)
+- Sidney de Koning (10)
 - 西关 (8)
 - Jan Weiß (7)
 - Mowsh (6)
@@ -65,7 +68,6 @@ Everyone who ever committed to MacDown (commit counts from the preserved history
 - Damien Angelos (3)
 - Jack Weatherilt (3)
 - Miloš Radić (3)
-- Sidney de Koning (3)
 - Thomas Roth (3)
 - gowa (3)
 - Alexander Käßner (2)
