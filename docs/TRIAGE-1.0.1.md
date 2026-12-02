@@ -15,6 +15,17 @@ Source: the 528 open issues on [MacDownApp/macdown](https://github.com/MacDownAp
 
 These are expected to be resolved by the listed changes but were not individually re-tested against each report.
 
+## Fixed after 1.0.1 (unreleased)
+
+- **#1332** (line `[key: string]: string;` vanished from fenced code), **#1333** (fence right after a paragraph), **#1344** (list right after a line ending in a colon): fixed in the bundled hoedown parser via `Tools/patches/hoedown-gfm-fixes.patch`, applied automatically by `pod install`. Fenced code and lists may now interrupt a paragraph (like GitHub); ordered lists only when starting at `1.`.
+- **#1361**: front-matter detection is now on by default for new settings (it was off, which made front matter render as a paragraph plus title).
+- **#1317**: the Markdown preferences tab shows all settings again (verified in Korean); caused by the old cramped Preferences layout. The Korean translation of that pane is still incomplete.
+
+## Could not reproduce or verify
+
+- **#1386** (confusing save/revert dialog on quit): opening a file, and opening then editing it from another program, both quit with no dialog on macOS 26.
+- **#1373** (Move To… error), **#1330** (desktop switching with full-screen apps on multiple monitors): not reproduced; they need manual testing on the reporter's setup.
+
 ## Duplicate groups
 
 - **Hang / beachball when saving or closing**: #263, #608, #609, #636

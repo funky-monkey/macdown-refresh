@@ -1,0 +1,79 @@
+--- a/src/document.c	2026-12-02 18:34:48
++++ b/src/document.c	2026-12-02 18:34:48
+@@ -1659,6 +1659,23 @@
+ parse_htmlblock(hoedown_buffer *ob, hoedown_document *doc, uint8_t *data, size_t size, int do_render);
+ 
+ /* parse_blockquote • handles parsing of a regular paragraph */
++/* MacDown Refresh helpers */
++static int
++starts_with_one(const uint8_t *data, size_t size)
++{
++	size_t i = 0;
++	while (i < size && data[i] == ' ') i++;
++	return i + 1 < size && data[i] == '1' && !(data[i + 1] >= '0' && data[i + 1] <= '9');
++}
++
++static int
++is_fence_line(const uint8_t *data, size_t beg, size_t size)
++{
++	size_t e = beg;
++	while (e < size && data[e] != '\n' && data[e] != '\r') e++;
++	return is_codefence((uint8_t *)data + beg, e - beg, NULL, NULL) != 0;
++}
++
+ static size_t
+ parse_paragraph(hoedown_buffer *ob, hoedown_document *doc, uint8_t *data, size_t size)
+ {
+@@ -1684,6 +1701,18 @@
+ 			break;
+ 		}
+ 
++		/* MacDown Refresh: like GitHub, a fenced code block or a list may
++		 * start right after a paragraph line, without a blank line between.
++		 * Ordered lists only interrupt when they start at 1. */
++		if (i > 0 && (
++			((doc->ext_flags & HOEDOWN_EXT_FENCED_CODE) &&
++				is_codefence(data + i, size - i, NULL, NULL)) ||
++			prefix_uli(data + i, size - i) ||
++			(prefix_oli(data + i, size - i) && starts_with_one(data + i, size - i)))) {
++			end = i;
++			break;
++		}
++
+ 		i = end;
+ 	}
+ 
+@@ -2846,6 +2875,7 @@
+ 	size_t beg, end;
+ 
+ 	int footnotes_enabled;
++	int in_fence = 0;
+ 
+ 	text = hoedown_buffer_new(64);
+ 
+@@ -2871,10 +2901,14 @@
+ 	if (size >= 3 && memcmp(data, UTF8_BOM, 3) == 0)
+ 		beg += 3;
+ 
+-	while (beg < size) /* iterating over lines */
+-		if (footnotes_enabled && is_footnote(data, beg, size, &end, &doc->footnotes_found))
++	while (beg < size) { /* iterating over lines */
++		/* MacDown Refresh: lines inside fenced code are never references */
++		if ((doc->ext_flags & HOEDOWN_EXT_FENCED_CODE) && is_fence_line(data, beg, size))
++			in_fence = !in_fence;
++
++		if (!in_fence && footnotes_enabled && is_footnote(data, beg, size, &end, &doc->footnotes_found))
+ 			beg = end;
+-		else if (is_ref(data, beg, size, &end, doc->refs))
++		else if (!in_fence && is_ref(data, beg, size, &end, doc->refs))
+ 			beg = end;
+ 		else { /* skipping to the next line */
+ 			end = beg;
+@@ -2894,6 +2928,7 @@
+ 
+ 			beg = end;
+ 		}
++	}
+ 
+ 	/* pre-grow the output buffer to minimize allocations */
+ 	hoedown_buffer_grow(ob, text->size + (text->size >> 1));

@@ -8,6 +8,12 @@ project 'MacDown.xcodeproj'
 inhibit_all_warnings!
 
 post_install do |installer|
+  # Apply local fixes to hoedown (fences/lists interrupting paragraphs, no
+  # link references inside fenced code). Idempotent: -N skips if applied.
+  hoedown_dir = File.join(installer.sandbox.root.to_s, 'hoedown')
+  patch_file = File.expand_path('Tools/patches/hoedown-gfm-fixes.patch', __dir__)
+  system('chmod', '-R', 'u+w', hoedown_dir)
+  system("patch -N -s -p1 -d '#{hoedown_dir}' < '#{patch_file}'")
   # Support both Intel and Apple Silicon architectures
   installer.pods_project.targets.each do |target|
     target.build_configurations.each do |config|
