@@ -12,8 +12,11 @@ Huge thanks to everyone whose pull requests were merged into macdown-refresh. Ea
 
 | PR | Author | Title |
 |----|--------|-------|
+| [#929](https://github.com/MacDownApp/macdown/pull/929) | [@adamwulf](https://github.com/adamwulf) | Added a menu item and hotkey to immediately reexport the open document. |
 | [#986](https://github.com/MacDownApp/macdown/pull/986) | [@mixio](https://github.com/mixio) | Implemented insertion point placement when opening from a url scheme. Implemented insertion point line highlighting. |
 | [#1077](https://github.com/MacDownApp/macdown/pull/1077) | [@nezza](https://github.com/nezza) | Wavedrom support |
+| [#1121](https://github.com/MacDownApp/macdown/pull/1121) | [@rschiang](https://github.com/rschiang) | Implement automatic dark mode for dark editor background |
+| [#1165](https://github.com/MacDownApp/macdown/pull/1165) | [@Gowa2017](https://github.com/Gowa2017) | Solved issue 1156 and issue 1157 |
 | [#1175](https://github.com/MacDownApp/macdown/pull/1175) | [@rschiang](https://github.com/rschiang) | Fix incorrect split view divider location during initalization |
 | [#1176](https://github.com/MacDownApp/macdown/pull/1176) | [@rschiang](https://github.com/rschiang) | Defer copy, export, and print actions after render |
 | [#1245](https://github.com/MacDownApp/macdown/pull/1245) | Dependabot | Bump lodash from 4.17.20 to 4.17.21 in /Tools/GitHub-style-generator |
@@ -28,8 +31,10 @@ Huge thanks to everyone whose pull requests were merged into macdown-refresh. Ea
 | [#1321](https://github.com/MacDownApp/macdown/pull/1321) | [@muyexi](https://github.com/muyexi) | feat(MPPreferences): previewMode |
 | [#1325](https://github.com/MacDownApp/macdown/pull/1325) | [@lucy-jane](https://github.com/lucy-jane) | Updated some dependencies |
 | [#1355](https://github.com/MacDownApp/macdown/pull/1355) | [@fisher158163](https://github.com/fisher158163) | Updated the App icon |
+| [#1360](https://github.com/MacDownApp/macdown/pull/1360) | [@igorschlum](https://github.com/igorschlum) | Restore OpenRecent |
 | [#1363](https://github.com/MacDownApp/macdown/pull/1363) | [@2b3pro](https://github.com/2b3pro) | Fix PDF/print margins: respect Page Setup, remove double margins |
 | [#1364](https://github.com/MacDownApp/macdown/pull/1364) | [@ssstonebraker](https://github.com/ssstonebraker) | Add Cmd+/Cmd- keyboard shortcuts for zoom |
+| [#1376](https://github.com/MacDownApp/macdown/pull/1376) | [@keramzyt](https://github.com/keramzyt) | chore: modernize Ruby/CocoaPods build setup |
 | [#1377](https://github.com/MacDownApp/macdown/pull/1377) | [@mavliev](https://github.com/mavliev) | Build and run natively on Apple Silicon (Xcode 26 / macOS 26) |
 | [#1380](https://github.com/MacDownApp/macdown/pull/1380) | [@mvidigal](https://github.com/mvidigal) | Continue task list checkbox syntax on Enter |
 | [#1381](https://github.com/MacDownApp/macdown/pull/1381) | [@XevilA](https://github.com/XevilA) | Modify For New ERA  Apple Silicon |
@@ -45,22 +50,24 @@ Everyone who ever committed to MacDown (commit counts from the preserved history
 - Franklin Yu (36)
 - XevilA (25)
 - Alexander Käßner (20)
-- Adam Wulf (15)
+- Adam Wulf (17)
 - 西关 (8)
 - Jan Weiß (7)
 - Mowsh (6)
 - Richard Lee (6)
 - Aaron Brager (5)
 - John Muccigrosso (5)
+- Poren Chiang (5)
 - Amornchai Kanokpullwad (4)
 - Bruno Philipe (4)
 - Jean Jourdain (4)
-- Poren Chiang (4)
 - Aaron Raimist (3)
 - Damien Angelos (3)
 - Jack Weatherilt (3)
 - Miloš Radić (3)
+- Sidney de Koning (3)
 - Thomas Roth (3)
+- gowa (3)
 - Alexander Käßner (2)
 - Ali Rantakari (2)
 - Andre Mas (2)
@@ -68,9 +75,7 @@ Everyone who ever committed to MacDown (commit counts from the preserved history
 - Christian Tietze (2)
 - Matt Zanchelli (2)
 - Rémi Cattiau (2)
-- Sidney de Koning (2)
 - Sol Irvine (2)
-- gowa (2)
 - justin (2)
 - lucy-jane (2)
 - Aaryan Porwal (1)
@@ -89,6 +94,7 @@ Everyone who ever committed to MacDown (commit counts from the preserved history
 - Fabian Cañas (1)
 - Garrow Bedrossian (1)
 - Ian Shen (1)
+- Igor Schlumberger (1)
 - James Brooks (1)
 - James Magahern (1)
 - Jesús Bartús (1)
@@ -99,6 +105,7 @@ Everyone who ever committed to MacDown (commit counts from the preserved history
 - Keith Adler (1)
 - Kevin Salter (1)
 - Marc (1)
+- Marek G. (1)
 - Martin Delille (1)
 - Matt C. Wilson (1)
 - Name (1)
@@ -126,3 +133,16 @@ Everyone who ever committed to MacDown (commit counts from the preserved history
 - yangjian (1)
 - zitian (1)
 - 李玉 (1)
+
+## Also thank you (PRs not merged as-is)
+
+These pull requests were reviewed and not merged, either because they duplicate a PR that was merged or because they conflict too heavily with the current code. Their ideas and effort are appreciated, and the code remains available in the [upstream PRs](https://github.com/MacDownApp/macdown/pulls):
+
+- [#1391](https://github.com/MacDownApp/macdown/pull/1391) @lucasgunn, [#1234](https://github.com/MacDownApp/macdown/pull/1234) @gnattu: Apple Silicon builds (covered by #1377)
+- [#1379](https://github.com/MacDownApp/macdown/pull/1379) @robertobissanti: Sparkle modernization
+- [#1365](https://github.com/MacDownApp/macdown/pull/1365) @Wirtzer: Readdown / Markly
+- [#1216](https://github.com/MacDownApp/macdown/pull/1216) @adamwulf: second webview swap (flashing fixed by #1288)
+- [#1226](https://github.com/MacDownApp/macdown/pull/1226) @jsoref: spelling (renames persisted preference keys)
+- [#1151](https://github.com/MacDownApp/macdown/pull/1151) @kiontupper: scroll-sync-on-render option (xib conflicts)
+- [#944](https://github.com/MacDownApp/macdown/pull/944), [#942](https://github.com/MacDownApp/macdown/pull/942) @adamwulf, [#835](https://github.com/MacDownApp/macdown/pull/835) @DivineDominion, [#478](https://github.com/MacDownApp/macdown/pull/478) @tcper, [#239](https://github.com/MacDownApp/macdown/pull/239) @insidegui: older PRs that no longer apply
+- Dependabot dependency bumps for the legacy Ruby/Node tooling
