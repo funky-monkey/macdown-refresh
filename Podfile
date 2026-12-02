@@ -11,6 +11,7 @@ post_install do |installer|
   # Support both Intel and Apple Silicon architectures
   installer.pods_project.targets.each do |target|
     target.build_configurations.each do |config|
+      config.build_settings['MACOSX_DEPLOYMENT_TARGET'] = '11.0'
       # Ensure both x86_64 and arm64 are supported
       config.build_settings['ARCHS'] = '$(ARCHS_STANDARD)'
       config.build_settings['VALID_ARCHS'] = 'x86_64 arm64'
@@ -28,22 +29,13 @@ target "MacDown" do
   # Sparkle disabled: 1.18 is x86_64 only, 2.x requires macOS 10.13+
   # TODO: Update deployment target or add arm64-compatible Sparkle build
 
-  # Locked on 0.4.x until we drop 10.8.
-  pod 'PAPreferences', '~> 0.4'
+  pod 'PAPreferences', '~> 0.5'
 end
 
 target "MacDownTests" do
-  pod 'PAPreferences', '~> 0.4'
+  pod 'PAPreferences', '~> 0.5'
 end
 
 target "macdown-cmd" do
   pod 'GBCli', '~> 1.1'
-end
-
-post_install do |installer|
-  installer.pods_project.targets.each do |t|
-    t.build_configurations.each do |config|
-      config.build_settings['MACOSX_DEPLOYMENT_TARGET'] = '11.0'
-    end
-  end
 end
