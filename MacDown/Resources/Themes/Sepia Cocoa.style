@@ -1,0 +1,79 @@
+editor
+foreground: d5c1a7
+background: 291e17
+caret: cb884d
+
+editor-selection
+foreground: d5c1a7
+background: 4c3929
+
+H1
+foreground: da8a4e
+font-style: bold
+
+H2
+foreground: da8a4e
+font-style: bold
+
+H3
+foreground: da8a4e
+font-style: bold
+
+H4
+foreground: da8a4e
+font-style: bold
+
+H5
+foreground: da8a4e
+font-style: bold
+
+H6
+foreground: da8a4e
+font-style: bold
+
+EMPH
+foreground: de9773
+font-style: italic
+
+STRONG
+foreground: e5c36e
+font-style: bold
+
+HRULE
+foreground: 9a8e7e
+
+LIST_BULLET
+foreground: d48f7a
+
+LIST_ENUMERATOR
+foreground: d48f7a
+
+LINK
+foreground: d5b56b
+
+AUTO_LINK_URL
+foreground: d5b56b
+
+AUTO_LINK_EMAIL
+foreground: d5b56b
+
+REFERENCE
+foreground: d5b56b
+
+IMAGE
+foreground: d0b265
+
+CODE
+foreground: 9a8e7e
+
+VERBATIM
+foreground: 9a8e7e
+
+HTML_ENTITY
+foreground: cd9577
+
+COMMENT
+foreground: 9a8e7e
+
+BLOCKQUOTE
+foreground: d5b790
