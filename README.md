@@ -29,6 +29,18 @@ A modernized continuation of [MacDown](https://github.com/MacDownApp/macdown), t
 
 Download the latest `MacDown Refresh` zip from the [Releases](https://github.com/funky-monkey/macdown-refresh/releases) page, unzip, and drag the app to Applications. The build is not notarized: on first launch, right-click the app and choose Open.
 
+## Command line
+
+Install the `macdown` command under **Preferences → Terminal**, then:
+
+```
+macdown notes.md other.md      # open files
+cat notes.md | macdown         # open piped Markdown as a new document
+macdown --help
+```
+
+The tool is a small Swift program bundled inside the app (`macdown-cli/`).
+
 ## Screenshots
 
 ![Editor and live preview](assets/screenshot.png)
@@ -112,17 +124,8 @@ Refer to the official guides of Git and CocoaPods if you need more instructions.
     git submodule update
     bundle exec pod install
 
-## Discussion
+## Feedback
 
-[![Gitter](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/MacDownApp/macdown)
+Found a bug or have a suggestion? [Open an issue](https://github.com/funky-monkey/macdown-refresh/issues/new) — please search the existing issues first.
 
-Join our [Gitter channel](https://gitter.im/MacDownApp/macdown) if you have any problems with MacDown. Any suggestions are welcomed, too!
-
-You can also [file an issue directly](https://github.com/MacDownApp/macdown/issues/new) on GitHub if you prefer so. But please, **search first to make sure no-one has reported the same issue already** before opening one yourself. MacDown does not update in your computer immediately when we make changes, so something you experienced might be known, or even fixed in the development version.
-
-MacDown depends a lot on other open source projects, such as [Hoedown](https://github.com/hoedown/hoedown) for Markdown-to-HTML rendering, [Prism](http://prismjs.com) for syntax highlighting (in code blocks), and [PEG Markdown Highlight](https://github.com/ali-rantakari/peg-markdown-highlight) for editor highlighting. If you find problems when using those particular features, you can also consider reporting them directly to upstream projects as well as to MacDown’s issue tracker. I will do what I can if you report it here, but sometimes it can be more beneficial to interact with them directly.
-
-## Tipping
-
-If you find MacDown suitable for your needs, please consider [giving me a tip through PayPal](http://macdown.uranusjr.com/faq/#donation). Or, if you prefer to buy me a drink *personally* instead, just [send me a tweet](https://twitter.com/uranusjr) when you visit [Taipei, Taiwan](http://en.wikipedia.org/wiki/Taipei), where I live. I look forward to meeting you!
-
+MacDown Refresh builds on other open source projects, such as [Hoedown](https://github.com/hoedown/hoedown) for Markdown-to-HTML rendering, [Prism](http://prismjs.com) for syntax highlighting in code blocks, and [PEG Markdown Highlight](https://github.com/ali-rantakari/peg-markdown-highlight) for editor highlighting. Problems in those specific features may also belong in their own trackers. Issues in the original MacDown can be found at [MacDownApp/macdown](https://github.com/MacDownApp/macdown/issues).

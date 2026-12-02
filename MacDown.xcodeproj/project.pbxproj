@@ -89,6 +89,7 @@
 		607748522EB4BBBC00BAACE0 /* macdownIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 607748512EB4BBBC00BAACE0 /* macdownIcon.icon */; };
 		66008EAC4569ED2723B92DE0 /* AppBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F07454310354DCACD8DF7FD /* AppBundle.swift */; };
 		770BB49E962A302D0715A6A5 /* libPods-MacDown.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 42F926DD38559C7CEDB6E42F /* libPods-MacDown.a */; };
+		7B0F8FEB63AB005E1DE937D6 /* MPMarkdownParserTests.m in Sources */ = {isa = PBXBuildFile; fileRef = E3FAA342BACA14D82BE20828 /* MPMarkdownParserTests.m */; };
 		852D523C1E260A6400BA7162 /* MPTerminalPreferencesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 852D523A1E260A6400BA7162 /* MPTerminalPreferencesViewController.m */; };
 		85E24E5C1E5019C00056E696 /* MPToolbarController.m in Sources */ = {isa = PBXBuildFile; fileRef = 85E24E5B1E5019C00056E696 /* MPToolbarController.m */; };
 		9F36886F7B554E3817FF57BE /* Options.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6D299F9BAAA966DEC704278 /* Options.swift */; };
@@ -491,6 +492,7 @@
 		9837B441A197669D40431262 /* main.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		B6D299F9BAAA966DEC704278 /* Options.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Options.swift; sourceTree = "<group>"; };
 		BFC038DAF9B10CED53F9469A /* macdown */ = {isa = PBXFileReference; includeInIndex = 0; name = macdown; path = macdown; sourceTree = BUILT_PRODUCTS_DIR; };
+		E3FAA342BACA14D82BE20828 /* MPMarkdownParserTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = MPMarkdownParserTests.m; sourceTree = "<group>"; };
 		E70ECDD4241C933C00537A46 /* ru-RU */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ru-RU"; path = "Localization/ru-RU.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		E70ECDD5241C933C00537A46 /* ru-RU */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ru-RU"; path = "Localization/ru-RU.lproj/MainMenu.strings"; sourceTree = "<group>"; };
 		E70ECDD6241C933C00537A46 /* ru-RU */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ru-RU"; path = "Localization/ru-RU.lproj/MPMarkdownPreferencesViewController.strings"; sourceTree = "<group>"; };
@@ -843,6 +845,7 @@
 				1FFEB31819729F7C00B2254F /* MPAssetTests.m */,
 				1FFEB3261972DAB400B2254F /* MPHTMLTabularizeTests.m */,
 				1FCDCA371944F97800B1F966 /* Supporting Files */,
+				E3FAA342BACA14D82BE20828 /* MPMarkdownParserTests.m */,
 			);
 			path = MacDownTests;
 			sourceTree = "<group>";
@@ -1272,6 +1275,7 @@
 				1FFEB3271972DAB400B2254F /* MPHTMLTabularizeTests.m in Sources */,
 				1F25E1C31A50F4F10029371D /* MPColorTests.m in Sources */,
 				1FFF301D1948A5320009AF24 /* MPStringLookupTests.m in Sources */,
+				7B0F8FEB63AB005E1DE937D6 /* MPMarkdownParserTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1814,6 +1818,10 @@
 					"DEBUG=1",
 					"$(inherited)",
 				);
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Pods/hoedown/src",
+				);
 				INFOPLIST_FILE = "MacDownTests/MacDownTests-Info.plist";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1841,6 +1849,10 @@
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "MacDown/Code/MacDown-Prefix.pch";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Pods/hoedown/src",
+				);
 				INFOPLIST_FILE = "MacDownTests/MacDownTests-Info.plist";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
