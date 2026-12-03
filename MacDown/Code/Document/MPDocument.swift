@@ -352,6 +352,9 @@ class MPDocument: NSDocument, NSSplitViewDelegate, NSTextViewDelegate,
         // https://github.com/uranusjr/macdown/issues/236
         OperationQueue.main.addOperation {
             MainActor.assumeIsolated {
+                // The document may have been closed already (Objective-C ignored messages to the
+                // released outlets; Swift traps on them).
+                guard self.needsToUnregister else { return }
                 self.setupEditor(nil)
                 self.redrawDivider()
                 self.reloadFromLoadedString()

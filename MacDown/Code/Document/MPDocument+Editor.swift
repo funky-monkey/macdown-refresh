@@ -76,6 +76,12 @@ extension MPDocument {
     }
 
     func setupEditor(_ changedKey: String?) {
+        // This can run after the document was closed (it is queued from the nib load, and sent by
+        // preference changes). Objective-C ignored messages to the released outlets; Swift traps on
+        // them, so stop here when the document is gone.
+        guard needsToUnregister, editorContainer != nil, splitView != nil,
+              wordCountWidget != nil, editorPaddingBottom != nil else { return }
+
         highlighter?.deactivate()
 
         if changedKey == "windowAppearance" {
