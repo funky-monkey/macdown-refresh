@@ -1,0 +1,10 @@
+{
+  "ported": [
+    { "swift": "MacDown/Code/Extension/NSString+LineOffsets.swift", "removes": [] },
+    { "swift": "MacDown/Code/Extension/NSPasteboard+Types.swift", "removes": [] },
+    { "swift": "MacDown/Code/Extension/NSJSONSerialization+File.swift", "removes": [] },
+    { "swift": "MacDown/Code/Extension/NSColor+HTML.swift", "removes": [] },
+    { "swift": "MacDown/Code/Extension/NSObject+HTMLTabularize.swift", "removes": [] }
+  ],
+  "tests": [ "MacDownTests/MPSwiftPortTests.m" ]
+}

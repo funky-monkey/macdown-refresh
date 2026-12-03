@@ -139,6 +139,8 @@
 
 /* Begin PBXFileReference section */
 		0D0EC0DE9FEA22F962083921 /* Pods-MacDownTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MacDownTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-MacDownTests/Pods-MacDownTests.release.xcconfig"; sourceTree = "<group>"; };
+		0F85BC3B2E01B56F472AFF0B /* Utilities.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Utilities.h; sourceTree = "<group>"; };
+		14BA07F0E19E796C03F7A325 /* Preferences.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Preferences.h; sourceTree = "<group>"; };
 		19A8E231743B89D55E00A08B /* MPSwiftPortTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = MPSwiftPortTests.m; sourceTree = "<group>"; };
 		1A198D1BA59D710201DD3BC8 /* Pods-MacDown.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MacDown.debug.xcconfig"; path = "Pods/Target Support Files/Pods-MacDown/Pods-MacDown.debug.xcconfig"; sourceTree = "<group>"; };
 		1F002A21195B3DAE008B8D93 /* MPRenderer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MPRenderer.h; sourceTree = "<group>"; };
@@ -463,6 +465,7 @@
 		1FFEB32919737D6E00B2254F /* YAMLSerialization.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = YAMLSerialization.h; sourceTree = "<group>"; };
 		1FFEB32A19737D6E00B2254F /* YAMLSerialization.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = YAMLSerialization.m; sourceTree = "<group>"; };
 		1FFF301C1948A5320009AF24 /* MPStringLookupTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MPStringLookupTests.m; sourceTree = "<group>"; };
+		27818AD9D1E21EFDB071C082 /* Document.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Document.h; sourceTree = "<group>"; };
 		28A0D79E20C71A31000C6617 /* MPEditorView+LineHightlight.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MPEditorView+LineHightlight.h"; sourceTree = "<group>"; };
 		28B987B720C44D6500121D5A /* MPEditorView+LineHightlight.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "MPEditorView+LineHightlight.m"; sourceTree = "<group>"; };
 		3028039D1FD84EAB0055B0DA /* contribute.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; name = contribute.md; path = Resources/contribute.md; sourceTree = "<group>"; };
@@ -486,10 +489,13 @@
 		8CF31E3CD101E7F3F1C622FF /* NSColor+HTML.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "NSColor+HTML.swift"; sourceTree = "<group>"; };
 		905EF1A8196164CA00FC3CE9 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		9837B441A197669D40431262 /* main.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		A49B48BB0B53A5705160440C /* Rendering.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Rendering.h; sourceTree = "<group>"; };
 		B6D299F9BAAA966DEC704278 /* Options.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Options.swift; sourceTree = "<group>"; };
 		B8131D7262D14ECDE2F328AB /* MacDown-Bridging-Header.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "MacDown-Bridging-Header.h"; sourceTree = "<group>"; };
+		B83FB8BD8525BECFD081CDB7 /* MacDown-Bridging-Header.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "MacDown-Bridging-Header.h"; sourceTree = "<group>"; };
 		BFC038DAF9B10CED53F9469A /* macdown */ = {isa = PBXFileReference; includeInIndex = 0; name = macdown; path = macdown; sourceTree = BUILT_PRODUCTS_DIR; };
 		D9D51958FC83437731453177 /* NSString+LineOffsets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "NSString+LineOffsets.swift"; sourceTree = "<group>"; };
+		DD97D2DAFBCC8F3862BA0302 /* Views.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Views.h; sourceTree = "<group>"; };
 		E3FAA342BACA14D82BE20828 /* MPMarkdownParserTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = MPMarkdownParserTests.m; sourceTree = "<group>"; };
 		E70ECDD4241C933C00537A46 /* ru-RU */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ru-RU"; path = "Localization/ru-RU.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		E70ECDD5241C933C00537A46 /* ru-RU */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ru-RU"; path = "Localization/ru-RU.lproj/MainMenu.strings"; sourceTree = "<group>"; };
@@ -688,6 +694,7 @@
 				1FCD70FC1A20B9FD00C028B5 /* version */,
 				1F8A83561953453A00B6BF69 /* peg-markdown-highlight */,
 				1FFEB32819737D6E00B2254F /* YAML-framework */,
+				D512E07B42F4201FDFB5DEF6 /* Code */,
 			);
 			name = Dependency;
 			path = MacDown;
@@ -867,6 +874,19 @@
 			path = "Dependency/YAML-framework";
 			sourceTree = SOURCE_ROOT;
 		};
+		4003FEB7DC3C612E5255C31D /* Bridging */ = {
+			isa = PBXGroup;
+			children = (
+				27818AD9D1E21EFDB071C082 /* Document.h */,
+				14BA07F0E19E796C03F7A325 /* Preferences.h */,
+				A49B48BB0B53A5705160440C /* Rendering.h */,
+				0F85BC3B2E01B56F472AFF0B /* Utilities.h */,
+				DD97D2DAFBCC8F3862BA0302 /* Views.h */,
+			);
+			name = Bridging;
+			path = Bridging;
+			sourceTree = "<group>";
+		};
 		AC6D1A361B8B63012D598BC7 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
@@ -890,6 +910,16 @@
 			name = "macdown-cli";
 			path = "macdown-cli";
 			sourceTree = SOURCE_ROOT;
+		};
+		D512E07B42F4201FDFB5DEF6 /* Code */ = {
+			isa = PBXGroup;
+			children = (
+				B83FB8BD8525BECFD081CDB7 /* MacDown-Bridging-Header.h */,
+				4003FEB7DC3C612E5255C31D /* Bridging */,
+			);
+			name = Code;
+			path = Code;
+			sourceTree = "<group>";
 		};
 		E7A1BCB103ED156EC1C70CA7 /* OS X */ = {
 			isa = PBXGroup;

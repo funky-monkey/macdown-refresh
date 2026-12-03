@@ -7,3 +7,10 @@
 
 #import <HBHandlebars/HBHandlebars.h>
 #import <M13OrderedDictionary/M13OrderedDictionary.h>
+
+// One file per migration area, so parallel work does not collide.
+#import "Bridging/Utilities.h"
+#import "Bridging/Preferences.h"
+#import "Bridging/Views.h"
+#import "Bridging/Rendering.h"
+#import "Bridging/Document.h"
