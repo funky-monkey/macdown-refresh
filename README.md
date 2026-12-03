@@ -10,6 +10,7 @@ A modernized continuation of [MacDown](https://github.com/MacDownApp/macdown), t
 - The `macdown` command-line tool is rewritten in Swift and opens files even when the app is not frontmost
 - 10 new editor themes with matching preview styles: Sand, Sepia, Teal and Xmas
 - Fixed a crash when no editor theme is applied
+- The preview's over-scroll area now uses the preview theme's background instead of white
 - The About panel describes MacDown Refresh and credits the pull request authors
 
 ## What's new in 1.0.3

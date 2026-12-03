@@ -19,6 +19,36 @@ extension MPDocument {
         return preview?.mainFrame.frameView.documentView.enclosingScrollView
     }
 
+    /// Gives the preview's scroll view the background colour of the page, so the over-scroll
+    /// (rubber band) area matches the preview theme instead of showing the default white.
+    /// Called after every load, because a render or a theme change reloads the page.
+    func updatePreviewBackground() {
+        guard let preview, let scrollView = previewScrollView else { return }
+        // The theme usually styles <body>; fall back to <html> when the body is transparent.
+        let script = """
+            (function () {
+              function color(e) { return e ? window.getComputedStyle(e).backgroundColor : ''; }
+              var c = color(document.body);
+              if (!c || c === 'transparent' || c === 'rgba(0, 0, 0, 0)') c = color(document.documentElement);
+              return c;
+            })()
+            """
+        let css = preview.stringByEvaluatingJavaScript(from: script)
+        let color = NSColor.color(htmlName: css)
+        // Fully transparent means the page has no background of its own: the web view's white shows.
+        let background = (color?.alphaComponent ?? 0) > 0 ? color! : NSColor.white
+        scrollView.drawsBackground = true
+        scrollView.backgroundColor = background
+
+        // The web view itself paints white outside the page (the over-scroll area). Stop it from
+        // painting, and show the page colour from the view behind it instead.
+        preview.drawsBackground = false
+        if let container = preview.superview {
+            container.wantsLayer = true
+            container.layer?.backgroundColor = background.cgColor
+        }
+    }
+
     func setupEditor(_ changedKey: String?) {
         highlighter?.deactivate()
 

@@ -224,6 +224,8 @@ extension MPDocument {
 
         isPreviewReady = true
 
+        updatePreviewBackground()
+
         // Update word count
         if preferences.editorShowWordCount {
             updateWordCount()
