@@ -1,0 +1,14 @@
+{
+  "ported": [
+    {
+      "swift": "MacDown/Code/Document/MPRenderer.swift",
+      "removes": [
+        "MacDown/Code/Document/MPRenderer.h",
+        "MacDown/Code/Document/MPRenderer.m"
+      ]
+    }
+  ],
+  "tests": [
+    "MacDownTests/MPSwiftPortRenderingTests.m"
+  ]
+}
