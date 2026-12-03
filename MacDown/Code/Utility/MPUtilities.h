@@ -5,15 +5,18 @@
 //  Created by Tzu-ping Chung  on 8/06/2014.
 //  Copyright (c) 2014 Tzu-ping Chung . All rights reserved.
 //
+//  The functions are implemented in Swift (MPUtilities.swift) and exported with @_cdecl, which
+//  cannot export constants: those are static here (and plain lets on the Swift side).
+//
 
 #import <Foundation/Foundation.h>
 
-extern NSString * const kMPStylesDirectoryName;
-extern NSString * const kMPStyleFileExtension;
-extern NSString * const kMPThemesDirectoryName;
-extern NSString * const kMPThemeFileExtension;
-extern NSString * const kMPPlugInsDirectoryName;
-extern NSString * const kMPPlugInFileExtension;
+static NSString * const kMPStylesDirectoryName = @"Styles";
+static NSString * const kMPStyleFileExtension = @"css";
+static NSString * const kMPThemesDirectoryName = @"Themes";
+static NSString * const kMPThemeFileExtension = @"style";
+static NSString * const kMPPlugInsDirectoryName = @"PlugIns";
+static NSString * const kMPPlugInFileExtension = @"plugin";
 
 NSString *MPDataDirectory(NSString *relativePath);
 NSString *MPPathToDataFile(NSString *name, NSString *dirPath);
