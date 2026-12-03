@@ -310,7 +310,7 @@ MacDown handles RMarkdown and LaTeX through:
 ## Support
 
 For issues or feature requests:
-- GitHub: https://github.com/MacDownApp/macdown/issues
+- GitHub: https://github.com/funky-monkey/macdown-refresh/issues
 - Email: support@macdownapp.com
 
 ## License

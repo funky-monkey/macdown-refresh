@@ -1,6 +1,6 @@
-# Contributing to MacDown
+# Contributing to MacDown Refresh
 
-Thank you for your interest in contributing to MacDown! This document outlines our guidelines and processes for contributing.
+Thank you for your interest in contributing to MacDown Refresh! This document outlines our guidelines and processes for contributing.
 
 ## Getting Started
 
@@ -16,8 +16,8 @@ Thank you for your interest in contributing to MacDown! This document outlines o
 
 ```bash
 # Clone the repository
-git clone https://github.com/MacDownApp/macdown.git
-cd macdown
+git clone https://github.com/funky-monkey/macdown-refresh.git
+cd macdown-refresh
 
 # Install dependencies
 pod install
@@ -124,9 +124,9 @@ Exception: If a URL in a comment is too long, it can go over the limit. This hap
 
 * The commit hash in GitHub commit page’s URL can be shortened. The followings are all equivalent:
 
-    `https://github.com/uranusjr/macdown/commit/1612abb9dbd24113751958777a49cffc6767989c`
-    `https://github.com/uranusjr/macdown/commit/1612abb9dbd24`
-    `https://github.com/uranusjr/macdown/commit/1612abb`
+    `https://github.com/funky-monkey/macdown-refresh/commit/1612abb9dbd24113751958777a49cffc6767989c`
+    `https://github.com/funky-monkey/macdown-refresh/commit/1612abb9dbd24`
+    `https://github.com/funky-monkey/macdown-refresh/commit/1612abb`
 
 #### Code Blocks
 
@@ -197,7 +197,7 @@ Try to ensure that there’s a trailing newline in the end of a file. This is no
 
 ## Version Control
 
-MacDown uses Git for source control, and is hosted on GitHub.
+MacDown Refresh uses Git for source control, and is hosted on GitHub.
 
 ### Commit Messages
 
@@ -220,7 +220,7 @@ Please include:
 - **Steps to reproduce**: Exact steps to trigger the issue
 - **Expected vs. actual behavior**: What should happen vs. what actually happens
 - **Screenshots**: If UI-related
-- **Environment**: macOS version, MacDown version, Apple Silicon or Intel
+- **Environment**: macOS version, MacDown Refresh version, Apple Silicon or Intel
 - **For RMarkdown**: R version and relevant packages
 - **For LaTeX**: LaTeX distribution and version
 
@@ -360,8 +360,8 @@ Your PR must pass all checks before merging.
 
 ## License
 
-By contributing to MacDown, you agree that your contributions will be licensed under the same license as the project.
+By contributing to MacDown Refresh, you agree that your contributions will be licensed under the same license as the project.
 
 ---
 
-This style guide is maintained by the MacDown team. Please feel free to ask questions or suggest improvements!
+This style guide is maintained by the MacDown Refresh team. Please feel free to ask questions or suggest improvements!
