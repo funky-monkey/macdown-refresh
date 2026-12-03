@@ -7,7 +7,7 @@
 //
 
 #import <XCTest/XCTest.h>
-#import "MPPreferences.h"
+#import "MacDown-Swift.h"
 
 @interface MPPreferencesTests : XCTestCase
 @property MPPreferences *preferences;

@@ -2,7 +2,6 @@
 #import "MacDown-Swift.h"
 #import "MPRMarkdownRenderer.h"
 #import "MPLaTeXRenderer.h"
-#import "MPRenderer.h"
 
 @implementation MPDocument (FileTypeSupport)
 

@@ -57,3 +57,23 @@ xcodebuild -workspace MacDown.xcworkspace -scheme MacDown -configuration Debug -
 ```
 
 Work only inside your own git worktree. Do not launch the GUI app, do not `pkill` it, do not push.
+
+## Status
+
+Ported to Swift: the editor views and toolbar, the preference classes, the renderer, `MPDocument` and
+`MPMainController`, the utilities, and the command-line tool (`macdown-cli`).
+
+Still Objective-C on purpose:
+- `main.m` (a one-line `NSApplicationMain`), `MPGlobals.h` (constants), `hoedown_html_patch.{h,c}` (C glue
+  for hoedown), `DOMNode+Text` (a WebKit DOM category; exporting it from Swift breaks the test target,
+  which does not link WebKit), `WebView+WebViewPrivateHeaders.h`.
+- Slim headers kept for Objective-C callers of Swift `@_cdecl` functions: `MPUtilities.h`,
+  `MPAsset.h`, `MPHomebrewSubprocessController.h`. Do not import them into the bridging headers:
+  Swift would see the same names twice.
+- Dead code that is not in any target and has no tests: `MPRMarkdownRenderer`, `MPRMarkdownParser`,
+  `MPLaTeXRenderer`, `MPLaTeXParser`, `MPLaTeXCompiler`, `MPRCodeExecutor`, `MPDocument+FileTypeSupport`.
+
+Lessons from the first parallel port: after merging branches, run `Tools/swift_wire.sh` and expect a round of
+API-name mismatches between areas (a Swift port exposes the names the old Objective-C selectors imported as,
+but callers written earlier may use another spelling). Also run the full test suite with an isolated
+`PRODUCT_BUNDLE_IDENTIFIER`, because the test host shares one defaults domain.

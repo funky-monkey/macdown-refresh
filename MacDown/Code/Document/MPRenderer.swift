@@ -200,7 +200,7 @@ private enum MPPrismLanguages {
         var languages: [String: Any] = [:]
         if let url = bundle.url(forResource: "components", withExtension: "js", subdirectory: "Prism"),
            let code = try? String(contentsOf: url, encoding: .utf8),
-           let comp = MPGetObjectFromJavaScript(code, "components") as? [String: Any],
+           let comp = MPGetObjectFromJavaScript(code as NSString?, "components") as? [String: Any],
            let map = comp["languages"] as? [String: Any] {
             languages = map
         }
@@ -279,8 +279,8 @@ final class MPRenderer: NSObject, @unchecked Sendable {
     // MARK: Assets
 
     private var baseStylesheets: [MPAsset] {
-        guard let path = MPStylePathForName(delegate?.rendererStyleName(self)) else { return [] }
-        return [MPStyleSheet.css(with: URL(fileURLWithPath: path))]
+        guard let path = MPStylePathForName(delegate?.rendererStyleName(self) as NSString?) else { return [] }
+        return [MPStyleSheet.css(with: URL(fileURLWithPath: path as String))]
     }
 
     private var codeBlockAccessory: MPCodeBlockAccessoryType {
@@ -289,7 +289,7 @@ final class MPRenderer: NSObject, @unchecked Sendable {
 
     private var prismStylesheets: [MPAsset] {
         let name = delegate?.rendererHighlightingThemeName(self)
-        var stylesheets: [MPAsset] = [MPStyleSheet.css(with: MPHighlightingThemeURLForName(name))]
+        var stylesheets: [MPAsset] = [MPStyleSheet.css(with: MPHighlightingThemeURLForName(name as NSString?) as URL?)]
 
         if rendererFlags & htmlBlockcodeLineNumbers != 0 {
             stylesheets.append(MPStyleSheet.css(with: prismPluginURL("line-numbers", "css")))
@@ -323,7 +323,7 @@ final class MPRenderer: NSObject, @unchecked Sendable {
         let url = URL(string: mathJaxCDN)
         let config = MPEmbeddedScript(
             url: Bundle.main.url(forResource: "init", withExtension: "js", subdirectory: "MathJax"),
-            andType: kMPMathJaxConfigType)!
+            andType: kMPMathJaxConfigType)
         return [config, MPScript.javaScript(with: url)]
     }
 
@@ -433,9 +433,9 @@ final class MPRenderer: NSObject, @unchecked Sendable {
         var markdown = (markdown ?? "") as NSString
         var frontMatter: Any?
         if hasFrontMatter {
-            var offset = 0
+            var offset: UInt = 0
             frontMatter = markdown.frontMatter(&offset)
-            markdown = markdown.substring(from: offset) as NSString
+            markdown = markdown.substring(from: Int(offset)) as NSString
         }
         let htmlRenderer = createHTMLRenderer()
         var tocRenderer: UnsafeMutablePointer<hoedown_renderer>?

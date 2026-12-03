@@ -54,9 +54,9 @@ extension MPDocument {
 
             let themeName = preferences.editorStyleName as String?
             if let themeName, !themeName.isEmpty {
-                let path = MPThemePathForName(themeName)
+                let path = MPThemePathForName(themeName as NSString)
                 let themeString = MPReadFileOfPath(path)
-                highlighter?.applyStyles(fromStylesheet: themeString) { errorMessages in
+                highlighter?.applyStyles(fromStylesheet: themeString as String) { errorMessages in
                     MainActor.assumeIsolated {
                         self.preferences.editorStyleName = nil
                     }
@@ -69,7 +69,11 @@ extension MPDocument {
             editor.updateLineHighlightColor()
 
             if #available(macOS 10.14, *) {
-                if editor.backgroundColor.brightnessComponent > 0.5 {
+                // Behaviour fix: with no theme applied the background is NSColor.clear, a gray-space
+                // colour on which `brightnessComponent` raises. Read it in sRGB, and treat a missing
+                // or transparent background like a light one (system appearance).
+                let background = editor.backgroundColor.usingColorSpace(.sRGB)
+                if background == nil || background!.alphaComponent == 0 || background!.brightnessComponent > 0.5 {
                     // Users with light background coheres to system default
                     windowForSheet?.appearance = nil
                 } else {
@@ -96,7 +100,7 @@ extension MPDocument {
 
         if changedKey == nil || changedKey == "editorScrollsPastEnd" {
             editor.scrollsPastEnd = preferences.editorScrollsPastEnd
-            var contentRect = editor.contentRect()
+            var contentRect = editor.contentRect
             if let minSize = editor.enclosingScrollView?.contentSize {
                 if contentRect.size.height < minSize.height {
                     contentRect.size.height = minSize.height

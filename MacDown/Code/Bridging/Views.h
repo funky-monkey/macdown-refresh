@@ -7,6 +7,4 @@
 
 #import <Cocoa/Cocoa.h>
 
-#import "NSString+Lookup.h"     // NSTextView+Autocomplete.swift
-#import "MPUtilities.h"         // NSTextView+Autocomplete.swift (MPGetDataMap)
-#import "MPDocument.h"          // MPToolbarController.swift
+// #import "MPUtilities.h"         // NSTextView+Autocomplete.swift (MPGetDataMap)

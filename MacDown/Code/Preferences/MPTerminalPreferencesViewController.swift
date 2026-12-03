@@ -101,10 +101,10 @@ class MPTerminalPreferencesViewController: MPPreferencesViewController, @MainAct
     private func resolveShellUtilityPath(_ completion: @escaping (String) -> Void) {
         // The Homebrew handler is called from a notification observed on the main thread.
         nonisolated(unsafe) let completion = completion
-        MPDetectHomebrewPrefixWithCompletionhandler { output in
+        MPDetectHomebrewPrefix { output in
             var macdownPath = MPCommandInstallationPath
             if let output {
-                let prefix = output.trimmingCharacters(in: .whitespacesAndNewlines)
+                let prefix = (output as String).trimmingCharacters(in: .whitespacesAndNewlines)
                 if !prefix.isEmpty {
                     macdownPath = (prefix as NSString).appendingPathComponent("bin/macdown")
                 }

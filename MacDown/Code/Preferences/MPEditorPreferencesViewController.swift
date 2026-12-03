@@ -49,8 +49,8 @@ class MPEditorPreferencesViewController: MPPreferencesViewController, @MainActor
         themeSelect?.removeAllItems()
 
         let itemTitles = (MPListEntriesForDirectory(
-            kMPThemesDirectoryName,
-            MPFileNameHasExtensionProcessor(kMPThemeFileExtension)
+            kMPThemesDirectoryName as NSString,
+            MPFileNameHasExtensionProcessor(kMPThemeFileExtension as NSString)
         ) as? [String]) ?? []
 
         themeSelect?.addItem(withTitle: "")
@@ -107,8 +107,8 @@ class MPEditorPreferencesViewController: MPPreferencesViewController, @MainActor
     @IBAction func invokeStylesheetFunction(_ sender: NSSegmentedControl) {
         switch sender.selectedSegment {
         case 0:     // Reveal
-            let dirPath = MPDataDirectory(kMPThemesDirectoryName)
-            let url = URL(fileURLWithPath: dirPath ?? "")
+            let dirPath = MPDataDirectory(kMPThemesDirectoryName as NSString)
+            let url = URL(fileURLWithPath: (dirPath as String?) ?? "")
             NSWorkspace.shared.activateFileViewerSelecting([url])
         case 1:     // Reload
             loadThemes()

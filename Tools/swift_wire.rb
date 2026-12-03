@@ -105,7 +105,7 @@ Dir['MacDown/Code/**/*.{m,h}', 'MacDownTests/*.{m,h}'].sort.each do |path|
   original = text.dup
   is_bridging = path.include?('Bridging')
   removed_headers.uniq.each do |h|
-    pattern = /^[ \t]*#import\s+["<][^">]*#{Regexp.escape(h)}[">][ \t]*\n/
+    pattern = /^[ \t]*#import\s+["<][^">]*#{Regexp.escape(h)}[">][^\n]*\n/
     next unless text =~ pattern
     if path.end_with?('.h') && !is_bridging
       unresolved << "#{path} imports #{h}"

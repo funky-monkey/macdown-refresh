@@ -15,7 +15,6 @@
 #if __has_include("MPPreferences.h")
 #endif
 #import <MASPreferences/MASPreferencesViewController.h>
-#import "NSUserDefaults+Suite.h"
 
 @interface MPSwiftPortPreferencesTests : XCTestCase
 @end

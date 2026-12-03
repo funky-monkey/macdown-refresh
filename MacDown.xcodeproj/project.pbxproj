@@ -7,18 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		04938C39A5DABCF886C7BAE3 /* NSDocumentController+Document.swift in Sources */ = {isa = PBXBuildFile; fileRef = F58745146B96CBF5506B9C63 /* NSDocumentController+Document.swift */; };
+		0FFAE57AFE5013CB55D9B986 /* MPDocument+Delegates.swift in Sources */ = {isa = PBXBuildFile; fileRef = E43A9FD4FF76C123A3667B16 /* MPDocument+Delegates.swift */; };
+		12A8F2E60DC978EA2A542974 /* MPSwiftPortPreferencesTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 23C045683145ECF4316201F3 /* MPSwiftPortPreferencesTests.m */; };
 		1A6FAA8EF227C4D022F8B4B9 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4D815743D22B6D8B27320ED3 /* Cocoa.framework */; };
+		1B86EC41CEABC8E2B279427F /* MPGeneralPreferencesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01DC049B0182907C6376B863 /* MPGeneralPreferencesViewController.swift */; };
 		1E55EB6757BED38971950079 /* macdown in Copy Command Line Utility */ = {isa = PBXBuildFile; fileRef = BFC038DAF9B10CED53F9469A /* macdown */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		1F002A23195B3DAE008B8D93 /* MPRenderer.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F002A22195B3DAE008B8D93 /* MPRenderer.m */; };
-		1F0D9D65194AC7CF008E1856 /* NSString+Lookup.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F0D9D5F194AC7CF008E1856 /* NSString+Lookup.m */; };
-		1F0D9D66194AC7CF008E1856 /* NSTextView+Autocomplete.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F0D9D61194AC7CF008E1856 /* NSTextView+Autocomplete.m */; };
-		1F0D9D67194AC7CF008E1856 /* MPUtilities.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F0D9D64194AC7CF008E1856 /* MPUtilities.m */; };
-		1F0D9D76194AC7F7008E1856 /* MPEditorPreferencesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F0D9D6A194AC7F7008E1856 /* MPEditorPreferencesViewController.m */; };
-		1F0D9D78194AC7F7008E1856 /* MPHtmlPreferencesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F0D9D6D194AC7F7008E1856 /* MPHtmlPreferencesViewController.m */; };
-		1F0D9D7A194AC7F7008E1856 /* MPMarkdownPreferencesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F0D9D70194AC7F7008E1856 /* MPMarkdownPreferencesViewController.m */; };
-		1F0D9D7C194AC7F7008E1856 /* MPPreferences.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F0D9D73194AC7F7008E1856 /* MPPreferences.m */; };
-		1F0D9D7D194AC7F7008E1856 /* MPPreferencesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F0D9D75194AC7F7008E1856 /* MPPreferencesViewController.m */; };
-		1F0D9D93194AC852008E1856 /* MPDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F0D9D92194AC852008E1856 /* MPDocument.m */; };
 		1F0D9DAA194AC8CB008E1856 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 1F0D9DA6194AC8CB008E1856 /* Credits.rtf */; };
 		1F0D9DAB194AC8CB008E1856 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 1F0D9DA8194AC8CB008E1856 /* InfoPlist.strings */; };
 		1F0D9DAD194AC8EF008E1856 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1F0D9DAC194AC8EF008E1856 /* Images.xcassets */; };
@@ -29,41 +23,31 @@
 		1F0D9DB3194AC9EE008E1856 /* MPMarkdownPreferencesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1F0D9D89194AC83C008E1856 /* MPMarkdownPreferencesViewController.xib */; };
 		1F0D9DB4194AC9EE008E1856 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1F0D9D81194AC83C008E1856 /* MainMenu.xib */; };
 		1F0F3BFC195F75F200FC0B3B /* MathJax in Resources */ = {isa = PBXBuildFile; fileRef = 1F0F3BFB195F75F200FC0B3B /* MathJax */; };
-		1F23A92119928E650052DB78 /* MPMathJaxListener.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F23A92019928E650052DB78 /* MPMathJaxListener.m */; };
 		1F25E1C31A50F4F10029371D /* MPColorTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F25E1C21A50F4F10029371D /* MPColorTests.m */; };
-		1F2649B01A7406DB00EF6AF3 /* NSDocumentController+Document.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F2649AF1A7406DB00EF6AF3 /* NSDocumentController+Document.m */; };
 		1F27896B1973BEB100EE696A /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 1F2789691973BEB100EE696A /* Localizable.strings */; };
 		1F3386E61A6B999600FC88C4 /* DOMNode+Text.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F3386E51A6B999600FC88C4 /* DOMNode+Text.m */; };
-		1F33F2A11A3B4B660001C849 /* MPDocumentSplitView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F33F2A01A3B4B660001C849 /* MPDocumentSplitView.m */; };
 		1F3619E61F36DA0F00EDA15A /* MPTerminalPreferencesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1F3619E81F36DA0F00EDA15A /* MPTerminalPreferencesViewController.xib */; };
-		1F396E6619B0EA17000D3EFC /* MPEditorView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F396E6519B0EA17000D3EFC /* MPEditorView.m */; };
 		1F3A47521953E84700293259 /* help.md in Resources */ = {isa = PBXBuildFile; fileRef = 1F3A47511953E84700293259 /* help.md */; };
 		1F3FC8AA1C85AE9F000965E1 /* MacDown.sdef in Resources */ = {isa = PBXBuildFile; fileRef = 1F3FC8A91C85AE9F000965E1 /* MacDown.sdef */; };
 		1F41FF7B1C8EEE9200FD9886 /* Templates in Resources */ = {isa = PBXBuildFile; fileRef = 1F41FF7A1C8EEE9200FD9886 /* Templates */; };
 		1F4C8E9A194AE0B9004BF82E /* MarkdownDocument.icns in Resources */ = {isa = PBXBuildFile; fileRef = 1F4C8E99194AE0B9004BF82E /* MarkdownDocument.icns */; };
+		1F51C2FB0E8BBA3CEDB1F71B /* MPDocument+Actions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30D928EC56295BA444495B36 /* MPDocument+Actions.swift */; };
 		1F51C9A5194565050015A96F /* MPPreferencesTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 1FCDCA311944F96E00B1F966 /* MPPreferencesTests.m */; };
 		1F59491B1AB57C78007394CB /* syntax_highlighting.json in Resources */ = {isa = PBXBuildFile; fileRef = 1F59491A1AB57C78007394CB /* syntax_highlighting.json */; };
-		1F5A37101C868EC0006E63E7 /* MPPlugIn.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F5A370F1C868EC0006E63E7 /* MPPlugIn.m */; };
-		1F5A37141C869C81006E63E7 /* MPPlugInController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F5A37131C869C81006E63E7 /* MPPlugInController.m */; };
-		1F64CCC9195F5AB900CE619A /* MPAsset.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F64CCC8195F5AB900CE619A /* MPAsset.m */; };
-		1F847BC61DCC9DB600A47385 /* NSUserDefaults+Suite.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F847BC51DCC9DB600A47385 /* NSUserDefaults+Suite.m */; };
 		1F8A82D919533E9300B6BF69 /* Prism in Resources */ = {isa = PBXBuildFile; fileRef = 1F8A82D819533E9300B6BF69 /* Prism */; };
 		1F8A835D1953454F00B6BF69 /* HGMarkdownHighlighter.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F8A83581953454F00B6BF69 /* HGMarkdownHighlighter.m */; };
 		1F8A835E1953454F00B6BF69 /* HGMarkdownHighlightingStyle.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F8A835A1953454F00B6BF69 /* HGMarkdownHighlightingStyle.m */; };
 		1F8A83621953461800B6BF69 /* pmh_parser.c in Sources */ = {isa = PBXBuildFile; fileRef = 1F8A83611953461800B6BF69 /* pmh_parser.c */; settings = {COMPILER_FLAGS = "-Wno-conversion"; }; };
 		1F8A8364195346B200B6BF69 /* pmh_styleparser.c in Sources */ = {isa = PBXBuildFile; fileRef = 1F8A8363195346B200B6BF69 /* pmh_styleparser.c */; settings = {COMPILER_FLAGS = "-Wno-conversion"; }; };
-		1F96BD801E584A03005E0456 /* MPHomebrewSubprocessController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F96BD7F1E584A03005E0456 /* MPHomebrewSubprocessController.m */; };
-		1F9A14EC194EEE9900D1C6A9 /* MPExportPanelAccessoryViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F9A14E9194EEE9900D1C6A9 /* MPExportPanelAccessoryViewController.m */; };
-		1F9A14ED194EEE9900D1C6A9 /* MPMainController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F9A14EB194EEE9900D1C6A9 /* MPMainController.m */; };
 		1F9A14EF194EEEDD00D1C6A9 /* Styles in Resources */ = {isa = PBXBuildFile; fileRef = 1F9A14EE194EEEDD00D1C6A9 /* Styles */; };
 		1F9A14F4194EF6A600D1C6A9 /* Themes in Resources */ = {isa = PBXBuildFile; fileRef = 1F9A14F3194EF6A600D1C6A9 /* Themes */; };
 		1FA6CDB91952D2CD008D5CA0 /* dsa_pub.pem in Resources */ = {isa = PBXBuildFile; fileRef = 1FA6CDB81952D2CD008D5CA0 /* dsa_pub.pem */; };
 		1FA6DE251941CC9E000409FB /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1FA6DE241941CC9E000409FB /* Cocoa.framework */; };
 		1FA6DE481941CC9E000409FB /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1FA6DE241941CC9E000409FB /* Cocoa.framework */; };
 		1FB3C0241E5061A2002AEB6A /* MPExportPanelAccessoryViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1FB3C0221E5061A2002AEB6A /* MPExportPanelAccessoryViewController.xib */; };
+		1FB5652313743057BC6AA197 /* NSString+Lookup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 446D6D5BF405B8B835175D33 /* NSString+Lookup.swift */; };
 		1FBBD4CB194CA36500BB3C88 /* hoedown_html_patch.c in Sources */ = {isa = PBXBuildFile; fileRef = 1FBBD4CA194CA36500BB3C88 /* hoedown_html_patch.c */; };
 		1FBDFE9C196170FE00BEEA70 /* Extensions in Resources */ = {isa = PBXBuildFile; fileRef = 1FBDFE9B196170FE00BEEA70 /* Extensions */; };
-		1FBDFEA11962A25A00BEEA70 /* MPGeneralPreferencesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1FBDFE9F1962A25A00BEEA70 /* MPGeneralPreferencesViewController.m */; };
 		1FBDFEA51962A27300BEEA70 /* MPGeneralPreferencesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1FBDFEA31962A27300BEEA70 /* MPGeneralPreferencesViewController.xib */; };
 		1FC29F5C1944FC2600D616C7 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1FC29F5B1944FC2600D616C7 /* XCTest.framework */; };
 		1FC29F5E1944FC4F00D616C7 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 1FCDCA321944F96E00B1F966 /* InfoPlist.strings */; };
@@ -79,23 +63,48 @@
 		1FFEB32B19737D6E00B2254F /* YAMLSerialization.m in Sources */ = {isa = PBXBuildFile; fileRef = 1FFEB32A19737D6E00B2254F /* YAMLSerialization.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc -Wno-unused-variable"; }; };
 		1FFF301D1948A5320009AF24 /* MPStringLookupTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 1FFF301C1948A5320009AF24 /* MPStringLookupTests.m */; };
 		210FE48651AB2493CF243494 /* NSColor+HTML.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CF31E3CD101E7F3F1C622FF /* NSColor+HTML.swift */; };
-		28B987BA20C494A900121D5A /* MPEditorView+LineHightlight.m in Sources */ = {isa = PBXBuildFile; fileRef = 28B987B720C44D6500121D5A /* MPEditorView+LineHightlight.m */; };
+		28F60C590B14BC7B288CDD8C /* MPPreferencesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 966B20734BF803B257491A42 /* MPPreferencesViewController.swift */; };
+		29CFDCCD1F82905CA432B083 /* MPMathJaxListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4F37026F627C5E258C2CBC9 /* MPMathJaxListener.swift */; };
 		3028039E1FD84EAC0055B0DA /* contribute.md in Resources */ = {isa = PBXBuildFile; fileRef = 3028039D1FD84EAB0055B0DA /* contribute.md */; };
+		3442FB794A5D5CED4ED64AA6 /* MPUtilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E77B632384DEE525BCC800D /* MPUtilities.swift */; };
+		370D585B5762A55BD981DB5F /* MPDocumentSplitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A18CC32B16A956208F44B19 /* MPDocumentSplitView.swift */; };
+		43D63ACB324BD6A3AE72801B /* MPEditorPreferencesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9036E74637172F2B7FA432A /* MPEditorPreferencesViewController.swift */; };
+		46B83C049CE02E67D4EA707E /* MPEditorView+LineHightlight.swift in Sources */ = {isa = PBXBuildFile; fileRef = 892ADFFFCF9A19EC8D5F4A0B /* MPEditorView+LineHightlight.swift */; };
 		475A3189992722EAA356B80C /* NSObject+HTMLTabularize.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4040466037DF024BF0996C51 /* NSObject+HTMLTabularize.swift */; };
+		4904A8A24B701814A3FB471A /* MPDocument+Editor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C46FBB8C1A4C5EFE65729A0E /* MPDocument+Editor.swift */; };
 		4A459AD72471E7190433C941 /* Handoff.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55F075AFB656AC63EB66CA7F /* Handoff.swift */; };
+		5560A3826B299863B354CAFC /* MPPlugInController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1573716BC8F9357647A56569 /* MPPlugInController.swift */; };
+		5579CF95BB1F53D4649F5A7A /* MPDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FB7815F21A46998494625FD /* MPDocument.swift */; };
 		607748522EB4BBBC00BAACE0 /* macdownIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 607748512EB4BBBC00BAACE0 /* macdownIcon.icon */; };
 		66008EAC4569ED2723B92DE0 /* AppBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F07454310354DCACD8DF7FD /* AppBundle.swift */; };
+		6B51C132A0D0FE6560380E8C /* MPSwiftPortRenderingTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 633A39B0ED884E1D7981AC14 /* MPSwiftPortRenderingTests.m */; };
+		6BBE18594DD4684AF614B3EE /* MPEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7656BAFF3E559655BB591D27 /* MPEditorView.swift */; };
 		770BB49E962A302D0715A6A5 /* libPods-MacDown.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 42F926DD38559C7CEDB6E42F /* libPods-MacDown.a */; };
 		7B0F8FEB63AB005E1DE937D6 /* MPMarkdownParserTests.m in Sources */ = {isa = PBXBuildFile; fileRef = E3FAA342BACA14D82BE20828 /* MPMarkdownParserTests.m */; };
-		852D523C1E260A6400BA7162 /* MPTerminalPreferencesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 852D523A1E260A6400BA7162 /* MPTerminalPreferencesViewController.m */; };
-		85E24E5C1E5019C00056E696 /* MPToolbarController.m in Sources */ = {isa = PBXBuildFile; fileRef = 85E24E5B1E5019C00056E696 /* MPToolbarController.m */; };
+		8154096E1203E2200BE0BF07 /* MPFileType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 664C60E1263235A27B510F8F /* MPFileType.swift */; };
+		8180E50A1E6EF25FA9C1915E /* MPMarkdownPreferencesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA759547BD924BD355A04B78 /* MPMarkdownPreferencesViewController.swift */; };
+		84FC41BD126239212EDB7471 /* NSTextView+Autocomplete.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16D8F8FCBF9CC7697E9CC1A9 /* NSTextView+Autocomplete.swift */; };
+		8C58FD6F7E3F430A6A842140 /* MPSwiftPortUtilitiesTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 10F55B112BA45D81175B5991 /* MPSwiftPortUtilitiesTests.m */; };
+		9A1A2BDA75C995E52402B0FF /* MPTerminalPreferencesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A28680996D044133918D8575 /* MPTerminalPreferencesViewController.swift */; };
 		9F36886F7B554E3817FF57BE /* Options.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6D299F9BAAA966DEC704278 /* Options.swift */; };
+		A7B6F45ADF6AD99C2CC17E1C /* MPPlugIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DF14BC39C6630DE582C7CAD /* MPPlugIn.swift */; };
+		AD5911B5113312E4A9E1E750 /* MPMainController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5FF17496EA5452FB1FF736D /* MPMainController.swift */; };
+		B036E0DB104119D87770B741 /* MPExportPanelAccessoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8687336E5B104BFF1A129B1 /* MPExportPanelAccessoryViewController.swift */; };
 		BA4026820917428658AF80EE /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9837B441A197669D40431262 /* main.swift */; };
 		C8A76B32D7F68CFFA9325B17 /* NSPasteboard+Types.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89C46C1971C67AF9009D495B /* NSPasteboard+Types.swift */; };
 		CBFD8C4AB0565E2CCEAD0D28 /* NSString+LineOffsets.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9D51958FC83437731453177 /* NSString+LineOffsets.swift */; };
+		CC59559F53696289C9657C6B /* MPRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9EC6AAD7D68A06B3088A3EC /* MPRenderer.swift */; };
+		CEE39FA09636A4745203F098 /* NSUserDefaults+Suite.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40F5F5BD9A213E1B7F1C555C /* NSUserDefaults+Suite.swift */; };
+		D1E0B14E6905637D3E7B5483 /* MPSwiftPortViewsTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 70C5C4CABF7309E5571F1ADA /* MPSwiftPortViewsTests.m */; };
 		DA4887E12570248E7062C52E /* MPSwiftPortTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 19A8E231743B89D55E00A08B /* MPSwiftPortTests.m */; };
+		E0E457F7ACC9D23D7672560A /* MPAsset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83FE20DFAE22080A40D6E0D9 /* MPAsset.swift */; };
+		E8186CBEA98452CBB826A030 /* MPToolbarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31664B0F7A6557A6EF4674B7 /* MPToolbarController.swift */; };
+		E94FBE2AE83CE7E403A5F43F /* MPPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AC8DF15EBFFFE51F3431C4C /* MPPreferences.swift */; };
+		E9F6E259826A1A1A9728A8FA /* MPHomebrewSubprocessController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF6865909D3EFA60F255D9E7 /* MPHomebrewSubprocessController.swift */; };
 		EB445ACCC2AD6C468AB56504 /* NSJSONSerialization+File.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E4C0EF35FFEDBE3C2A5779B /* NSJSONSerialization+File.swift */; };
 		EBFE3157737058F5A63699C8 /* libPods-MacDownTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 3C949FDE45493AE77DAD9BF4 /* libPods-MacDownTests.a */; };
+		F32B91BBB8D1350E23BBC43F /* MPSwiftPortDocumentTests.m in Sources */ = {isa = PBXBuildFile; fileRef = F0C83A9ED3A38EB8F6FE585A /* MPSwiftPortDocumentTests.m */; };
+		FA85C4DFFF174C36D36ADBD5 /* MPHtmlPreferencesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81C3BDD99243D9F67311E766 /* MPHtmlPreferencesViewController.swift */; };
 		FDA436B8074A3CD4A39A5961 /* PipedInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4136B366282851FB34D0EF0D /* PipedInput.swift */; };
 /* End PBXBuildFile section */
 
@@ -138,13 +147,17 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		01DC049B0182907C6376B863 /* MPGeneralPreferencesViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPGeneralPreferencesViewController.swift; sourceTree = "<group>"; };
+		0AC8DF15EBFFFE51F3431C4C /* MPPreferences.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPPreferences.swift; sourceTree = "<group>"; };
 		0D0EC0DE9FEA22F962083921 /* Pods-MacDownTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MacDownTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-MacDownTests/Pods-MacDownTests.release.xcconfig"; sourceTree = "<group>"; };
+		0E77B632384DEE525BCC800D /* MPUtilities.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPUtilities.swift; sourceTree = "<group>"; };
 		0F85BC3B2E01B56F472AFF0B /* Utilities.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Utilities.h; sourceTree = "<group>"; };
+		10F55B112BA45D81175B5991 /* MPSwiftPortUtilitiesTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = MPSwiftPortUtilitiesTests.m; sourceTree = "<group>"; };
 		14BA07F0E19E796C03F7A325 /* Preferences.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Preferences.h; sourceTree = "<group>"; };
+		1573716BC8F9357647A56569 /* MPPlugInController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPPlugInController.swift; sourceTree = "<group>"; };
+		16D8F8FCBF9CC7697E9CC1A9 /* NSTextView+Autocomplete.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "NSTextView+Autocomplete.swift"; sourceTree = "<group>"; };
 		19A8E231743B89D55E00A08B /* MPSwiftPortTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = MPSwiftPortTests.m; sourceTree = "<group>"; };
 		1A198D1BA59D710201DD3BC8 /* Pods-MacDown.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MacDown.debug.xcconfig"; path = "Pods/Target Support Files/Pods-MacDown/Pods-MacDown.debug.xcconfig"; sourceTree = "<group>"; };
-		1F002A21195B3DAE008B8D93 /* MPRenderer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MPRenderer.h; sourceTree = "<group>"; };
-		1F002A22195B3DAE008B8D93 /* MPRenderer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MPRenderer.m; sourceTree = "<group>"; };
 		1F05E8AB1F36E53B00E4D06C /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = Localization/fr.lproj/MainMenu.strings; sourceTree = "<group>"; };
 		1F05E8AC1F36E53C00E4D06C /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = Localization/fr.lproj/MPExportPanelAccessoryViewController.strings; sourceTree = "<group>"; };
 		1F05E8AD1F36E53C00E4D06C /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = Localization/fr.lproj/MPGeneralPreferencesViewController.strings; sourceTree = "<group>"; };
@@ -181,29 +194,12 @@
 		1F05E8CC1F36E5AA00E4D06C /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/MPTerminalPreferencesViewController.strings"; sourceTree = "<group>"; };
 		1F05E8CD1F36E5AA00E4D06C /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "Localization/pt-BR.lproj/MPDocument.strings"; sourceTree = "<group>"; };
 		1F05E8CE1F36E5AA00E4D06C /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = "pt-BR"; path = "Localization/pt-BR.lproj/Credits.rtf"; sourceTree = "<group>"; };
-		1F0D9D5E194AC7CF008E1856 /* NSString+Lookup.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSString+Lookup.h"; sourceTree = "<group>"; };
-		1F0D9D5F194AC7CF008E1856 /* NSString+Lookup.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSString+Lookup.m"; sourceTree = "<group>"; };
-		1F0D9D60194AC7CF008E1856 /* NSTextView+Autocomplete.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSTextView+Autocomplete.h"; sourceTree = "<group>"; };
-		1F0D9D61194AC7CF008E1856 /* NSTextView+Autocomplete.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSTextView+Autocomplete.m"; sourceTree = "<group>"; };
 		1F0D9D63194AC7CF008E1856 /* MPUtilities.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MPUtilities.h; sourceTree = "<group>"; };
-		1F0D9D64194AC7CF008E1856 /* MPUtilities.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MPUtilities.m; sourceTree = "<group>"; };
-		1F0D9D69194AC7F7008E1856 /* MPEditorPreferencesViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MPEditorPreferencesViewController.h; sourceTree = "<group>"; };
-		1F0D9D6A194AC7F7008E1856 /* MPEditorPreferencesViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MPEditorPreferencesViewController.m; sourceTree = "<group>"; };
-		1F0D9D6C194AC7F7008E1856 /* MPHtmlPreferencesViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MPHtmlPreferencesViewController.h; sourceTree = "<group>"; };
-		1F0D9D6D194AC7F7008E1856 /* MPHtmlPreferencesViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MPHtmlPreferencesViewController.m; sourceTree = "<group>"; };
-		1F0D9D6F194AC7F7008E1856 /* MPMarkdownPreferencesViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MPMarkdownPreferencesViewController.h; sourceTree = "<group>"; };
-		1F0D9D70194AC7F7008E1856 /* MPMarkdownPreferencesViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MPMarkdownPreferencesViewController.m; sourceTree = "<group>"; };
-		1F0D9D72194AC7F7008E1856 /* MPPreferences.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MPPreferences.h; sourceTree = "<group>"; };
-		1F0D9D73194AC7F7008E1856 /* MPPreferences.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MPPreferences.m; sourceTree = "<group>"; };
-		1F0D9D74194AC7F7008E1856 /* MPPreferencesViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MPPreferencesViewController.h; sourceTree = "<group>"; };
-		1F0D9D75194AC7F7008E1856 /* MPPreferencesViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MPPreferencesViewController.m; sourceTree = "<group>"; };
 		1F0D9D82194AC83C008E1856 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Localization/Base.lproj/MainMenu.xib; sourceTree = "<group>"; };
 		1F0D9D84194AC83C008E1856 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Localization/Base.lproj/MPDocument.xib; sourceTree = "<group>"; };
 		1F0D9D86194AC83C008E1856 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Localization/Base.lproj/MPEditorPreferencesViewController.xib; sourceTree = "<group>"; };
 		1F0D9D88194AC83C008E1856 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Localization/Base.lproj/MPHtmlPreferencesViewController.xib; sourceTree = "<group>"; };
 		1F0D9D8A194AC83C008E1856 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Localization/Base.lproj/MPMarkdownPreferencesViewController.xib; sourceTree = "<group>"; };
-		1F0D9D91194AC852008E1856 /* MPDocument.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MPDocument.h; sourceTree = "<group>"; };
-		1F0D9D92194AC852008E1856 /* MPDocument.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MPDocument.m; sourceTree = "<group>"; };
 		1F0D9DA3194AC8B3008E1856 /* MacDown-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "MacDown-Info.plist"; sourceTree = "<group>"; };
 		1F0D9DA7194AC8CB008E1856 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = en; path = Localization/en.lproj/Credits.rtf; sourceTree = "<group>"; };
 		1F0D9DA9194AC8CB008E1856 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = Localization/en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -220,11 +216,7 @@
 		1F20EA2A2099A18A00C81510 /* nb-NO */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "nb-NO"; path = "Localization/nb-NO.lproj/MPGeneralPreferencesViewController.strings"; sourceTree = "<group>"; };
 		1F20EA2B2099A18A00C81510 /* nb-NO */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "nb-NO"; path = "Localization/nb-NO.lproj/MPMarkdownPreferencesViewController.strings"; sourceTree = "<group>"; };
 		1F20EA2C2099A18A00C81510 /* nb-NO */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "nb-NO"; path = "Localization/nb-NO.lproj/MPDocument.strings"; sourceTree = "<group>"; };
-		1F23A91F19928E650052DB78 /* MPMathJaxListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MPMathJaxListener.h; sourceTree = "<group>"; };
-		1F23A92019928E650052DB78 /* MPMathJaxListener.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MPMathJaxListener.m; sourceTree = "<group>"; };
 		1F25E1C21A50F4F10029371D /* MPColorTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MPColorTests.m; sourceTree = "<group>"; };
-		1F2649AE1A7406DB00EF6AF3 /* NSDocumentController+Document.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSDocumentController+Document.h"; sourceTree = "<group>"; };
-		1F2649AF1A7406DB00EF6AF3 /* NSDocumentController+Document.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSDocumentController+Document.m"; sourceTree = "<group>"; };
 		1F2ABCFC1F381089005FB620 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "Localization/pt-BR.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		1F2ABCFD1F38108C005FB620 /* ko-KR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ko-KR"; path = "Localization/ko-KR.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		1F2ABCFE1F38108E005FB620 /* is */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = is; path = Localization/is.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -239,8 +231,6 @@
 		1F2ABD071F381140005FB620 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		1F3386E41A6B999600FC88C4 /* DOMNode+Text.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "DOMNode+Text.h"; sourceTree = "<group>"; };
 		1F3386E51A6B999600FC88C4 /* DOMNode+Text.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "DOMNode+Text.m"; sourceTree = "<group>"; };
-		1F33F29F1A3B4B660001C849 /* MPDocumentSplitView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MPDocumentSplitView.h; sourceTree = "<group>"; };
-		1F33F2A01A3B4B660001C849 /* MPDocumentSplitView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MPDocumentSplitView.m; sourceTree = "<group>"; };
 		1F3619E71F36DA0F00EDA15A /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/MPTerminalPreferencesViewController.xib; sourceTree = "<group>"; };
 		1F3619EA1F36DA1300EDA15A /* sv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sv; path = sv.lproj/MPTerminalPreferencesViewController.strings; sourceTree = "<group>"; };
 		1F3619EC1F36DA1400EDA15A /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/MPTerminalPreferencesViewController.strings"; sourceTree = "<group>"; };
@@ -251,8 +241,6 @@
 		1F3619F61F36DA1C00EDA15A /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/MPTerminalPreferencesViewController.strings; sourceTree = "<group>"; };
 		1F3619F81F36DA1D00EDA15A /* sk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sk; path = sk.lproj/MPTerminalPreferencesViewController.strings; sourceTree = "<group>"; };
 		1F3619FA1F36DA1F00EDA15A /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/MPTerminalPreferencesViewController.strings; sourceTree = "<group>"; };
-		1F396E6419B0EA17000D3EFC /* MPEditorView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MPEditorView.h; sourceTree = "<group>"; };
-		1F396E6519B0EA17000D3EFC /* MPEditorView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MPEditorView.m; sourceTree = "<group>"; };
 		1F3A47511953E84700293259 /* help.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = help.md; path = Resources/help.md; sourceTree = "<group>"; };
 		1F3FC8A91C85AE9F000965E1 /* MacDown.sdef */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; name = MacDown.sdef; path = Resources/MacDown.sdef; sourceTree = "<group>"; };
 		1F41FF7A1C8EEE9200FD9886 /* Templates */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Templates; path = Resources/Templates; sourceTree = "<group>"; };
@@ -268,12 +256,7 @@
 		1F5601452099A1E60035F207 /* de-DE */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "de-DE"; path = "Localization/de-DE.lproj/MPMarkdownPreferencesViewController.strings"; sourceTree = "<group>"; };
 		1F5601462099A1E60035F207 /* de-DE */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "de-DE"; path = "Localization/de-DE.lproj/MPDocument.strings"; sourceTree = "<group>"; };
 		1F59491A1AB57C78007394CB /* syntax_highlighting.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; name = syntax_highlighting.json; path = Resources/syntax_highlighting.json; sourceTree = "<group>"; };
-		1F5A370E1C868EC0006E63E7 /* MPPlugIn.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MPPlugIn.h; sourceTree = "<group>"; };
-		1F5A370F1C868EC0006E63E7 /* MPPlugIn.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MPPlugIn.m; sourceTree = "<group>"; };
-		1F5A37121C869C81006E63E7 /* MPPlugInController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MPPlugInController.h; path = Code/Application/MPPlugInController.h; sourceTree = "<group>"; };
-		1F5A37131C869C81006E63E7 /* MPPlugInController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MPPlugInController.m; path = Code/Application/MPPlugInController.m; sourceTree = "<group>"; };
 		1F64CCC7195F5AB900CE619A /* MPAsset.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MPAsset.h; sourceTree = "<group>"; };
-		1F64CCC8195F5AB900CE619A /* MPAsset.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MPAsset.m; sourceTree = "<group>"; };
 		1F6B58F21F5D2EA2006559CB /* nl-NL */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "nl-NL"; path = "Localization/nl-NL.lproj/MainMenu.strings"; sourceTree = "<group>"; };
 		1F6B58F31F5D2EA2006559CB /* nl-NL */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "nl-NL"; path = "Localization/nl-NL.lproj/MPExportPanelAccessoryViewController.strings"; sourceTree = "<group>"; };
 		1F6B58F41F5D2EA2006559CB /* nl-NL */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "nl-NL"; path = "Localization/nl-NL.lproj/MPGeneralPreferencesViewController.strings"; sourceTree = "<group>"; };
@@ -286,8 +269,6 @@
 		1F6B58FB1F5D2EE5006559CB /* nl-NL */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "nl-NL"; path = "Localization/nl-NL.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		1F70CCD81978F03E00703429 /* MPAutosaving.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MPAutosaving.h; sourceTree = "<group>"; };
 		1F847BC31DCC9DA800A47385 /* MPGlobals.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MPGlobals.h; sourceTree = "<group>"; };
-		1F847BC41DCC9DB600A47385 /* NSUserDefaults+Suite.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSUserDefaults+Suite.h"; sourceTree = "<group>"; };
-		1F847BC51DCC9DB600A47385 /* NSUserDefaults+Suite.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSUserDefaults+Suite.m"; sourceTree = "<group>"; };
 		1F8A82D819533E9300B6BF69 /* Prism */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Prism; path = Resources/Prism; sourceTree = "<group>"; };
 		1F8A83571953454F00B6BF69 /* HGMarkdownHighlighter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HGMarkdownHighlighter.h; path = "Dependency/peg-markdown-highlight/HGMarkdownHighlighter.h"; sourceTree = SOURCE_ROOT; };
 		1F8A83581953454F00B6BF69 /* HGMarkdownHighlighter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HGMarkdownHighlighter.m; path = "Dependency/peg-markdown-highlight/HGMarkdownHighlighter.m"; sourceTree = SOURCE_ROOT; };
@@ -366,11 +347,6 @@
 		1F90344D1EC5576E00D97F9C /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = Localization/ar.lproj/Localizable.strings; sourceTree = "<group>"; };
 		1F90344E1EC5576E00D97F9C /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		1F96BD7E1E584A03005E0456 /* MPHomebrewSubprocessController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MPHomebrewSubprocessController.h; sourceTree = "<group>"; };
-		1F96BD7F1E584A03005E0456 /* MPHomebrewSubprocessController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MPHomebrewSubprocessController.m; sourceTree = "<group>"; };
-		1F9A14E8194EEE9900D1C6A9 /* MPExportPanelAccessoryViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MPExportPanelAccessoryViewController.h; path = Code/Application/MPExportPanelAccessoryViewController.h; sourceTree = "<group>"; };
-		1F9A14E9194EEE9900D1C6A9 /* MPExportPanelAccessoryViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MPExportPanelAccessoryViewController.m; path = Code/Application/MPExportPanelAccessoryViewController.m; sourceTree = "<group>"; };
-		1F9A14EA194EEE9900D1C6A9 /* MPMainController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MPMainController.h; path = Code/Application/MPMainController.h; sourceTree = "<group>"; };
-		1F9A14EB194EEE9900D1C6A9 /* MPMainController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MPMainController.m; path = Code/Application/MPMainController.m; sourceTree = "<group>"; };
 		1F9A14EE194EEEDD00D1C6A9 /* Styles */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Styles; path = Resources/Styles; sourceTree = "<group>"; };
 		1F9A14F3194EF6A600D1C6A9 /* Themes */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Themes; path = Resources/Themes; sourceTree = "<group>"; };
 		1F9F351C2099A1FC00C4B4F1 /* sk-SK */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "sk-SK"; path = "Localization/sk-SK.lproj/Localizable.strings"; sourceTree = "<group>"; };
@@ -391,6 +367,7 @@
 		1FA6DE451941CC9E000409FB /* MacDownTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacDownTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1FA9196B1E4723A200850517 /* en */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = en; path = Localization/en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		1FB3C0231E5061A2002AEB6A /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Localization/Base.lproj/MPExportPanelAccessoryViewController.xib; sourceTree = "<group>"; };
+		1FB7815F21A46998494625FD /* MPDocument.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPDocument.swift; sourceTree = "<group>"; };
 		1FB813A32099A228004EC5D7 /* et */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = et; path = Localization/et.lproj/Localizable.strings; sourceTree = "<group>"; };
 		1FB813A42099A228004EC5D7 /* et */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = et; path = Localization/et.lproj/MPExportPanelAccessoryViewController.strings; sourceTree = "<group>"; };
 		1FB813A52099A228004EC5D7 /* et */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = et; path = Localization/et.lproj/MainMenu.strings; sourceTree = "<group>"; };
@@ -412,8 +389,6 @@
 		1FBD43142099A1A200B348CD /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = Localization/tr.lproj/MPMarkdownPreferencesViewController.strings; sourceTree = "<group>"; };
 		1FBD43152099A1A200B348CD /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = Localization/tr.lproj/MPDocument.strings; sourceTree = "<group>"; };
 		1FBDFE9B196170FE00BEEA70 /* Extensions */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Extensions; path = Resources/Extensions; sourceTree = "<group>"; };
-		1FBDFE9E1962A25A00BEEA70 /* MPGeneralPreferencesViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MPGeneralPreferencesViewController.h; sourceTree = "<group>"; };
-		1FBDFE9F1962A25A00BEEA70 /* MPGeneralPreferencesViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MPGeneralPreferencesViewController.m; sourceTree = "<group>"; };
 		1FBDFEA41962A27300BEEA70 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = MacDown/Localization/Base.lproj/MPGeneralPreferencesViewController.xib; sourceTree = SOURCE_ROOT; };
 		1FC29F5B1944FC2600D616C7 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = Library/Frameworks/XCTest.framework; sourceTree = DEVELOPER_DIR; };
 		1FCBDF0B1E536C8400C0F56B /* sv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sv; path = Localization/sv.lproj/MainMenu.strings; sourceTree = "<group>"; };
@@ -465,38 +440,54 @@
 		1FFEB32919737D6E00B2254F /* YAMLSerialization.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = YAMLSerialization.h; sourceTree = "<group>"; };
 		1FFEB32A19737D6E00B2254F /* YAMLSerialization.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = YAMLSerialization.m; sourceTree = "<group>"; };
 		1FFF301C1948A5320009AF24 /* MPStringLookupTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MPStringLookupTests.m; sourceTree = "<group>"; };
+		23C045683145ECF4316201F3 /* MPSwiftPortPreferencesTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = MPSwiftPortPreferencesTests.m; sourceTree = "<group>"; };
 		27818AD9D1E21EFDB071C082 /* Document.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Document.h; sourceTree = "<group>"; };
-		28A0D79E20C71A31000C6617 /* MPEditorView+LineHightlight.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MPEditorView+LineHightlight.h"; sourceTree = "<group>"; };
-		28B987B720C44D6500121D5A /* MPEditorView+LineHightlight.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "MPEditorView+LineHightlight.m"; sourceTree = "<group>"; };
 		3028039D1FD84EAB0055B0DA /* contribute.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; name = contribute.md; path = Resources/contribute.md; sourceTree = "<group>"; };
+		30D928EC56295BA444495B36 /* MPDocument+Actions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "MPDocument+Actions.swift"; sourceTree = "<group>"; };
+		31664B0F7A6557A6EF4674B7 /* MPToolbarController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPToolbarController.swift; sourceTree = "<group>"; };
 		39EFCAE04F60154F0C8C5469 /* Pods-MacDown.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MacDown.release.xcconfig"; path = "Pods/Target Support Files/Pods-MacDown/Pods-MacDown.release.xcconfig"; sourceTree = "<group>"; };
+		3A18CC32B16A956208F44B19 /* MPDocumentSplitView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPDocumentSplitView.swift; sourceTree = "<group>"; };
 		3C949FDE45493AE77DAD9BF4 /* libPods-MacDownTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-MacDownTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3D175F0F1974282400A5EFE8 /* WebView+WebViewPrivateHeaders.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "WebView+WebViewPrivateHeaders.h"; sourceTree = "<group>"; };
 		3F07454310354DCACD8DF7FD /* AppBundle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppBundle.swift; sourceTree = "<group>"; };
 		4040466037DF024BF0996C51 /* NSObject+HTMLTabularize.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "NSObject+HTMLTabularize.swift"; sourceTree = "<group>"; };
+		40F5F5BD9A213E1B7F1C555C /* NSUserDefaults+Suite.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "NSUserDefaults+Suite.swift"; sourceTree = "<group>"; };
 		4136B366282851FB34D0EF0D /* PipedInput.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PipedInput.swift; sourceTree = "<group>"; };
 		42F926DD38559C7CEDB6E42F /* libPods-MacDown.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-MacDown.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		446D6D5BF405B8B835175D33 /* NSString+Lookup.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "NSString+Lookup.swift"; sourceTree = "<group>"; };
 		4D815743D22B6D8B27320ED3 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
 		55F075AFB656AC63EB66CA7F /* Handoff.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Handoff.swift; sourceTree = "<group>"; };
+		5DF14BC39C6630DE582C7CAD /* MPPlugIn.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPPlugIn.swift; sourceTree = "<group>"; };
 		5E4C0EF35FFEDBE3C2A5779B /* NSJSONSerialization+File.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "NSJSONSerialization+File.swift"; sourceTree = "<group>"; };
 		607748512EB4BBBC00BAACE0 /* macdownIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = macdownIcon.icon; sourceTree = "<group>"; };
-		852D52391E260A6400BA7162 /* MPTerminalPreferencesViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MPTerminalPreferencesViewController.h; sourceTree = "<group>"; };
-		852D523A1E260A6400BA7162 /* MPTerminalPreferencesViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MPTerminalPreferencesViewController.m; sourceTree = "<group>"; };
-		85E24E5A1E5019C00056E696 /* MPToolbarController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MPToolbarController.h; path = Code/Application/MPToolbarController.h; sourceTree = "<group>"; };
-		85E24E5B1E5019C00056E696 /* MPToolbarController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MPToolbarController.m; path = Code/Application/MPToolbarController.m; sourceTree = "<group>"; };
+		633A39B0ED884E1D7981AC14 /* MPSwiftPortRenderingTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = MPSwiftPortRenderingTests.m; sourceTree = "<group>"; };
+		664C60E1263235A27B510F8F /* MPFileType.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPFileType.swift; sourceTree = "<group>"; };
+		70C5C4CABF7309E5571F1ADA /* MPSwiftPortViewsTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = MPSwiftPortViewsTests.m; sourceTree = "<group>"; };
+		7656BAFF3E559655BB591D27 /* MPEditorView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPEditorView.swift; sourceTree = "<group>"; };
+		81C3BDD99243D9F67311E766 /* MPHtmlPreferencesViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPHtmlPreferencesViewController.swift; sourceTree = "<group>"; };
+		83FE20DFAE22080A40D6E0D9 /* MPAsset.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPAsset.swift; sourceTree = "<group>"; };
+		892ADFFFCF9A19EC8D5F4A0B /* MPEditorView+LineHightlight.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "MPEditorView+LineHightlight.swift"; sourceTree = "<group>"; };
 		89C46C1971C67AF9009D495B /* NSPasteboard+Types.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "NSPasteboard+Types.swift"; sourceTree = "<group>"; };
 		8CDC5EA0050D2F722FB1AADD /* Pods-MacDownTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MacDownTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-MacDownTests/Pods-MacDownTests.debug.xcconfig"; sourceTree = "<group>"; };
 		8CF31E3CD101E7F3F1C622FF /* NSColor+HTML.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "NSColor+HTML.swift"; sourceTree = "<group>"; };
 		905EF1A8196164CA00FC3CE9 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		966B20734BF803B257491A42 /* MPPreferencesViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPPreferencesViewController.swift; sourceTree = "<group>"; };
 		9837B441A197669D40431262 /* main.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		A28680996D044133918D8575 /* MPTerminalPreferencesViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPTerminalPreferencesViewController.swift; sourceTree = "<group>"; };
 		A49B48BB0B53A5705160440C /* Rendering.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Rendering.h; sourceTree = "<group>"; };
+		A8687336E5B104BFF1A129B1 /* MPExportPanelAccessoryViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPExportPanelAccessoryViewController.swift; sourceTree = "<group>"; };
+		B4F37026F627C5E258C2CBC9 /* MPMathJaxListener.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPMathJaxListener.swift; sourceTree = "<group>"; };
 		B6D299F9BAAA966DEC704278 /* Options.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Options.swift; sourceTree = "<group>"; };
 		B8131D7262D14ECDE2F328AB /* MacDown-Bridging-Header.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "MacDown-Bridging-Header.h"; sourceTree = "<group>"; };
 		B83FB8BD8525BECFD081CDB7 /* MacDown-Bridging-Header.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "MacDown-Bridging-Header.h"; sourceTree = "<group>"; };
+		B9EC6AAD7D68A06B3088A3EC /* MPRenderer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPRenderer.swift; sourceTree = "<group>"; };
 		BFC038DAF9B10CED53F9469A /* macdown */ = {isa = PBXFileReference; includeInIndex = 0; name = macdown; path = macdown; sourceTree = BUILT_PRODUCTS_DIR; };
+		C46FBB8C1A4C5EFE65729A0E /* MPDocument+Editor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "MPDocument+Editor.swift"; sourceTree = "<group>"; };
 		D9D51958FC83437731453177 /* NSString+LineOffsets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "NSString+LineOffsets.swift"; sourceTree = "<group>"; };
 		DD97D2DAFBCC8F3862BA0302 /* Views.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = Views.h; sourceTree = "<group>"; };
+		DF6865909D3EFA60F255D9E7 /* MPHomebrewSubprocessController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPHomebrewSubprocessController.swift; sourceTree = "<group>"; };
 		E3FAA342BACA14D82BE20828 /* MPMarkdownParserTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = MPMarkdownParserTests.m; sourceTree = "<group>"; };
+		E43A9FD4FF76C123A3667B16 /* MPDocument+Delegates.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "MPDocument+Delegates.swift"; sourceTree = "<group>"; };
 		E70ECDD4241C933C00537A46 /* ru-RU */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ru-RU"; path = "Localization/ru-RU.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		E70ECDD5241C933C00537A46 /* ru-RU */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ru-RU"; path = "Localization/ru-RU.lproj/MainMenu.strings"; sourceTree = "<group>"; };
 		E70ECDD6241C933C00537A46 /* ru-RU */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ru-RU"; path = "Localization/ru-RU.lproj/MPMarkdownPreferencesViewController.strings"; sourceTree = "<group>"; };
@@ -522,6 +513,11 @@
 		E77E5D72241C935100699B5A /* da-DK */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "da-DK"; path = "Localization/da-DK.lproj/MPDocument.strings"; sourceTree = "<group>"; };
 		E7D458CB241C933800411A36 /* fi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fi; path = Localization/fi.lproj/MainMenu.strings; sourceTree = "<group>"; };
 		E7DD09F1241C9368008FBC25 /* da */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = da; path = Localization/da.lproj/MainMenu.strings; sourceTree = "<group>"; };
+		E9036E74637172F2B7FA432A /* MPEditorPreferencesViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPEditorPreferencesViewController.swift; sourceTree = "<group>"; };
+		EA759547BD924BD355A04B78 /* MPMarkdownPreferencesViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPMarkdownPreferencesViewController.swift; sourceTree = "<group>"; };
+		F0C83A9ED3A38EB8F6FE585A /* MPSwiftPortDocumentTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = MPSwiftPortDocumentTests.m; sourceTree = "<group>"; };
+		F58745146B96CBF5506B9C63 /* NSDocumentController+Document.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "NSDocumentController+Document.swift"; sourceTree = "<group>"; };
+		F5FF17496EA5452FB1FF736D /* MPMainController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MPMainController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -562,16 +558,6 @@
 			children = (
 				1F3386E41A6B999600FC88C4 /* DOMNode+Text.h */,
 				1F3386E51A6B999600FC88C4 /* DOMNode+Text.m */,
-				1F2649AE1A7406DB00EF6AF3 /* NSDocumentController+Document.h */,
-				1F2649AF1A7406DB00EF6AF3 /* NSDocumentController+Document.m */,
-				28A0D79E20C71A31000C6617 /* MPEditorView+LineHightlight.h */,
-				28B987B720C44D6500121D5A /* MPEditorView+LineHightlight.m */,
-				1F0D9D5E194AC7CF008E1856 /* NSString+Lookup.h */,
-				1F0D9D5F194AC7CF008E1856 /* NSString+Lookup.m */,
-				1F0D9D60194AC7CF008E1856 /* NSTextView+Autocomplete.h */,
-				1F0D9D61194AC7CF008E1856 /* NSTextView+Autocomplete.m */,
-				1F847BC41DCC9DB600A47385 /* NSUserDefaults+Suite.h */,
-				1F847BC51DCC9DB600A47385 /* NSUserDefaults+Suite.m */,
 				3D175F0F1974282400A5EFE8 /* WebView+WebViewPrivateHeaders.h */,
 				1FBBD4C9194CA35900BB3C88 /* hoedown_html_patch.h */,
 				1FBBD4CA194CA36500BB3C88 /* hoedown_html_patch.c */,
@@ -580,6 +566,11 @@
 				5E4C0EF35FFEDBE3C2A5779B /* NSJSONSerialization+File.swift */,
 				8CF31E3CD101E7F3F1C622FF /* NSColor+HTML.swift */,
 				4040466037DF024BF0996C51 /* NSObject+HTMLTabularize.swift */,
+				446D6D5BF405B8B835175D33 /* NSString+Lookup.swift */,
+				40F5F5BD9A213E1B7F1C555C /* NSUserDefaults+Suite.swift */,
+				F58745146B96CBF5506B9C63 /* NSDocumentController+Document.swift */,
+				16D8F8FCBF9CC7697E9CC1A9 /* NSTextView+Autocomplete.swift */,
+				892ADFFFCF9A19EC8D5F4A0B /* MPEditorView+LineHightlight.swift */,
 			);
 			name = Extension;
 			path = Code/Extension;
@@ -591,13 +582,11 @@
 				1F70CCD81978F03E00703429 /* MPAutosaving.h */,
 				1F847BC31DCC9DA800A47385 /* MPGlobals.h */,
 				1F96BD7E1E584A03005E0456 /* MPHomebrewSubprocessController.h */,
-				1F96BD7F1E584A03005E0456 /* MPHomebrewSubprocessController.m */,
-				1F23A91F19928E650052DB78 /* MPMathJaxListener.h */,
-				1F23A92019928E650052DB78 /* MPMathJaxListener.m */,
-				1F5A370E1C868EC0006E63E7 /* MPPlugIn.h */,
-				1F5A370F1C868EC0006E63E7 /* MPPlugIn.m */,
 				1F0D9D63194AC7CF008E1856 /* MPUtilities.h */,
-				1F0D9D64194AC7CF008E1856 /* MPUtilities.m */,
+				0E77B632384DEE525BCC800D /* MPUtilities.swift */,
+				DF6865909D3EFA60F255D9E7 /* MPHomebrewSubprocessController.swift */,
+				B4F37026F627C5E258C2CBC9 /* MPMathJaxListener.swift */,
+				5DF14BC39C6630DE582C7CAD /* MPPlugIn.swift */,
 			);
 			name = Utility;
 			path = Code/Utility;
@@ -606,25 +595,18 @@
 		1F0D9D68194AC7F7008E1856 /* Preferences */ = {
 			isa = PBXGroup;
 			children = (
-				1F0D9D74194AC7F7008E1856 /* MPPreferencesViewController.h */,
-				1F0D9D75194AC7F7008E1856 /* MPPreferencesViewController.m */,
-				1FBDFE9E1962A25A00BEEA70 /* MPGeneralPreferencesViewController.h */,
-				1FBDFE9F1962A25A00BEEA70 /* MPGeneralPreferencesViewController.m */,
 				1FBDFEA31962A27300BEEA70 /* MPGeneralPreferencesViewController.xib */,
-				1F0D9D6F194AC7F7008E1856 /* MPMarkdownPreferencesViewController.h */,
-				1F0D9D70194AC7F7008E1856 /* MPMarkdownPreferencesViewController.m */,
 				1F0D9D89194AC83C008E1856 /* MPMarkdownPreferencesViewController.xib */,
-				1F0D9D69194AC7F7008E1856 /* MPEditorPreferencesViewController.h */,
-				1F0D9D6A194AC7F7008E1856 /* MPEditorPreferencesViewController.m */,
 				1F0D9D85194AC83C008E1856 /* MPEditorPreferencesViewController.xib */,
-				1F0D9D6C194AC7F7008E1856 /* MPHtmlPreferencesViewController.h */,
-				1F0D9D6D194AC7F7008E1856 /* MPHtmlPreferencesViewController.m */,
 				1F0D9D87194AC83C008E1856 /* MPHtmlPreferencesViewController.xib */,
-				852D52391E260A6400BA7162 /* MPTerminalPreferencesViewController.h */,
-				852D523A1E260A6400BA7162 /* MPTerminalPreferencesViewController.m */,
 				1F3619E81F36DA0F00EDA15A /* MPTerminalPreferencesViewController.xib */,
-				1F0D9D72194AC7F7008E1856 /* MPPreferences.h */,
-				1F0D9D73194AC7F7008E1856 /* MPPreferences.m */,
+				0AC8DF15EBFFFE51F3431C4C /* MPPreferences.swift */,
+				966B20734BF803B257491A42 /* MPPreferencesViewController.swift */,
+				01DC049B0182907C6376B863 /* MPGeneralPreferencesViewController.swift */,
+				EA759547BD924BD355A04B78 /* MPMarkdownPreferencesViewController.swift */,
+				E9036E74637172F2B7FA432A /* MPEditorPreferencesViewController.swift */,
+				81C3BDD99243D9F67311E766 /* MPHtmlPreferencesViewController.swift */,
+				A28680996D044133918D8575 /* MPTerminalPreferencesViewController.swift */,
 			);
 			name = Preferences;
 			path = Code/Preferences;
@@ -634,12 +616,13 @@
 			isa = PBXGroup;
 			children = (
 				1F64CCC7195F5AB900CE619A /* MPAsset.h */,
-				1F64CCC8195F5AB900CE619A /* MPAsset.m */,
-				1F002A21195B3DAE008B8D93 /* MPRenderer.h */,
-				1F002A22195B3DAE008B8D93 /* MPRenderer.m */,
-				1F0D9D91194AC852008E1856 /* MPDocument.h */,
-				1F0D9D92194AC852008E1856 /* MPDocument.m */,
 				1F0D9D83194AC83C008E1856 /* MPDocument.xib */,
+				1FB7815F21A46998494625FD /* MPDocument.swift */,
+				E43A9FD4FF76C123A3667B16 /* MPDocument+Delegates.swift */,
+				30D928EC56295BA444495B36 /* MPDocument+Actions.swift */,
+				C46FBB8C1A4C5EFE65729A0E /* MPDocument+Editor.swift */,
+				B9EC6AAD7D68A06B3088A3EC /* MPRenderer.swift */,
+				83FE20DFAE22080A40D6E0D9 /* MPAsset.swift */,
 			);
 			name = Document;
 			path = Code/Document;
@@ -648,10 +631,8 @@
 		1F396E6319B0EA17000D3EFC /* View */ = {
 			isa = PBXGroup;
 			children = (
-				1F33F29F1A3B4B660001C849 /* MPDocumentSplitView.h */,
-				1F33F2A01A3B4B660001C849 /* MPDocumentSplitView.m */,
-				1F396E6419B0EA17000D3EFC /* MPEditorView.h */,
-				1F396E6519B0EA17000D3EFC /* MPEditorView.m */,
+				3A18CC32B16A956208F44B19 /* MPDocumentSplitView.swift */,
+				7656BAFF3E559655BB591D27 /* MPEditorView.swift */,
 			);
 			name = View;
 			path = Code/View;
@@ -728,15 +709,7 @@
 			isa = PBXGroup;
 			children = (
 				1F0D9D81194AC83C008E1856 /* MainMenu.xib */,
-				1F9A14EA194EEE9900D1C6A9 /* MPMainController.h */,
-				1F9A14EB194EEE9900D1C6A9 /* MPMainController.m */,
-				1F9A14E8194EEE9900D1C6A9 /* MPExportPanelAccessoryViewController.h */,
-				1F9A14E9194EEE9900D1C6A9 /* MPExportPanelAccessoryViewController.m */,
 				1FB3C0221E5061A2002AEB6A /* MPExportPanelAccessoryViewController.xib */,
-				1F5A37121C869C81006E63E7 /* MPPlugInController.h */,
-				1F5A37131C869C81006E63E7 /* MPPlugInController.m */,
-				85E24E5A1E5019C00056E696 /* MPToolbarController.h */,
-				85E24E5B1E5019C00056E696 /* MPToolbarController.m */,
 			);
 			name = Application;
 			sourceTree = "<group>";
@@ -848,6 +821,11 @@
 				1FCDCA371944F97800B1F966 /* Supporting Files */,
 				E3FAA342BACA14D82BE20828 /* MPMarkdownParserTests.m */,
 				19A8E231743B89D55E00A08B /* MPSwiftPortTests.m */,
+				F0C83A9ED3A38EB8F6FE585A /* MPSwiftPortDocumentTests.m */,
+				23C045683145ECF4316201F3 /* MPSwiftPortPreferencesTests.m */,
+				633A39B0ED884E1D7981AC14 /* MPSwiftPortRenderingTests.m */,
+				10F55B112BA45D81175B5991 /* MPSwiftPortUtilitiesTests.m */,
+				70C5C4CABF7309E5571F1ADA /* MPSwiftPortViewsTests.m */,
 			);
 			path = MacDownTests;
 			sourceTree = "<group>";
@@ -887,6 +865,27 @@
 			path = Bridging;
 			sourceTree = "<group>";
 		};
+		4A9569AD96A0B13B716DF8AB /* Application */ = {
+			isa = PBXGroup;
+			children = (
+				F5FF17496EA5452FB1FF736D /* MPMainController.swift */,
+				A8687336E5B104BFF1A129B1 /* MPExportPanelAccessoryViewController.swift */,
+				1573716BC8F9357647A56569 /* MPPlugInController.swift */,
+				31664B0F7A6557A6EF4674B7 /* MPToolbarController.swift */,
+			);
+			name = Application;
+			path = Application;
+			sourceTree = "<group>";
+		};
+		6CCAF93C8FB86126B3A6034A /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				664C60E1263235A27B510F8F /* MPFileType.swift */,
+			);
+			name = Utilities;
+			path = Utilities;
+			sourceTree = "<group>";
+		};
 		AC6D1A361B8B63012D598BC7 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
@@ -916,6 +915,8 @@
 			children = (
 				B83FB8BD8525BECFD081CDB7 /* MacDown-Bridging-Header.h */,
 				4003FEB7DC3C612E5255C31D /* Bridging */,
+				4A9569AD96A0B13B716DF8AB /* Application */,
+				6CCAF93C8FB86126B3A6034A /* Utilities */,
 			);
 			name = Code;
 			path = Code;
@@ -1249,44 +1250,48 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1F396E6619B0EA17000D3EFC /* MPEditorView.m in Sources */,
-				1F0D9D7A194AC7F7008E1856 /* MPMarkdownPreferencesViewController.m in Sources */,
-				1F0D9D7D194AC7F7008E1856 /* MPPreferencesViewController.m in Sources */,
-				28B987BA20C494A900121D5A /* MPEditorView+LineHightlight.m in Sources */,
-				1F5A37141C869C81006E63E7 /* MPPlugInController.m in Sources */,
-				1F0D9D65194AC7CF008E1856 /* NSString+Lookup.m in Sources */,
 				1F8A835E1953454F00B6BF69 /* HGMarkdownHighlightingStyle.m in Sources */,
-				1F33F2A11A3B4B660001C849 /* MPDocumentSplitView.m in Sources */,
-				1F23A92119928E650052DB78 /* MPMathJaxListener.m in Sources */,
-				1F2649B01A7406DB00EF6AF3 /* NSDocumentController+Document.m in Sources */,
-				1F0D9D67194AC7CF008E1856 /* MPUtilities.m in Sources */,
-				852D523C1E260A6400BA7162 /* MPTerminalPreferencesViewController.m in Sources */,
-				1F0D9D78194AC7F7008E1856 /* MPHtmlPreferencesViewController.m in Sources */,
-				1F0D9D7C194AC7F7008E1856 /* MPPreferences.m in Sources */,
 				1F0D9DAF194AC905008E1856 /* main.m in Sources */,
-				1F0D9D66194AC7CF008E1856 /* NSTextView+Autocomplete.m in Sources */,
 				1FFEB32B19737D6E00B2254F /* YAMLSerialization.m in Sources */,
-				1F64CCC9195F5AB900CE619A /* MPAsset.m in Sources */,
-				1F9A14EC194EEE9900D1C6A9 /* MPExportPanelAccessoryViewController.m in Sources */,
-				85E24E5C1E5019C00056E696 /* MPToolbarController.m in Sources */,
-				1F5A37101C868EC0006E63E7 /* MPPlugIn.m in Sources */,
-				1FBDFEA11962A25A00BEEA70 /* MPGeneralPreferencesViewController.m in Sources */,
-				1F9A14ED194EEE9900D1C6A9 /* MPMainController.m in Sources */,
-				1F002A23195B3DAE008B8D93 /* MPRenderer.m in Sources */,
 				1FBBD4CB194CA36500BB3C88 /* hoedown_html_patch.c in Sources */,
 				1F8A8364195346B200B6BF69 /* pmh_styleparser.c in Sources */,
-				1F0D9D93194AC852008E1856 /* MPDocument.m in Sources */,
-				1F96BD801E584A03005E0456 /* MPHomebrewSubprocessController.m in Sources */,
-				1F0D9D76194AC7F7008E1856 /* MPEditorPreferencesViewController.m in Sources */,
 				1F8A83621953461800B6BF69 /* pmh_parser.c in Sources */,
 				1F8A835D1953454F00B6BF69 /* HGMarkdownHighlighter.m in Sources */,
-				1F847BC61DCC9DB600A47385 /* NSUserDefaults+Suite.m in Sources */,
 				1F3386E61A6B999600FC88C4 /* DOMNode+Text.m in Sources */,
 				CBFD8C4AB0565E2CCEAD0D28 /* NSString+LineOffsets.swift in Sources */,
 				C8A76B32D7F68CFFA9325B17 /* NSPasteboard+Types.swift in Sources */,
 				EB445ACCC2AD6C468AB56504 /* NSJSONSerialization+File.swift in Sources */,
 				210FE48651AB2493CF243494 /* NSColor+HTML.swift in Sources */,
 				475A3189992722EAA356B80C /* NSObject+HTMLTabularize.swift in Sources */,
+				AD5911B5113312E4A9E1E750 /* MPMainController.swift in Sources */,
+				5579CF95BB1F53D4649F5A7A /* MPDocument.swift in Sources */,
+				0FFAE57AFE5013CB55D9B986 /* MPDocument+Delegates.swift in Sources */,
+				1F51C2FB0E8BBA3CEDB1F71B /* MPDocument+Actions.swift in Sources */,
+				4904A8A24B701814A3FB471A /* MPDocument+Editor.swift in Sources */,
+				E94FBE2AE83CE7E403A5F43F /* MPPreferences.swift in Sources */,
+				28F60C590B14BC7B288CDD8C /* MPPreferencesViewController.swift in Sources */,
+				1B86EC41CEABC8E2B279427F /* MPGeneralPreferencesViewController.swift in Sources */,
+				8180E50A1E6EF25FA9C1915E /* MPMarkdownPreferencesViewController.swift in Sources */,
+				43D63ACB324BD6A3AE72801B /* MPEditorPreferencesViewController.swift in Sources */,
+				FA85C4DFFF174C36D36ADBD5 /* MPHtmlPreferencesViewController.swift in Sources */,
+				9A1A2BDA75C995E52402B0FF /* MPTerminalPreferencesViewController.swift in Sources */,
+				B036E0DB104119D87770B741 /* MPExportPanelAccessoryViewController.swift in Sources */,
+				CC59559F53696289C9657C6B /* MPRenderer.swift in Sources */,
+				1FB5652313743057BC6AA197 /* NSString+Lookup.swift in Sources */,
+				3442FB794A5D5CED4ED64AA6 /* MPUtilities.swift in Sources */,
+				E0E457F7ACC9D23D7672560A /* MPAsset.swift in Sources */,
+				8154096E1203E2200BE0BF07 /* MPFileType.swift in Sources */,
+				E9F6E259826A1A1A9728A8FA /* MPHomebrewSubprocessController.swift in Sources */,
+				29CFDCCD1F82905CA432B083 /* MPMathJaxListener.swift in Sources */,
+				CEE39FA09636A4745203F098 /* NSUserDefaults+Suite.swift in Sources */,
+				04938C39A5DABCF886C7BAE3 /* NSDocumentController+Document.swift in Sources */,
+				A7B6F45ADF6AD99C2CC17E1C /* MPPlugIn.swift in Sources */,
+				5560A3826B299863B354CAFC /* MPPlugInController.swift in Sources */,
+				84FC41BD126239212EDB7471 /* NSTextView+Autocomplete.swift in Sources */,
+				370D585B5762A55BD981DB5F /* MPDocumentSplitView.swift in Sources */,
+				6BBE18594DD4684AF614B3EE /* MPEditorView.swift in Sources */,
+				46B83C049CE02E67D4EA707E /* MPEditorView+LineHightlight.swift in Sources */,
+				E8186CBEA98452CBB826A030 /* MPToolbarController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1302,6 +1307,11 @@
 				1FFF301D1948A5320009AF24 /* MPStringLookupTests.m in Sources */,
 				7B0F8FEB63AB005E1DE937D6 /* MPMarkdownParserTests.m in Sources */,
 				DA4887E12570248E7062C52E /* MPSwiftPortTests.m in Sources */,
+				F32B91BBB8D1350E23BBC43F /* MPSwiftPortDocumentTests.m in Sources */,
+				12A8F2E60DC978EA2A542974 /* MPSwiftPortPreferencesTests.m in Sources */,
+				6B51C132A0D0FE6560380E8C /* MPSwiftPortRenderingTests.m in Sources */,
+				8C58FD6F7E3F430A6A842140 /* MPSwiftPortUtilitiesTests.m in Sources */,
+				D1E0B14E6905637D3E7B5483 /* MPSwiftPortViewsTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

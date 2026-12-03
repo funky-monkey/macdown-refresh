@@ -64,8 +64,8 @@ class MPHtmlPreferencesViewController: MPPreferencesViewController, @MainActor M
     @IBAction func invokeStylesheetFunction(_ sender: NSSegmentedControl) {
         switch sender.selectedSegment {
         case 0:     // Reveal
-            let dirPath = MPDataDirectory(kMPStylesDirectoryName)
-            let url = URL(fileURLWithPath: dirPath ?? "")
+            let dirPath = MPDataDirectory(kMPStylesDirectoryName as NSString)
+            let url = URL(fileURLWithPath: (dirPath as String?) ?? "")
             NSWorkspace.shared.activateFileViewerSelecting([url])
         case 1:     // Reload
             loadStylesheets()
@@ -84,8 +84,8 @@ class MPHtmlPreferencesViewController: MPPreferencesViewController, @MainActor M
         stylesheetSelect?.removeAllItems()
 
         let itemTitles = (MPListEntriesForDirectory(
-            kMPStylesDirectoryName,
-            MPFileNameHasExtensionProcessor(kMPStyleFileExtension)
+            kMPStylesDirectoryName as NSString,
+            MPFileNameHasExtensionProcessor(kMPStyleFileExtension as NSString)
         ) as? [String]) ?? []
 
         stylesheetSelect?.addItem(withTitle: "")

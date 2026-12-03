@@ -189,7 +189,7 @@ class MPMainController: NSObject, NSApplicationDelegate {
 
         let center = NotificationCenter.default
         center.addObserver(self, selector: #selector(showFirstLaunchTips),
-                           name: .MPDidDetectFreshInstallation,
+                           name: NSNotification.Name(MPDidDetectFreshInstallationNotification),
                            object: preferences)
         copyFiles()
     }
@@ -213,7 +213,7 @@ class MPMainController: NSObject, NSApplicationDelegate {
 
     private func copyFiles() {
         let manager = FileManager.default
-        let root = MPDataDirectory(nil)!
+        let root = MPDataDirectory(nil) as String
         if !manager.fileExists(atPath: root) {
             try? manager.createDirectory(atPath: root, withIntermediateDirectories: true, attributes: nil)
         }
@@ -221,7 +221,7 @@ class MPMainController: NSObject, NSApplicationDelegate {
         let bundle = Bundle.main
         for key in [kMPStylesDirectoryName, kMPThemesDirectoryName] {
             guard let dirSource = bundle.url(forResource: key, withExtension: "") else { continue }
-            let dirTarget = URL(fileURLWithPath: MPDataDirectory(key)!)
+            let dirTarget = URL(fileURLWithPath: MPDataDirectory(key as NSString) as String)
 
             // If the directory doesn't exist, just copy the whole thing.
             if !manager.fileExists(atPath: dirTarget.path) {
@@ -250,7 +250,7 @@ class MPMainController: NSObject, NSApplicationDelegate {
             if (try? url.checkResourceIsReachable()) == true {
                 c.openDocument(withContentsOf: url, display: true) { _, _, _ in }
             } else {
-                _ = try? c.createNewEmptyDocument(for: url, display: true)
+                _ = try? c.createNewEmptyDocument(forURL: url, display: true)
             }
         }
 

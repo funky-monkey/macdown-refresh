@@ -224,7 +224,7 @@ class MPDocument: NSDocument, NSSplitViewDelegate, NSTextViewDelegate,
     }
 
     @objc var html: String? {
-        return renderer?.currentHtml()
+        return renderer?.currentHtml
     }
 
     var toolbarVisible: Bool {
@@ -312,9 +312,9 @@ class MPDocument: NSDocument, NSSplitViewDelegate, NSTextViewDelegate,
         center.addObserver(self, selector: #selector(editorFrameDidChange(_:)),
                            name: NSView.frameDidChangeNotification, object: editor)
         center.addObserver(self, selector: #selector(didRequestEditorReload(_:)),
-                           name: .MPDidRequestEditorSetup, object: nil)
+                           name: NSNotification.Name(MPDidRequestEditorSetupNotification), object: nil)
         center.addObserver(self, selector: #selector(didRequestPreviewReload(_:)),
-                           name: .MPDidRequestPreviewRender, object: nil)
+                           name: NSNotification.Name(MPDidRequestPreviewRenderNotification), object: nil)
         center.addObserver(self, selector: #selector(willStartLiveScroll(_:)),
                            name: NSScrollView.willStartLiveScrollNotification,
                            object: editor.enclosingScrollView)

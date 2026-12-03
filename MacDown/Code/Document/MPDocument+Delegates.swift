@@ -73,7 +73,7 @@ extension MPDocument {
 
         if preferences.editorCompleteMatchingCharacters {
             let strikethrough = preferences.extensionStrikethough
-            if textView.completeMatchingCharactersForText(in: range, with: str,
+            if textView.completeMatchingCharactersForText(in: range, with: str ?? "",
                                                           strikethroughEnabled: strikethrough) {
                 return false
             }
@@ -132,7 +132,7 @@ extension MPDocument {
         let selectedRange = textView.selectedRange()
         if preferences.editorCompleteMatchingCharacters {
             let location = selectedRange.location
-            if textView.delete(matchingCharactersAround: UInt(location)) {
+            if textView.deleteMatchingCharacters(around: UInt(location)) {
                 return false
             }
         }

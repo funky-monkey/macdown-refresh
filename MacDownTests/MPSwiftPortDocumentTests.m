@@ -11,7 +11,6 @@
 #import <XCTest/XCTest.h>
 #import <WebKit/WebKit.h>
 #import "MacDown-Swift.h"
-#import "MPPreferences.h"
 
 @interface MPSwiftPortDocumentTests : XCTestCase
 @end

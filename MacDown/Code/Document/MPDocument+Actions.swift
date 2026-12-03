@@ -28,7 +28,7 @@ extension MPDocument {
         performAfterRender {
             let pasteboard = NSPasteboard.general
             pasteboard.clearContents()
-            if let html = self.renderer?.currentHtml() {
+            if let html = self.renderer?.currentHtml {
                 pasteboard.writeObjects([html as NSString])
             }
         }
@@ -52,8 +52,8 @@ extension MPDocument {
         panel.nameFieldStringValue = presumedFileName
 
         let controller = MPExportPanelAccessoryViewController()
-        controller.isStylesIncluded = (preferences.htmlStyleName as String?) != nil
-        controller.isHighlightingIncluded = preferences.htmlSyntaxHighlighting
+        controller.stylesIncluded = (preferences.htmlStyleName as String?) != nil
+        controller.highlightingIncluded = preferences.htmlSyntaxHighlighting
         panel.accessoryView = controller.view
 
         guard let w = windowForSheet else { return }
@@ -61,8 +61,8 @@ extension MPDocument {
             if result != .OK {
                 return
             }
-            let styles = controller.isStylesIncluded
-            let highlighting = controller.isHighlightingIncluded
+            let styles = controller.stylesIncluded
+            let highlighting = controller.highlightingIncluded
             let exportURL = panel.url
             self.lastHtmlExportOperation = { [weak weakSelf = self] in
                 weakSelf?.performAfterRender {
@@ -137,31 +137,31 @@ extension MPDocument {
     }
 
     @IBAction func toggleStrong(_ sender: Any?) {
-        _ = editor?.toggle(forMarkupPrefix: "**", suffix: "**")
+        _ = editor?.toggleForMarkupPrefix("**", suffix: "**")
     }
 
     @IBAction func toggleEmphasis(_ sender: Any?) {
-        _ = editor?.toggle(forMarkupPrefix: "*", suffix: "*")
+        _ = editor?.toggleForMarkupPrefix("*", suffix: "*")
     }
 
     @IBAction func toggleInlineCode(_ sender: Any?) {
-        _ = editor?.toggle(forMarkupPrefix: "`", suffix: "`")
+        _ = editor?.toggleForMarkupPrefix("`", suffix: "`")
     }
 
     @IBAction func toggleStrikethrough(_ sender: Any?) {
-        _ = editor?.toggle(forMarkupPrefix: "~~", suffix: "~~")
+        _ = editor?.toggleForMarkupPrefix("~~", suffix: "~~")
     }
 
     @IBAction func toggleUnderline(_ sender: Any?) {
-        _ = editor?.toggle(forMarkupPrefix: "_", suffix: "_")
+        _ = editor?.toggleForMarkupPrefix("_", suffix: "_")
     }
 
     @IBAction func toggleHighlight(_ sender: Any?) {
-        _ = editor?.toggle(forMarkupPrefix: "==", suffix: "==")
+        _ = editor?.toggleForMarkupPrefix("==", suffix: "==")
     }
 
     @IBAction func toggleComment(_ sender: Any?) {
-        _ = editor?.toggle(forMarkupPrefix: "<!--", suffix: "-->")
+        _ = editor?.toggleForMarkupPrefix("<!--", suffix: "-->")
     }
 
     @IBAction func toggleLink(_ sender: Any?) {
@@ -175,7 +175,7 @@ extension MPDocument {
     // toggleLink: and toggleImage: were identical apart from the prefix.
     private func toggleLinkOrImage(prefix: String) {
         guard let editor else { return }
-        let inserted = editor.toggle(forMarkupPrefix: prefix, suffix: "]()")
+        let inserted = editor.toggleForMarkupPrefix(prefix, suffix: "]()")
         if !inserted {
             return
         }
@@ -345,7 +345,7 @@ extension MPDocument {
             return title
         }
 
-        title = string.title()
+        title = string.titleString()
         guard var title else {
             return NSLocalizedString("Untitled", comment: "default filename if no title can be determined")
         }
@@ -426,7 +426,7 @@ extension MPDocument {
         let controller = NSDocumentController.shared
 
         do {
-            _ = try controller.createNewEmptyDocument(for: url, display: true)
+            _ = try controller.createNewEmptyDocument(forURL: url, display: true)
         } catch {
             let alert = NSAlert()
             var template = NSLocalizedString("Can\u{2019}t create file:\n%@",
