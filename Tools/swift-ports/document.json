@@ -1,0 +1,7 @@
+{
+  "ported": [
+    { "swift": "MacDown/Code/Application/MPMainController.swift",
+      "removes": [ "MacDown/Code/Application/MPMainController.h", "MacDown/Code/Application/MPMainController.m" ] }
+  ],
+  "tests": []
+}

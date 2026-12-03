@@ -1,0 +1,292 @@
+//
+//  MPMainController.swift
+//  MacDown
+//
+//  Swift port of MPMainController.{h,m}; behaviour is unchanged.
+//
+//  Created by Tzu-ping Chung  on 7/06/2014.
+//  Copyright (c) 2014 Tzu-ping Chung . All rights reserved.
+//
+
+import AppKit
+
+private let kMPTreatLastSeenStampKey = "treatLastSeenStamp"
+
+@MainActor
+private func MPOpenBundledFile(_ resource: String, _ ext: String) {
+    guard let source = Bundle.main.url(forResource: resource, withExtension: ext) else { return }
+    let filename = (source.absoluteString as NSString).lastPathComponent
+    guard let target = NSURL.fileURL(withPathComponents: [NSTemporaryDirectory(), filename]) else { return }
+    let manager = FileManager.default
+    try? manager.removeItem(at: target)
+    guard (try? manager.copyItem(at: source, to: target)) != nil else { return }
+
+    let c = NSDocumentController.shared
+    c.openDocument(withContentsOf: target, display: true) { document, wasOpen, error in
+        guard let document, !wasOpen, error == nil else { return }
+        let frame = NSScreen.main?.visibleFrame ?? .zero
+        for wc in document.windowControllers {
+            wc.window?.setFrame(frame, display: true)
+        }
+    }
+}
+
+@MainActor
+private func treat() {
+    guard let info = MPGetDataMap("treats"), let name = info["name"] as? String else { return }
+    if !NSUserName().lowercased().hasPrefix(name) && !NSFullUserName().lowercased().hasPrefix(name) {
+        return
+    }
+
+    let data = info["data"] as? [AnyHashable: Any]
+    let comps = Calendar.current.dateComponents([.day, .month, .year], from: Date())
+    let month = comps.month ?? 0, day = comps.day ?? 0, year = comps.year ?? 0
+
+    let key = String(format: "%02ld%02ld", month, day)
+    guard let treat = data?[key] else { return }   // No matching treat.
+
+    let stamp = String(format: "%ld%02ld%02ld", year, month, day)
+
+    // User has seen this treat today.
+    let defaults = UserDefaults.standard
+    if let seen = defaults.object(forKey: kMPTreatLastSeenStampKey) as? String, seen == stamp {
+        return
+    }
+
+    defaults.set(stamp, forKey: kMPTreatLastSeenStampKey)
+    guard let url = NSURL.fileURL(withPathComponents: [NSTemporaryDirectory(), key]) else { return }
+    try? (treat as? Data)?.write(to: url)
+
+    // Make sure this is opened last and immediately visible.
+    let c = NSDocumentController.shared
+    OperationQueue.main.addOperation {
+        MainActor.assumeIsolated {
+            c.openDocument(withContentsOf: url, display: true) { _, _, _ in }
+        }
+    }
+}
+
+@objc(MPMainController)
+@MainActor
+class MPMainController: NSObject, NSApplicationDelegate {
+
+    private var _preferencesWindowController: NSWindowController?
+
+    @objc var preferences: MPPreferences {
+        return MPPreferences.sharedInstance()
+    }
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        NSAppleEventManager.shared().setEventHandler(
+            self,
+            andSelector: #selector(openUrlSchemeAppleEvent(_:withReplyEvent:)),
+            forEventClass: AEEventClass(kInternetEventClass),
+            andEventID: AEEventID(kAEGetURL))
+
+        // The command-line tool (macdown) writes pending files to the preferences
+        // suite and posts this notification, so they open even when the app is not
+        // (or cannot become) the active app. Also pick up anything written before
+        // this launch finished.
+        let handoffName = Bundle.main.bundleIdentifier! + ".handoff"
+        DistributedNotificationCenter.default().addObserver(
+            self, selector: #selector(handoffNotificationReceived(_:)),
+            name: NSNotification.Name(handoffName), object: nil,
+            suspensionBehavior: .deliverImmediately)
+        openPendingPipedContent()
+        openPendingFiles()
+    }
+
+    @objc func handoffNotificationReceived(_ notification: Notification) {
+        openPendingPipedContent()
+        openPendingFiles()
+        NSApp.activate(ignoringOtherApps: true)
+    }
+
+    // Open a file from a browser with url of the form :
+    // "x-macdown://open?url=file:///path/to/a/file&line=123&column=45"
+    @objc(openUrlSchemeAppleEvent:withReplyEvent:)
+    func openUrlSchemeAppleEvent(_ event: NSAppleEventDescriptor, withReplyEvent reply: NSAppleEventDescriptor) {
+        guard let urlString = event.paramDescriptor(forKeyword: AEKeyword(keyDirectObject))?.stringValue else {
+            return
+        }
+        guard let url = NSURL(string: urlString) else { return }
+        guard let urlComponents = NSURLComponents(url: url as URL, resolvingAgainstBaseURL: false) else {
+            return
+        }
+        guard let host = urlComponents.host, host == "open" else { return }
+        guard let queryItems = urlComponents.queryItems else { return }
+        guard let fileParam = value(forKey: "url", fromQueryItems: queryItems) else { return }
+        let lineParam = value(forKey: "line", fromQueryItems: queryItems)
+        let columnParam = value(forKey: "column", fromQueryItems: queryItems)
+
+        guard let target = NSURL(string: fileParam) else { return }
+
+        // NSUInteger conversion of -integerValue, as in the original (negative values wrap).
+        var lineNumber = UInt(bitPattern: (lineParam.map { $0 as NSString }?.integerValue) ?? 0)
+        var columnNumber = UInt(bitPattern: (columnParam.map { $0 as NSString }?.integerValue) ?? 0)
+        if lineNumber < 1 { lineNumber = 1 }
+        if columnNumber < 1 { columnNumber = 1 }
+        let line = lineNumber, column = columnNumber
+        let c = NSDocumentController.shared
+        c.openDocument(withContentsOf: target as URL, display: true) { document, wasOpen, error in
+            guard let document, error == nil else { return }
+            let editor = document.value(forKey: "editor") as? MPEditorView
+            if wasOpen {
+                editor?.placeInsertionPoint(atLine: NSNumber(value: line), column: NSNumber(value: column))
+            } else {
+                let frame = NSScreen.main?.visibleFrame ?? .zero
+                for wc in document.windowControllers {
+                    wc.window?.setFrame(frame, display: true)
+                }
+                editor?.insertionPointLine = NSNumber(value: line)
+                editor?.insertionPointColumn = NSNumber(value: column)
+            }
+        }
+    }
+
+    private func value(forKey key: String, fromQueryItems queryItems: [URLQueryItem]) -> String? {
+        let predicate = NSPredicate(format: "name=%@", key)
+        let item = (queryItems as NSArray).filtered(using: predicate).first as? URLQueryItem
+        return item?.value
+    }
+
+    private var preferencesWindowController: NSWindowController {
+        if _preferencesWindowController == nil {
+            let vcs: [Any] = [
+                MPGeneralPreferencesViewController(),
+                MPMarkdownPreferencesViewController(),
+                MPEditorPreferencesViewController(),
+                MPHtmlPreferencesViewController(),
+                MPTerminalPreferencesViewController(),
+            ]
+            let title = NSLocalizedString("Preferences", comment: "Preferences window title.")
+
+            let wc = MASPreferencesWindowController(viewControllers: vcs, title: title)
+            _preferencesWindowController = wc
+            if #available(macOS 11.0, *) {
+                wc.window?.toolbarStyle = .preference
+            }
+        }
+        return _preferencesWindowController!
+    }
+
+    @IBAction func showPreferencesWindow(_ sender: Any?) {
+        preferencesWindowController.showWindow(nil)
+    }
+
+    @IBAction func showHelp(_ sender: Any?) {
+        MPOpenBundledFile("help", "md")
+    }
+
+    @IBAction func showContributing(_ sender: Any?) {
+        MPOpenBundledFile("contribute", "md")
+    }
+
+    // MARK: - Override
+
+    override init() {
+        super.init()
+
+        let center = NotificationCenter.default
+        center.addObserver(self, selector: #selector(showFirstLaunchTips),
+                           name: .MPDidDetectFreshInstallation,
+                           object: preferences)
+        copyFiles()
+    }
+
+    // MARK: - NSApplicationDelegate
+
+    func applicationShouldOpenUntitledFile(_ sender: NSApplication) -> Bool {
+        if (preferences.filesToOpen?.count ?? 0) != 0 || preferences.pipedContentFileToOpen != nil {
+            return false
+        }
+        return !preferences.supressesUntitledDocumentOnLaunch
+    }
+
+    func applicationDidBecomeActive(_ notification: Notification) {
+        openPendingPipedContent()
+        openPendingFiles()
+        treat()
+    }
+
+    // MARK: - Private
+
+    private func copyFiles() {
+        let manager = FileManager.default
+        let root = MPDataDirectory(nil)!
+        if !manager.fileExists(atPath: root) {
+            try? manager.createDirectory(atPath: root, withIntermediateDirectories: true, attributes: nil)
+        }
+
+        let bundle = Bundle.main
+        for key in [kMPStylesDirectoryName, kMPThemesDirectoryName] {
+            guard let dirSource = bundle.url(forResource: key, withExtension: "") else { continue }
+            let dirTarget = URL(fileURLWithPath: MPDataDirectory(key)!)
+
+            // If the directory doesn't exist, just copy the whole thing.
+            if !manager.fileExists(atPath: dirTarget.path) {
+                try? manager.copyItem(at: dirSource, to: dirTarget)
+                continue
+            }
+
+            // Check for existence of each file and copy if it's not there.
+            let contents = (try? manager.contentsOfDirectory(
+                at: dirSource, includingPropertiesForKeys: nil, options: [])) ?? []
+            for fileSource in contents {
+                let name = fileSource.lastPathComponent
+                let fileTarget = dirTarget.appendingPathComponent(name)
+                if !manager.fileExists(atPath: fileTarget.path) {
+                    try? manager.copyItem(at: fileSource, to: fileTarget)
+                }
+            }
+        }
+    }
+
+    private func openPendingFiles() {
+        let c = NSDocumentController.shared
+
+        for path in (preferences.filesToOpen as? [String]) ?? [] {
+            let url = URL(fileURLWithPath: path)
+            if (try? url.checkResourceIsReachable()) == true {
+                c.openDocument(withContentsOf: url, display: true) { _, _, _ in }
+            } else {
+                _ = try? c.createNewEmptyDocument(for: url, display: true)
+            }
+        }
+
+        preferences.filesToOpen = nil
+        preferences.synchronize()
+    }
+
+    private func openPendingPipedContent() {
+        let c = NSDocumentController.shared
+
+        if let pipedPath = preferences.pipedContentFileToOpen {
+            let pipedContentFileToOpenURL = URL(fileURLWithPath: pipedPath as String)
+            let pipedContentString = try? NSString(contentsOf: pipedContentFileToOpenURL,
+                                                   encoding: String.Encoding.utf8.rawValue)
+
+            var document: MPDocument?
+            var openDocumentFailed = false
+            do {
+                document = try c.openUntitledDocumentAndDisplay(true) as? MPDocument
+            } catch {
+                openDocumentFailed = true
+            }
+
+            if let document, !openDocumentFailed, let pipedContentString {
+                document.markdown = pipedContentString as String
+            }
+
+            preferences.pipedContentFileToOpen = nil
+            preferences.synchronize()
+        }
+    }
+
+    // MARK: - Notification handler
+
+    @objc private func showFirstLaunchTips() {
+        showHelp(nil)
+        showContributing(nil)
+    }
+}
