@@ -27,10 +27,16 @@ extension MPDocument {
         setPaperMode(false)
     }
 
-    /// Re-evaluates paper mode from the preference and the current full-screen state.
+    /// View > Distraction-Free Writing: the paper sheet on demand, in a window or in full screen.
+    @IBAction func toggleDistractionFree(_ sender: Any?) {
+        setPaperMode(!paperModeActive)
+    }
+
+    /// Re-evaluates paper mode from the preference and the current full-screen state. Outside full
+    /// screen it leaves a sheet that was switched on by hand alone.
     func updatePaperMode() {
-        let isFullScreen = windowForSheet?.styleMask.contains(.fullScreen) ?? false
-        setPaperMode(isFullScreen && preferences.editorPaperInFullScreen)
+        guard windowForSheet?.styleMask.contains(.fullScreen) ?? false else { return }
+        setPaperMode(preferences.editorPaperInFullScreen)
     }
 
     private func setPaperMode(_ on: Bool) {

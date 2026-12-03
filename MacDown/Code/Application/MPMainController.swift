@@ -234,6 +234,11 @@ class MPMainController: NSObject, NSApplicationDelegate {
         let parent = NSMenuItem(title: title, action: nil, keyEquivalent: "")
         parent.submenu = submenu
         viewMenu.addItem(.separator())
+        // No target: the action travels the responder chain to the front document.
+        let paper = NSMenuItem(title: NSLocalizedString("Distraction-Free Writing", comment: "View menu item."),
+                               action: #selector(MPDocument.toggleDistractionFree(_:)), keyEquivalent: "d")
+        paper.keyEquivalentModifierMask = [.command, .shift]
+        viewMenu.addItem(paper)
         viewMenu.addItem(parent)
     }
 

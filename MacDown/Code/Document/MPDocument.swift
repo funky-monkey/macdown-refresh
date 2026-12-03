@@ -587,6 +587,9 @@ class MPDocument: NSDocument, NSSplitViewDelegate, NSTextViewDelegate,
         if action == #selector(exportPdfAgain(_:)) {
             result = lastPdfExportOperation != nil
         }
+        if action == #selector(toggleDistractionFree(_:)) {
+            (item as? NSMenuItem)?.state = paperModeActive ? .on : .off
+        }
         if action == #selector(toggleToolbar(_:)) {
             let it = item as? NSMenuItem
             it?.title = toolbarVisible ?
