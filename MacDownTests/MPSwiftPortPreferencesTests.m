@@ -342,7 +342,8 @@
     XCTAssertEqual(fresh.editorVerticalInset, 30.0);
     XCTAssertEqual(fresh.editorLineSpacing, 3.0);
     XCTAssertTrue(fresh.editorSyncScrolling);
-    XCTAssertEqualObjects(fresh.htmlStyleName, @"GitHub2");
+    // Changed on purpose: the preview follows the editor theme by default.
+    XCTAssertEqualObjects(fresh.htmlStyleName, @"Match editor theme");
     XCTAssertEqualObjects(fresh.htmlDefaultDirectoryUrl,
                           [NSURL fileURLWithPath:NSHomeDirectory() isDirectory:YES]);
     XCTAssertEqual(fresh.editorMaximumWidth, 1000.0);

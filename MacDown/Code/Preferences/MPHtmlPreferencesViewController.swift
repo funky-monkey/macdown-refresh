@@ -44,10 +44,11 @@ class MPHtmlPreferencesViewController: MPPreferencesViewController, @MainActor M
     @IBAction func changeStylesheet(_ sender: NSPopUpButton) {
         let title = sender.selectedItem?.title
 
-        // Special case: the first (empty) item. No stylesheets will be used.
+        // Special case: the empty item. No stylesheets will be used.
         if title == nil || title!.isEmpty {
             preferences.htmlStyleName = nil
         } else {
+            // Includes "Match editor theme", stored under its own title.
             preferences.htmlStyleName = title
         }
     }
@@ -88,6 +89,8 @@ class MPHtmlPreferencesViewController: MPPreferencesViewController, @MainActor M
             MPFileNameHasExtensionProcessor(kMPStyleFileExtension as NSString)
         ) as? [String]) ?? []
 
+        // First: follow the editor theme. Then the empty item (no stylesheet), then the files.
+        stylesheetSelect?.addItem(withTitle: kMPMatchEditorThemeStyleName)
         stylesheetSelect?.addItem(withTitle: "")
         stylesheetSelect?.addItems(withTitles: itemTitles)
 

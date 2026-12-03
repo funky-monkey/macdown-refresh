@@ -339,7 +339,8 @@ extension MPDocument {
     }
 
     nonisolated func rendererStyleName(_ renderer: MPRenderer!) -> String! {
-        return preferences.htmlStyleName as String?
+        return MPPreviewStyle.resolvedStyleName(forPreference: preferences.htmlStyleName as String?,
+                                                editorTheme: preferences.editorStyleName as String?)
     }
 
     nonisolated func rendererDetectsFrontMatter(_ renderer: MPRenderer!) -> Bool {

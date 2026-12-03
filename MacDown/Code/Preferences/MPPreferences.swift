@@ -226,7 +226,7 @@ class MPPreferences: PAPreferences {
         editorVerticalInset = kMPDefaultEditorVerticalInset
         editorLineSpacing = kMPDefaultEditorLineSpacing
         editorSyncScrolling = kMPDefaultEditorSyncScrolling
-        htmlStyleName = kMPDefaultHtmlStyleName
+        htmlStyleName = kMPMatchEditorThemeStyleName
         htmlDefaultDirectoryUrl = URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true)
     }
 
@@ -251,6 +251,16 @@ class MPPreferences: PAPreferences {
         }
         if defaults.object(forKey: "htmlDetectFrontMatter") == nil {
             htmlDetectFrontMatter = true
+        }
+        // One-time migration: the preview now follows the editor theme. Users still on the old
+        // default style, or with a preview style that simply equals their editor theme (a manual
+        // match), move over; anyone who picked a different style on purpose keeps it.
+        if defaults.object(forKey: "previewFollowsEditorThemeMigrated") == nil {
+            let style = htmlStyleName as String?
+            if style == kMPDefaultHtmlStyleName || (style != nil && style == (editorStyleName as String?)) {
+                htmlStyleName = kMPMatchEditorThemeStyleName
+            }
+            defaults.set(true, forKey: "previewFollowsEditorThemeMigrated")
         }
         if defaults.object(forKey: "htmlTemplateName") == nil {
             htmlTemplateName = "Default"
