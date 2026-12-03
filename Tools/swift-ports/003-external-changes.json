@@ -18,6 +18,7 @@
     }
   ],
   "tests": [
-    "MacDownTests/MPTextDiffTests.m"
+    "MacDownTests/MPTextDiffTests.m",
+    "MacDownTests/MPHighlighterScrollTests.m"
   ]
 }

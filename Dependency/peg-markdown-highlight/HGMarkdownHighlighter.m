@@ -32,6 +32,8 @@ void styleparsing_error_callback(char *error_message, int line_number, void *con
 	NSFontTraitMask _clearFontTraitMask;
 	pmh_element **_cachedElements;
 	NSOperationQueue *_parseHighlightsQueue;
+	// The characters that got their style already, so scrolling inside them needs no work.
+	NSRange _styledRange;
 	BOOL _styleDependenciesPending;
 	NSMutableArray *_styleParsingErrors;
 	CGFloat _defaultTextSize;
@@ -53,6 +55,7 @@ void styleparsing_error_callback(char *error_message, int line_number, void *con
 		return nil;
 	
 	_cachedElements = NULL;
+	_styledRange = NSMakeRange(NSNotFound, 0);
 	_styleDependenciesPending = NO;
 	_styleParsingErrors = [NSMutableArray array];
 	
@@ -363,9 +366,13 @@ void styleparsing_error_callback(char *error_message, int line_number, void *con
 - (void) applyVisibleRangeHighlighting
 {
 	NSRect visibleRect = [[[self.targetTextView enclosingScrollView] contentView] documentVisibleRect];
+	// Style a screen above and below the visible part too, so that text that scrolls into view is
+	// styled already (unstyled text shows in the base font and then jumps to the theme's font).
+	visibleRect = NSInsetRect(visibleRect, 0.0, -visibleRect.size.height);
     NSLayoutManager *layoutManager = [self.targetTextView layoutManager];
 	NSRange visibleGlyphRange = [layoutManager glyphRangeForBoundingRect:visibleRect inTextContainer:[self.targetTextView textContainer]];
 	NSRange visibleCharRange = [layoutManager characterRangeForGlyphRange:visibleGlyphRange actualGlyphRange:NULL];
+	_styledRange = visibleCharRange;
     
 	if (_cachedElements == NULL)
 		return;
@@ -403,6 +410,7 @@ void styleparsing_error_callback(char *error_message, int line_number, void *con
 
 - (void)textViewTextDidChange:(NSNotification *)notification
 {
+	_styledRange = NSMakeRange(NSNotFound, 0);
 	if (!self.waitInterval) {
 		[self requestParsing];
 	}
@@ -419,16 +427,18 @@ void styleparsing_error_callback(char *error_message, int line_number, void *con
 {
 	if (_cachedElements == NULL)
 		return;
-    
-	[_parseHighlightsQueue cancelAllOperations];
-	[_parseHighlightsQueue addOperationWithBlock:^{
-		// No need to over render, set a delay
-		usleep(1000000 * 0.1);
 
-		dispatch_async(dispatch_get_main_queue(), ^{
-			[self applyVisibleRangeHighlighting];
-		});
-	}];
+	// Nothing to do while the visible part is still inside what has been styled.
+	NSRect visibleRect = [[[self.targetTextView enclosingScrollView] contentView] documentVisibleRect];
+	NSLayoutManager *layoutManager = [self.targetTextView layoutManager];
+	NSRange glyphs = [layoutManager glyphRangeForBoundingRect:visibleRect inTextContainer:[self.targetTextView textContainer]];
+	NSRange chars = [layoutManager characterRangeForGlyphRange:glyphs actualGlyphRange:NULL];
+	if (_styledRange.location != NSNotFound
+		&& NSLocationInRange(chars.location, _styledRange)
+		&& NSMaxRange(chars) <= NSMaxRange(_styledRange))
+		return;
+
+	[self applyVisibleRangeHighlighting];
 }
 
 
