@@ -11,6 +11,10 @@
     {
       "swift": "MacDown/Code/View/MPDiffSheet.swift",
       "removes": []
+    },
+    {
+      "swift": "MacDown/Code/Document/MPDocument+PaperMode.swift",
+      "removes": []
     }
   ],
   "tests": [

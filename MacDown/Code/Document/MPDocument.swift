@@ -41,7 +41,7 @@ let MPEditorPreferencesToObserve: [String] = [
     "editorHorizontalInset", "editorVerticalInset",
     "editorWidthLimited", "editorMaximumWidth", "editorLineSpacing",
     "editorOnRight", "editorStyleName", "editorShowWordCount",
-    "editorScrollsPastEnd",
+    "editorScrollsPastEnd", "editorPaperInFullScreen", "editorShowPageBreaks",
 ]
 
 private func MPRectStringForAutosaveName(_ name: String) -> String? {
@@ -163,6 +163,10 @@ class MPDocument: NSDocument, NSSplitViewDelegate, NSTextViewDelegate,
     var highlighter: HGMarkdownHighlighter?
     var renderer: MPRenderer?
     var previousSplitRatio: CGFloat = -1.0
+    /// Paper mode (distraction-free writing in full screen): whether it is on, and whether it hid the
+    /// preview pane, so that leaving full screen can bring it back.
+    var paperModeActive = false
+    var paperModeHidPreview = false
     var manualRender = false
     var copying = false
     @objc var printing = false
@@ -276,6 +280,7 @@ class MPDocument: NSDocument, NSSplitViewDelegate, NSTextViewDelegate,
             autosaveName = fileURL.absoluteString
         }
         _ = controller.window?.setFrameAutosaveName(autosaveName)
+        if let window = controller.window { registerPaperModeObservers(for: window) }
         self.autosaveName = autosaveName
 
         // Perform initial resizing manually because for some reason untitled

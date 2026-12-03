@@ -95,6 +95,8 @@ class MPPreferences: PAPreferences {
     @NSManaged var editorLineSpacing: CGFloat
     @NSManaged var editorWidthLimited: Bool
     @NSManaged var editorMaximumWidth: CGFloat
+    @NSManaged var editorPaperInFullScreen: Bool
+    @NSManaged var editorShowPageBreaks: Bool
     @NSManaged var editorOnRight: Bool
     @NSManaged var editorShowWordCount: Bool
     @NSManaged var editorWordCountType: Int
@@ -242,6 +244,12 @@ class MPPreferences: PAPreferences {
     /// checks.
     private func loadDefaultUserDefaults() {
         let defaults = UserDefaults.standard
+        if defaults.object(forKey: "editorPaperInFullScreen") == nil {
+            editorPaperInFullScreen = true
+        }
+        if defaults.object(forKey: "editorShowPageBreaks") == nil {
+            editorShowPageBreaks = true
+        }
         if defaults.object(forKey: "editorMaximumWidth") == nil {
             editorMaximumWidth = 1000.0
         }

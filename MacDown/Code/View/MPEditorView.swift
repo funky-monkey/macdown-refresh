@@ -44,6 +44,20 @@ class MPEditorView: NSTextView, NSTextViewDelegate {
         }
     }
 
+    /// Distraction-free writing: the text sits on a sheet of paper in the middle of the window.
+    static let paperWidth: CGFloat = 780
+    static let paperMargin: CGFloat = 70
+    /// A4 proportions, so the page-break lines fall where a printed page would end.
+    static let paperPageHeight: CGFloat = 780 * 297 / 210
+
+    @objc var paperMode = false {
+        didSet { if paperMode != oldValue { needsDisplay = true } }
+    }
+
+    @objc var showsPageBreaks = true {
+        didSet { if showsPageBreaks != oldValue { needsDisplay = true } }
+    }
+
     /// If set, the insertion point will be placed on that line when file is open.
     @objc var insertionPointLine: NSNumber?
 
@@ -200,7 +214,45 @@ class MPEditorView: NSTextView, NSTextViewDelegate {
 
     override func drawBackground(in rect: NSRect) {
         super.drawBackground(in: rect)
+        if paperMode { drawPaper(in: rect) }
         drawInsertionPointLineHighlight()
+    }
+
+    /// The desk around the sheet, the sheet itself, and (optionally) a dashed line where each page ends.
+    private func drawPaper(in dirtyRect: NSRect) {
+        let paper = backgroundColor.usingColorSpace(.sRGB) ?? backgroundColor
+        // The desk is always darker than the sheet.
+        let isLight = paper.brightnessComponent > 0.5
+        let desk = paper.blended(withFraction: isLight ? 0.08 : 0.35, of: .black) ?? paper
+        let ink = isLight ? NSColor.black : NSColor.white
+
+        desk.setFill()
+        dirtyRect.fill()
+
+        let width = min(Self.paperWidth, bounds.width)
+        let sheet = NSRect(x: ((bounds.width - width) / 2).rounded(), y: bounds.minY,
+                           width: width, height: bounds.height)
+        paper.setFill()
+        sheet.intersection(dirtyRect).fill()
+        ink.withAlphaComponent(0.14).setFill()
+        NSRect(x: sheet.minX - 1, y: dirtyRect.minY, width: 1, height: dirtyRect.height).fill()
+        NSRect(x: sheet.maxX, y: dirtyRect.minY, width: 1, height: dirtyRect.height).fill()
+
+        guard showsPageBreaks else { return }
+        let first = max(1, Int(dirtyRect.minY / Self.paperPageHeight))
+        let last = Int(dirtyRect.maxY / Self.paperPageHeight)
+        guard first <= last else { return }
+        let dash = NSBezierPath()
+        dash.setLineDash([6, 4], count: 2, phase: 0)
+        dash.lineWidth = 1
+        ink.withAlphaComponent(0.3).setStroke()
+        for page in first...last {
+            let y = (CGFloat(page) * Self.paperPageHeight).rounded() + 0.5
+            dash.removeAllPoints()
+            dash.move(to: NSPoint(x: sheet.minX, y: y))
+            dash.line(to: NSPoint(x: sheet.maxX, y: y))
+            dash.stroke()
+        }
     }
 
     // MARK: - Private

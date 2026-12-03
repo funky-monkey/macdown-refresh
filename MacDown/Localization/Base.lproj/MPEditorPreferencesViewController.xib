@@ -19,7 +19,7 @@
         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
         <customView id="Hz6-mo-xeY">
-            <rect key="frame" x="0.0" y="0.0" width="482" height="402"/>
+            <rect key="frame" x="0.0" y="0.0" width="482" height="442"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <textField verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="g0N-qr-H8K">
@@ -310,6 +310,26 @@
                                     <binding destination="-2" name="enabled" keyPath="self.preferences.editorInsertPrefixInBlock" id="U69-jO-NZV"/>
                                 </connections>
                             </button>
+                            <button translatesAutoresizingMaskIntoConstraints="NO" id="pP1-aA-pr1">
+                                <rect key="frame" x="16" y="-23" width="415" height="18"/>
+                                <buttonCell key="cell" type="check" title="Write on a sheet of paper in full screen" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="pP1-cC-ell">
+                                    <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <binding destination="-2" name="value" keyPath="self.preferences.editorPaperInFullScreen" id="pP1-bB-nd1"/>
+                                </connections>
+                            </button>
+                            <button translatesAutoresizingMaskIntoConstraints="NO" id="pP2-aA-pr2">
+                                <rect key="frame" x="16" y="-23" width="415" height="18"/>
+                                <buttonCell key="cell" type="check" title="Show page breaks on the paper" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="pP2-cC-ell">
+                                    <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <binding destination="-2" name="value" keyPath="self.preferences.editorShowPageBreaks" id="pP2-bB-nd2"/>
+                                </connections>
+                            </button>
                             <button translatesAutoresizingMaskIntoConstraints="NO" id="CXK-QF-WSK">
                                 <rect key="frame" x="16" y="97" width="415" height="18"/>
                                 <buttonCell key="cell" type="check" title="Automatically insert line prefix for the current block" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="zGb-kg-2CJ">
@@ -343,10 +363,16 @@
                             <constraint firstItem="NV7-zh-ydN" firstAttribute="top" secondItem="CXK-QF-WSK" secondAttribute="bottom" constant="6" symbolic="YES" id="oAM-9C-rnP"/>
                             <constraint firstItem="Hdc-ZZ-0Bg" firstAttribute="leading" secondItem="nxG-74-mdM" secondAttribute="leading" id="pGd-1r-h4g"/>
                             <constraint firstItem="B3N-s7-0vd" firstAttribute="top" secondItem="NV7-zh-ydN" secondAttribute="bottom" constant="6" symbolic="YES" id="z6Q-dF-r1X"/>
+                            <constraint firstItem="pP1-aA-pr1" firstAttribute="top" secondItem="hSa-rl-wPT" secondAttribute="bottom" constant="6" symbolic="YES" id="pP1-tT-op1"/>
+                            <constraint firstItem="pP1-aA-pr1" firstAttribute="leading" secondItem="hSa-rl-wPT" secondAttribute="leading" id="pP1-lL-ea1"/>
+                            <constraint firstItem="pP1-aA-pr1" firstAttribute="trailing" secondItem="hSa-rl-wPT" secondAttribute="trailing" id="pP1-rR-ai1"/>
+                            <constraint firstItem="pP2-aA-pr2" firstAttribute="top" secondItem="pP1-aA-pr1" secondAttribute="bottom" constant="6" symbolic="YES" id="pP2-tT-op2"/>
+                            <constraint firstItem="pP2-aA-pr2" firstAttribute="leading" secondItem="pP1-aA-pr1" secondAttribute="leading" id="pP2-lL-ea2"/>
+                            <constraint firstItem="pP2-aA-pr2" firstAttribute="trailing" secondItem="pP1-aA-pr1" secondAttribute="trailing" id="pP2-rR-ai2"/>
                         </constraints>
                     </view>
                     <constraints>
-                        <constraint firstAttribute="height" constant="175" id="8f4-Vw-KzM"/>
+                        <constraint firstAttribute="height" constant="215" id="8f4-Vw-KzM"/>
                     </constraints>
                 </box>
             </subviews>

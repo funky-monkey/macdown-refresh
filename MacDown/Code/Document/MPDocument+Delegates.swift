@@ -440,7 +440,7 @@ extension MPDocument {
     }
 
     @objc func editorFrameDidChange(_ notification: Notification) {
-        if preferences.editorWidthLimited {
+        if preferences.editorWidthLimited || paperModeActive {
             adjustEditorInsets()
         }
     }

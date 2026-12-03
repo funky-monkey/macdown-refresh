@@ -103,6 +103,12 @@ extension MPDocument {
             adjustEditorInsets()
         }
 
+        if changedKey == nil || changedKey == "editorPaperInFullScreen"
+            || changedKey == "editorShowPageBreaks" {
+            editor.showsPageBreaks = preferences.editorShowPageBreaks
+            updatePaperMode()
+        }
+
         if changedKey == nil || changedKey == "editorBaseFontInfo"
             || changedKey == "editorStyleName"
             || changedKey == "editorLineSpacing" {
@@ -212,6 +218,13 @@ extension MPDocument {
     }
 
     func adjustEditorInsets() {
+        if paperModeActive {
+            // The sheet is centred; the text column sits inside it, inside the margin.
+            let sheet = min(MPEditorView.paperWidth, editor.frame.size.width)
+            let x = (editor.frame.size.width - sheet) / 2 + MPEditorView.paperMargin
+            editor.textContainerInset = NSSize(width: max(x, MPEditorView.paperMargin), height: MPEditorView.paperMargin)
+            return
+        }
         var x = preferences.editorHorizontalInset
         let y = preferences.editorVerticalInset
         if preferences.editorWidthLimited {
