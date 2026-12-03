@@ -12,7 +12,7 @@
 #import <hoedown/document.h>
 #import <HBHandlebars/HBHandlebars.h>
 #import "hoedown_html_patch.h"
-#import "NSJSONSerialization+File.h"
+#import "MacDown-Swift.h"
 #import "NSObject+HTMLTabularize.h"
 #import "NSString+Lookup.h"
 #import "MPUtilities.h"

@@ -16,7 +16,7 @@
 #import "MPAutosaving.h"
 #import "NSColor+HTML.h"
 #import "NSDocumentController+Document.h"
-#import "NSPasteboard+Types.h"
+#import "MacDown-Swift.h"
 #import "NSString+Lookup.h"
 #import "NSTextView+Autocomplete.h"
 #import "DOMNode+Text.h"

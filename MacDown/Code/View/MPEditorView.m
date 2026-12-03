@@ -7,7 +7,7 @@
 //
 
 #import "MPEditorView.h"
-#import "NSString+LineOffsets.h"
+#import "MacDown-Swift.h"
 
 
 NS_INLINE BOOL MPAreRectsEqual(NSRect r1, NSRect r2)

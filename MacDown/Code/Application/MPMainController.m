@@ -20,7 +20,7 @@
 #import "MPHtmlPreferencesViewController.h"
 #import "MPTerminalPreferencesViewController.h"
 #import "MPDocument.h"
-#import "NSString+LineOffsets.h"
+#import "MacDown-Swift.h"
 #import "MPEditorView.h"
 
 
