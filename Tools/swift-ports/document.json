@@ -29,5 +29,15 @@
   ],
   "tests": [
     "MacDownTests/MPSwiftPortDocumentTests.m"
+  ],
+  "notes": [
+    "MPDocument: -printDocumentWithSettings:... built an NSInvocation from +[NSMethodSignature methodSignatureForSelector:] (a class method, so it raises) and then overwrote its target/selector arguments. NSInvocation is unavailable in Swift; the Swift version forwards to the delegate as NSDocument documents. The app never passes a delegate (NSDocument -printDocument: and the PDF export pass nil), so that branch was dead.",
+    "MPDocument: category WebView (Shortcut) overrode -[WebView enclosingScrollView]; a Swift extension cannot override, so MPDocument.previewScrollView returns the same value and is used at the call sites.",
+    "MPDocument: category MPPreferences (Hoedown) (extensionFlags/rendererFlags) and NSURL (Convert) are Swift extensions in MPDocument.swift. HOEDOWN_HTML_USE_TASK_LIST etc. are static vars in hoedown_html_patch.h that Swift 6 refuses to reference, so their values are repeated there.",
+    "MPDocument: MPAutosaving conformance dropped (its -autosaveName method clashes with the autosaveName property in Swift; nothing uses the protocol).",
+    "MPDocument: preference-backed MPRendererDelegate methods are nonisolated because MPRenderer calls them from its background parse queue; -userDefaultsDidChange: hops to the main thread when posted from another thread (the original ran on that thread).",
+    "MPDocument: readFromData failing UTF-8 decoding now throws NSFileReadUnknownError (the original returned NO without an error).",
+    "Suspected bug, kept: -setupEditor: calls -brightnessComponent on the editor background colour; with no editor theme set the colour is the generic-gray clearColor, which raises on macOS 26 (host app aborts at launch with editorStyleName unset).",
+    "MPDocument+FileTypeSupport.{h,m} are not in the Xcode project (dead code) and still import MPDocument.h / use the old private renderer property."
   ]
 }
