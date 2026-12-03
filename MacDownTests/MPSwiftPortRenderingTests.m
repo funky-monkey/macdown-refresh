@@ -16,7 +16,7 @@
 #import <CommonCrypto/CommonDigest.h>
 #import "document.h"
 #import "html.h"
-#import "MPRenderer.h"
+#import "MacDown-Swift.h"
 #import "MPSwiftPortRenderingGolden.h"
 
 
