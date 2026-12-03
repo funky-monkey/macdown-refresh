@@ -10,11 +10,11 @@ import AppKit
 import WebKit
 
 private let kOpenFailAlertInformative = NSLocalizedString(
-    "Please check the path of your link is correct. Turn on \u{201C}Automatically create link targets\u{201D} If you want MacDown to create nonexistent link targets for you.",
+    "Please check the path of your link is correct. Turn on \u{201C}Automatically create link targets\u{201D} If you want MacDown Refresh to create nonexistent link targets for you.",
     comment: "preview navigation error information")
 
 private let kAutoCreateFailAlertInformative = NSLocalizedString(
-    "MacDown can\u{2019}t create a file for the clicked link because the current file is not saved anywhere yet. Save the current file somewhere to enable this feature.",
+    "MacDown Refresh can\u{2019}t create a file for the clicked link because the current file is not saved anywhere yet. Save the current file somewhere to enable this feature.",
     comment: "preview navigation error information")
 
 extension MPDocument {
