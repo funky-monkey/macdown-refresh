@@ -94,6 +94,9 @@ class MPMainController: NSObject, NSApplicationDelegate {
             suspensionBehavior: .deliverImmediately)
         openPendingPipedContent()
         openPendingFiles()
+
+        installAppearanceMenu()
+        applyAppAppearance()
     }
 
     @objc func handoffNotificationReceived(_ notification: Notification) {
@@ -209,6 +212,50 @@ class MPMainController: NSObject, NSApplicationDelegate {
         treat()
     }
 
+    // MARK: - View > Appearance
+
+    /// Adds View > Appearance (Match Theme, Light, Dark, System). The View menu is found by its
+    /// "Show Toolbar" item, so this works whatever language the menus are in.
+    private func installAppearanceMenu() {
+        guard let mainMenu = NSApp.mainMenu else { return }
+        let viewMenu = mainMenu.items.compactMap(\.submenu).first { menu in
+            menu.items.contains { $0.action == Selector(("toggleToolbar:")) }
+        }
+        guard let viewMenu else { return }
+
+        let title = NSLocalizedString("Appearance", comment: "View menu submenu.")
+        let submenu = NSMenu(title: title)
+        for mode in MPWindowAppearance.allCases {
+            let item = NSMenuItem(title: mode.menuTitle, action: #selector(changeWindowAppearance(_:)), keyEquivalent: "")
+            item.target = self
+            item.representedObject = mode.rawValue
+            submenu.addItem(item)
+        }
+        let parent = NSMenuItem(title: title, action: nil, keyEquivalent: "")
+        parent.submenu = submenu
+        viewMenu.addItem(.separator())
+        viewMenu.addItem(parent)
+    }
+
+    @objc func changeWindowAppearance(_ sender: NSMenuItem) {
+        guard let mode = sender.representedObject as? String else { return }
+        preferences.windowAppearance = mode
+        applyAppAppearance()
+        // Open windows re-apply it (and, in match mode, take the theme colour).
+        NotificationCenter.default.post(
+            name: NSNotification.Name(MPDidRequestEditorSetupNotification), object: self,
+            userInfo: [MPDidRequestEditorSetupNotificationKeyName: "windowAppearance"])
+    }
+
+    /// The app's own menus follow forced light/dark at once. In match mode each window decides from its
+    /// theme when it sets up, so nothing is forced before a document exists.
+    private func applyAppAppearance() {
+        let mode = MPWindowAppearance.current
+        if mode != .match {
+            NSApp.appearance = mode.appearance(themeIsLight: true)
+        }
+    }
+
     // MARK: - Private
 
     private func copyFiles() {
@@ -288,5 +335,16 @@ class MPMainController: NSObject, NSApplicationDelegate {
     @objc private func showFirstLaunchTips() {
         showHelp(nil)
         showContributing(nil)
+    }
+}
+
+
+extension MPMainController: NSMenuItemValidation {
+    /// Puts the check mark on the current View > Appearance mode.
+    func validateMenuItem(_ item: NSMenuItem) -> Bool {
+        if item.action == #selector(changeWindowAppearance(_:)) {
+            item.state = (item.representedObject as? String) == MPWindowAppearance.current.rawValue ? .on : .off
+        }
+        return true
     }
 }

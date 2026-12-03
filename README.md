@@ -9,6 +9,7 @@ A modernized continuation of [MacDown](https://github.com/MacDownApp/macdown), t
 - Nearly the whole app is now Swift 6 (mixed with Objective-C); the behaviour is pinned by tests (see `docs/swift-migration.md`)
 - The `macdown` command-line tool is rewritten in Swift and opens files even when the app is not frontmost
 - 10 new editor themes with matching preview styles: Sand, Sepia, Teal and Xmas
+- View > Appearance: **Match Theme** (title bar and toolbar take the theme's colour, light/dark follows the theme), **Light**, **Dark** or **System**
 - The preview now follows the editor theme (new default "Match editor theme" in Preferences → Rendering). Themes without a stylesheet of their own get one generated from the theme's colours
 - Fixed a crash when no editor theme is applied
 - The preview's over-scroll area now uses the preview theme's background instead of white

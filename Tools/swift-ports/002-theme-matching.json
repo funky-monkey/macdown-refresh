@@ -1,6 +1,1 @@
-{
-  "ported": [
-    { "swift": "MacDown/Code/Preferences/MPPreviewStyle.swift", "removes": [] }
-  ],
-  "tests": [ "MacDownTests/MPPreviewStyleTests.m" ]
-}
+{ "ported": [ { "swift": "MacDown/Code/Preferences/MPPreviewStyle.swift", "removes": [] }, { "swift": "MacDown/Code/Preferences/MPWindowAppearance.swift", "removes": [] } ], "tests": [ "MacDownTests/MPPreviewStyleTests.m" ] }

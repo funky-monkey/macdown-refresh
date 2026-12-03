@@ -88,6 +88,8 @@ class MPPreferences: PAPreferences {
     @NSManaged var editorSyncScrolling: Bool
     @NSManaged var editorSmartHome: Bool
     @NSManaged var editorStyleName: String?
+    /// A `MPWindowAppearance` raw value: match (default), light, dark or system.
+    @NSManaged var windowAppearance: String?
     @NSManaged var editorHorizontalInset: CGFloat
     @NSManaged var editorVerticalInset: CGFloat
     @NSManaged var editorLineSpacing: CGFloat

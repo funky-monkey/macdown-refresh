@@ -49,8 +49,38 @@ extension MPDocument {
         }
     }
 
+    /// Applies the window appearance mode (View > Appearance): light/dark for the window and the app's
+    /// menus, and, in "match" mode, the theme's colour for the title bar and toolbar.
+    func applyWindowAppearance() {
+        guard let window = windowForSheet else { return }
+        let mode = MPWindowAppearance.current
+
+        // Behaviour fix: with no theme applied the background is NSColor.clear, a gray-space colour
+        // on which `brightnessComponent` raises. Read it in sRGB, and treat a missing or transparent
+        // background like a light one.
+        let background = editor.backgroundColor.usingColorSpace(.sRGB)
+        let hasBackground = background != nil && background!.alphaComponent > 0
+        let themeIsLight = !hasBackground || background!.brightnessComponent > 0.5
+
+        let appearance = mode.appearance(themeIsLight: themeIsLight)
+        window.appearance = appearance
+        NSApp.appearance = appearance   // the app's menus and panels
+
+        if mode.tintsWindow && hasBackground {
+            window.titlebarAppearsTransparent = true
+            window.backgroundColor = background!
+        } else {
+            window.titlebarAppearsTransparent = false
+            window.backgroundColor = NSColor.windowBackgroundColor
+        }
+    }
+
     func setupEditor(_ changedKey: String?) {
         highlighter?.deactivate()
+
+        if changedKey == "windowAppearance" {
+            applyWindowAppearance()
+        }
 
         if changedKey == nil || changedKey == "extensionFootnotes" {
             var extensions = pmh_EXT_NOTES.rawValue
@@ -98,19 +128,7 @@ extension MPDocument {
             editorContainer.layer = layer
             editor.updateLineHighlightColor()
 
-            if #available(macOS 10.14, *) {
-                // Behaviour fix: with no theme applied the background is NSColor.clear, a gray-space
-                // colour on which `brightnessComponent` raises. Read it in sRGB, and treat a missing
-                // or transparent background like a light one (system appearance).
-                let background = editor.backgroundColor.usingColorSpace(.sRGB)
-                if background == nil || background!.alphaComponent == 0 || background!.brightnessComponent > 0.5 {
-                    // Users with light background coheres to system default
-                    windowForSheet?.appearance = nil
-                } else {
-                    // Users with dark background gets automatic dark mode
-                    windowForSheet?.appearance = NSAppearance(named: .darkAqua)
-                }
-            }
+            applyWindowAppearance()
         }
 
         if changedKey == "editorBaseFontInfo" {
