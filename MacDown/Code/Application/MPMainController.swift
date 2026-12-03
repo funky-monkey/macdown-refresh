@@ -152,7 +152,7 @@ class MPMainController: NSObject, NSApplicationDelegate {
 
     private var preferencesWindowController: NSWindowController {
         if _preferencesWindowController == nil {
-            let vcs: [Any] = [
+            let vcs: [NSViewController] = [
                 MPGeneralPreferencesViewController(),
                 MPMarkdownPreferencesViewController(),
                 MPEditorPreferencesViewController(),

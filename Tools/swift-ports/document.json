@@ -1,7 +1,33 @@
 {
   "ported": [
-    { "swift": "MacDown/Code/Application/MPMainController.swift",
-      "removes": [ "MacDown/Code/Application/MPMainController.h", "MacDown/Code/Application/MPMainController.m" ] }
+    {
+      "swift": "MacDown/Code/Application/MPMainController.swift",
+      "removes": [
+        "MacDown/Code/Application/MPMainController.h",
+        "MacDown/Code/Application/MPMainController.m"
+      ]
+    },
+    {
+      "swift": "MacDown/Code/Document/MPDocument.swift",
+      "removes": [
+        "MacDown/Code/Document/MPDocument.h",
+        "MacDown/Code/Document/MPDocument.m"
+      ]
+    },
+    {
+      "swift": "MacDown/Code/Document/MPDocument+Delegates.swift",
+      "removes": []
+    },
+    {
+      "swift": "MacDown/Code/Document/MPDocument+Actions.swift",
+      "removes": []
+    },
+    {
+      "swift": "MacDown/Code/Document/MPDocument+Editor.swift",
+      "removes": []
+    }
   ],
-  "tests": []
+  "tests": [
+    "MacDownTests/MPSwiftPortDocumentTests.m"
+  ]
 }
