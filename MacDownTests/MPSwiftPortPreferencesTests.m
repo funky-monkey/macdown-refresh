@@ -13,14 +13,6 @@
 #import <PAPreferences/PAPreferences.h>
 #import "MacDown-Swift.h"
 #if __has_include("MPPreferences.h")
-#import "MPPreferences.h"
-#import "MPPreferencesViewController.h"
-#import "MPEditorPreferencesViewController.h"
-#import "MPGeneralPreferencesViewController.h"
-#import "MPMarkdownPreferencesViewController.h"
-#import "MPHtmlPreferencesViewController.h"
-#import "MPTerminalPreferencesViewController.h"
-#import "MPExportPanelAccessoryViewController.h"
 #endif
 #import <MASPreferences/MASPreferencesViewController.h>
 #import "NSUserDefaults+Suite.h"
@@ -286,6 +278,79 @@
     [defaults setObject:savedFiles forKey:@"filesToOpenOnNextLaunch" inSuiteNamed:suite];
     [defaults setObject:savedPiped forKey:@"pipedContentFileToOpenOnNextLaunch"
            inSuiteNamed:suite];
+}
+
+- (void)testInitOnFreshInstallLoadsDefaultsAndPostsNotification
+{
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    NSArray *defaultedKeys = @[@"extensionIntraEmphasis", @"extensionTables",
+        @"extensionFencedCode", @"extensionFootnotes", @"editorBaseFontInfo",
+        @"editorStyleName", @"editorHorizontalInset", @"editorVerticalInset",
+        @"editorLineSpacing", @"editorSyncScrolling", @"htmlStyleName",
+        @"htmlDefaultDirectoryUrl", @"editorMaximumWidth",
+        @"editorAutoIncrementNumberedLists", @"editorInsertPrefixInBlock",
+        @"htmlDetectFrontMatter", @"htmlTemplateName", @"firstVersionInstalled",
+        @"latestVersionInstalled"];
+    NSString *version = [NSBundle mainBundle].infoDictionary[@"CFBundleVersion"];
+
+    // Existing installation: only the always-applied defaults, version bookkeeping.
+    // (Open documents rebuild their editor on these keys: never leave them absent.)
+    NSSet *editorKeys = [NSSet setWithObjects:@"editorBaseFontInfo", @"editorStyleName",
+                         @"editorLineSpacing", @"editorHorizontalInset", @"editorVerticalInset", nil];
+    for (NSString *k in defaultedKeys)
+        if (![editorKeys containsObject:k]) [defaults removeObjectForKey:k];
+    [defaults setObject:@"0.0.1" forKey:@"firstVersionInstalled"];
+    [defaults setObject:@"Tomorrow+" forKey:@"editorStyleName"];
+    [defaults setObject:@{@"name": @"Menlo-Regular", @"size": @9} forKey:@"editorBaseFontInfo"];
+    [defaults setDouble:7 forKey:@"editorLineSpacing"];
+    [defaults setDouble:4 forKey:@"editorHorizontalInset"];
+    [defaults setDouble:5 forKey:@"editorVerticalInset"];
+    MPPreferences *existing = [[MPPreferences alloc] init];
+    XCTAssertEqualObjects(existing.firstVersionInstalled, @"0.0.1");
+    XCTAssertEqualObjects(existing.latestVersionInstalled, version);
+    XCTAssertEqual(existing.editorMaximumWidth, 1000.0);
+    XCTAssertTrue(existing.editorAutoIncrementNumberedLists);
+    XCTAssertTrue(existing.editorInsertPrefixInBlock);
+    XCTAssertTrue(existing.htmlDetectFrontMatter);
+    XCTAssertEqualObjects(existing.htmlTemplateName, @"Default");
+    XCTAssertFalse(existing.extensionTables);          // fresh-install default not applied
+    XCTAssertNil(existing.htmlStyleName);
+    XCTAssertEqual(existing.editorLineSpacing, 7.0);
+    XCTAssertEqual(existing.editorHorizontalInset, 4.0);
+    XCTAssertEqualObjects(existing.editorBaseFontInfo[@"size"], @9);
+
+    // Fresh installation.
+    [defaults removeObjectForKey:@"firstVersionInstalled"];
+    for (NSString *k in @[@"editorMaximumWidth", @"htmlTemplateName"])
+        [defaults removeObjectForKey:k];
+    XCTestExpectation *posted = [self expectationWithDescription:@"fresh install"];
+    __block id sender = nil;
+    id token = [[NSNotificationCenter defaultCenter]
+        addObserverForName:MPDidDetectFreshInstallationNotification object:nil
+        queue:nil usingBlock:^(NSNotification *n) { sender = n.object; [posted fulfill]; }];
+    MPPreferences *fresh = [[MPPreferences alloc] init];
+    XCTAssertEqualObjects(fresh.firstVersionInstalled, version);
+    XCTAssertEqualObjects(fresh.latestVersionInstalled, version);
+    XCTAssertTrue(fresh.extensionIntraEmphasis);
+    XCTAssertTrue(fresh.extensionTables);
+    XCTAssertTrue(fresh.extensionFencedCode);
+    XCTAssertTrue(fresh.extensionFootnotes);
+    XCTAssertFalse(fresh.extensionAutolink);
+    XCTAssertEqualObjects(fresh.editorBaseFontInfo,
+                          (@{@"name": @"Menlo-Regular", @"size": @14.0}));
+    XCTAssertEqualObjects(fresh.editorStyleName, @"Tomorrow+");
+    XCTAssertEqual(fresh.editorHorizontalInset, 15.0);
+    XCTAssertEqual(fresh.editorVerticalInset, 30.0);
+    XCTAssertEqual(fresh.editorLineSpacing, 3.0);
+    XCTAssertTrue(fresh.editorSyncScrolling);
+    XCTAssertEqualObjects(fresh.htmlStyleName, @"GitHub2");
+    XCTAssertEqualObjects(fresh.htmlDefaultDirectoryUrl,
+                          [NSURL fileURLWithPath:NSHomeDirectory() isDirectory:YES]);
+    XCTAssertEqual(fresh.editorMaximumWidth, 1000.0);
+    XCTAssertEqualObjects(fresh.htmlTemplateName, @"Default");
+    [self waitForExpectationsWithTimeout:2 handler:nil];
+    [[NSNotificationCenter defaultCenter] removeObserver:token];
+    XCTAssertTrue(sender == fresh);
 }
 
 - (void)testNamesAndSingleton
