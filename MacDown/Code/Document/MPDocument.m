@@ -14,7 +14,6 @@
 #import "HGMarkdownHighlighter.h"
 #import "MPUtilities.h"
 #import "MPAutosaving.h"
-#import "NSColor+HTML.h"
 #import "NSDocumentController+Document.h"
 #import "MacDown-Swift.h"
 #import "NSString+Lookup.h"
