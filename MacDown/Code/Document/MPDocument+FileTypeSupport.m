@@ -1,5 +1,5 @@
 #import "MPDocument+FileTypeSupport.h"
-#import "MPFileType.h"
+#import "MacDown-Swift.h"
 #import "MPRMarkdownRenderer.h"
 #import "MPLaTeXRenderer.h"
 #import "MPRenderer.h"

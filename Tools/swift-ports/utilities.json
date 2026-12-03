@@ -1,0 +1,89 @@
+{
+  "ported": [
+    {
+      "swift": "MacDown/Code/Extension/NSString+Lookup.swift",
+      "removes": [
+        "MacDown/Code/Extension/NSString+Lookup.h",
+        "MacDown/Code/Extension/NSString+Lookup.m"
+      ]
+    },
+    {
+      "swift": "MacDown/Code/Utility/MPUtilities.swift",
+      "removes": [
+        "MacDown/Code/Utility/MPUtilities.m"
+      ]
+    },
+    {
+      "swift": "MacDown/Code/Document/MPAsset.swift",
+      "removes": [
+        "MacDown/Code/Document/MPAsset.m"
+      ]
+    },
+    {
+      "swift": "MacDown/Code/Utilities/MPFileType.swift",
+      "removes": [
+        "MacDown/Code/Utilities/MPFileType.h",
+        "MacDown/Code/Utilities/MPFileType.m"
+      ]
+    },
+    {
+      "swift": "MacDown/Code/Utility/MPHomebrewSubprocessController.swift",
+      "removes": [
+        "MacDown/Code/Utility/MPHomebrewSubprocessController.m"
+      ]
+    },
+    {
+      "swift": "MacDown/Code/Utility/MPMathJaxListener.swift",
+      "removes": [
+        "MacDown/Code/Utility/MPMathJaxListener.h",
+        "MacDown/Code/Utility/MPMathJaxListener.m"
+      ]
+    },
+    {
+      "swift": "MacDown/Code/Extension/NSUserDefaults+Suite.swift",
+      "removes": [
+        "MacDown/Code/Extension/NSUserDefaults+Suite.h",
+        "MacDown/Code/Extension/NSUserDefaults+Suite.m"
+      ]
+    },
+    {
+      "swift": "MacDown/Code/Extension/NSDocumentController+Document.swift",
+      "removes": [
+        "MacDown/Code/Extension/NSDocumentController+Document.h",
+        "MacDown/Code/Extension/NSDocumentController+Document.m"
+      ]
+    },
+    {
+      "swift": "MacDown/Code/Utility/MPPlugIn.swift",
+      "removes": [
+        "MacDown/Code/Utility/MPPlugIn.h",
+        "MacDown/Code/Utility/MPPlugIn.m"
+      ]
+    },
+    {
+      "swift": "MacDown/Code/Application/MPPlugInController.swift",
+      "removes": [
+        "MacDown/Code/Application/MPPlugInController.h",
+        "MacDown/Code/Application/MPPlugInController.m"
+      ]
+    }
+  ],
+  "tests": [
+    "MacDownTests/MPSwiftPortUtilitiesTests.m"
+  ],
+  "notes": {
+    "left_in_objective_c": {
+      "MacDown/Code/Extension/DOMNode+Text.{h,m}": "A DOMNode category returning the C struct DOMNodeTextCount. Exported from Swift, MacDown-Swift.h needs DOMNode and the struct; the MacDownTests target has CLANG_ENABLE_MODULES=NO, so every test file importing MacDown-Swift.h failed to compile. Kept Objective-C; pinned by MPSwiftPortUtilitiesTests.",
+      "MacDown/Code/Document/MPDocument+FileTypeSupport.{h,m}": "Not part of any target (not in project.pbxproj) and does not compile (MPDocument has no renderer property). Left untouched except its import of the removed MPFileType.h."
+    },
+    "kept_headers": "MPUtilities.h, MPAsset.h, MPHomebrewSubprocessController.h stay as slim headers: MPUtilities.h holds the C prototypes of the @_cdecl functions and the constants (Swift cannot export extern constants or C functions to a header); MPAsset.h holds the constants and imports MacDown-Swift.h; MPHomebrewSubprocessController.h holds the C function prototype and imports MacDown-Swift.h.",
+    "suspected_bugs_preserved": [
+      "MPGetObjectFromJavaScript sizes its UTF-8 buffer by the UTF-16 length, so JSON containing non-ASCII characters is truncated and the result is nil.",
+      "MPGetObjectFromJavaScript crashed on variables that have no JSON form (undefined, functions); the port returns nil.",
+      "MPStylePathForName/MPThemePathForName crash on an empty name (as before).",
+      "MPFileTypeHelper compared the lowercased extension with @\"Rmd\", which cannot match; dropped as dead.",
+      "MPMathJaxListener exposes the ivar _callbacks (nil until first use) via KVC; kept as getter named _callbacks.",
+      "MPHomebrewSubprocessController launches the relative path \"brew\", which always fails, so the completion handler gets nil synchronously (the object is also released before output could arrive)."
+    ]
+  }
+}

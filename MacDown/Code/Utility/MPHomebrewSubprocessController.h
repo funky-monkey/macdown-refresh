@@ -2,19 +2,11 @@
 //  MPHomebrewSubprocessController.h
 //  MacDown
 //
-//  Created by Tzu-ping Chung on 18/2.
-//  Copyright © 2017 Tzu-ping Chung . All rights reserved.
+//  The class is implemented in Swift (MPHomebrewSubprocessController.swift); this header
+//  remains for the C function, which Swift exports with @_cdecl, and re-exports the class.
 //
 
 #import <Foundation/Foundation.h>
-
-
-@interface MPHomebrewSubprocessController : NSObject
-
-- (instancetype)initWithArguments:(NSArray *)args;
-- (void)runWithCompletionHandler:(void(^)(NSString *))handler;
-
-@end
-
+#import "MacDown-Swift.h"
 
 void MPDetectHomebrewPrefixWithCompletionhandler(void(^handler)(NSString *));

@@ -7,7 +7,7 @@
 //
 
 #import <XCTest/XCTest.h>
-#import "NSString+Lookup.h"
+#import "MacDown-Swift.h"
 
 @interface MPStringLookupTests : XCTestCase
 @end

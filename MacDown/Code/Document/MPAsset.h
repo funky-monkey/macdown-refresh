@@ -5,38 +5,13 @@
 //  Created by Tzu-ping Chung  on 29/6.
 //  Copyright (c) 2014 Tzu-ping Chung . All rights reserved.
 //
+//  The classes and MPAssetOption are implemented in Swift (MPAsset.swift); this header
+//  re-exports them, and holds the constants (Swift cannot export extern constants).
+//
 
 #import <Foundation/Foundation.h>
+#import "MacDown-Swift.h"
 
-
-typedef NS_ENUM(NSInteger, MPAssetOption)
-{
-    MPAssetNone,
-    MPAssetEmbedded,
-    MPAssetFullLink,
-};
-
-extern NSString * const kMPCSSType;
-extern NSString * const kMPJavaScriptType;
-extern NSString * const kMPMathJaxConfigType;
-
-
-@interface MPAsset : NSObject
-+ (instancetype)assetWithURL:(NSURL *)url andType:(NSString *)typeName;
-- (instancetype)initWithURL:(NSURL *)url andType:(NSString *)typeName;
-- (NSString *)htmlForOption:(MPAssetOption)option;
-@end
-
-
-@interface MPStyleSheet : MPAsset
-+ (instancetype)CSSWithURL:(NSURL *)url;
-@end
-
-
-@interface MPScript : MPAsset
-+ (instancetype)javaScriptWithURL:(NSURL *)url;
-@end
-
-
-@interface MPEmbeddedScript : MPScript
-@end
+static NSString * const kMPCSSType = @"text/css";
+static NSString * const kMPJavaScriptType = @"text/javascript";
+static NSString * const kMPMathJaxConfigType = @"text/x-mathjax-config";
