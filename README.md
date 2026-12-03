@@ -4,6 +4,10 @@ A modernized continuation of [MacDown](https://github.com/MacDownApp/macdown), t
 
 **MacDown Refresh is a fork**, maintained by [Sidney de Koning (@funky-monkey)](https://github.com/funky-monkey). MacDown was created by [Tzu-ping Chung (@uranusjr)](https://github.com/uranusjr) and built by many contributors; the full history is kept here. See [CREDITS.md](CREDITS.md) for the original authors and a thank-you to everyone whose pull requests were merged.
 
+## Unreleased
+
+- When the file of an open document is changed by another app, MacDown Refresh asks what to do instead of reloading silently: **Keep old version**, **Update to new**, or **Show diff**, which compares both versions and lets you take or refuse every change on its own
+
 ## What's new in 1.0.4
 
 - Nearly the whole app is now Swift 6 (mixed with Objective-C); the behaviour is pinned by tests (see `docs/swift-migration.md`)

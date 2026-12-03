@@ -210,6 +210,11 @@ class MPDocument: NSDocument, NSSplitViewDelegate, NSTextViewDelegate,
     // Store file content in initializer until nib is loaded.
     var loadedString: String?
 
+    // External changes (see MPDocument+ExternalChanges.swift).
+    var externalChangeCheckScheduled = false
+    var externalChangePromptActive = false
+    var diffSheet: MPDiffSheet?
+
     // MARK: - Accessor
 
     // nonisolated: MPRenderer reads the preference-backed renderer delegate methods below on its

@@ -1,0 +1,8 @@
+{
+  "ported": [
+    { "swift": "MacDown/Code/Document/MPTextDiff.swift", "removes": [] },
+    { "swift": "MacDown/Code/Document/MPDocument+ExternalChanges.swift", "removes": [] },
+    { "swift": "MacDown/Code/View/MPDiffSheet.swift", "removes": [] }
+  ],
+  "tests": [ "MacDownTests/MPTextDiffTests.m" ]
+}
