@@ -7,7 +7,7 @@
 //
 
 #import <XCTest/XCTest.h>
-#import "NSObject+HTMLTabularize.h"
+#import "MacDown-Swift.h"
 
 
 @interface MPHTMLTabularizeTests : XCTestCase

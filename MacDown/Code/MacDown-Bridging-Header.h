@@ -5,3 +5,5 @@
 //  here only when a Swift file uses that Objective-C API.
 //
 
+#import <HBHandlebars/HBHandlebars.h>
+#import <M13OrderedDictionary/M13OrderedDictionary.h>

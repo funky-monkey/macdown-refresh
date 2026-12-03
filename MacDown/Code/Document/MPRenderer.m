@@ -13,7 +13,7 @@
 #import <HBHandlebars/HBHandlebars.h>
 #import "hoedown_html_patch.h"
 #import "MacDown-Swift.h"
-#import "NSObject+HTMLTabularize.h"
+#import "MacDown-Swift.h"
 #import "NSString+Lookup.h"
 #import "MPUtilities.h"
 #import "MPAsset.h"

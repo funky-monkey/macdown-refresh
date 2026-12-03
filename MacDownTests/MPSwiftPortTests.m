@@ -8,6 +8,7 @@
 //
 
 #import <XCTest/XCTest.h>
+#import <M13OrderedDictionary/M13OrderedDictionary.h>
 #import "MacDown-Swift.h"
 
 @interface MPSwiftPortTests : XCTestCase
@@ -74,6 +75,52 @@
         XCTAssertEqualObjects(actual, cases[input], @"%@", input);
     }
     XCTAssertNil([NSColor colorWithHTMLName:nil]);
+}
+
+#pragma mark - NSObject+HTMLTabularize
+
+- (void)testHTMLTable
+{
+    M13MutableOrderedDictionary *ordered = [M13MutableOrderedDictionary orderedDictionary];
+    [ordered addObject:@"one" pairedWithKey:@"a"];
+    [ordered addObject:@"<two>" pairedWithKey:@"b"];
+    [ordered addObject:@[@3] pairedWithKey:@"c"];
+
+    NSDictionary<NSString *, NSObject *> *inputs = @{
+        @"null": [NSNull null],
+        @"escape": @"<b>&\"x\"'</b>",
+        @"number": @-7,
+        @"emptyarray": @[],
+        @"emptydict": @{},
+        @"array-escape": @[@"<i>", @"a&b"],
+        @"nested-array": @[@[@1, @2], @[@"x"]],
+        @"dict-single": @{@"k": @"v"},
+        @"dict-null": @{@"k": [NSNull null]},
+        @"dict-nested": @{@"outer": @{@"inner": @"v"}},
+        @"ordered": ordered,
+        @"date-ish": [NSURL URLWithString:@"http://x.com/a?b=1&c=2"],
+    };
+    // Expected output of the original Objective-C implementation.
+    NSDictionary<NSString *, NSString *> *expected = @{
+        @"null": @"",
+        @"escape": @"&lt;b&gt;&amp;&quot;x&quot;&apos;&lt;/b&gt;",
+        @"number": @"-7",
+        @"emptyarray": @"<table><tbody><tr></tr></tbody></table>",
+        @"emptydict": @"<table><thead><tr></tr></thead><tbody><tr></tr></tbody></table>",
+        @"array-escape": @"<table><tbody><tr><td>&lt;i&gt;</td><td>a&amp;b</td></tr></tbody></table>",
+        @"nested-array": @"<table><tbody><tr><td><table><tbody><tr><td>1</td><td>2</td></tr></tbody></table></td><td><table><tbody><tr><td>x</td></tr></tbody></table></td></tr></tbody></table>",
+        @"dict-single": @"<table><thead><tr><th>k</th></tr></thead><tbody><tr><td>v</td></tr></tbody></table>",
+        @"dict-null": @"<table><thead><tr><th>k</th></tr></thead><tbody><tr><td></td></tr></tbody></table>",
+        @"dict-nested": @"<table><thead><tr><th>outer</th></tr></thead><tbody><tr><td><table><thead><tr><th>inner</th></tr></thead><tbody><tr><td>v</td></tr></tbody></table></td></tr></tbody></table>",
+        @"ordered": @"<table><thead><tr><th>a</th><th>b</th><th>c</th></tr></thead><tbody><tr><td>one</td><td>&lt;two&gt;</td><td><table><tbody><tr><td>3</td></tr></tbody></table></td></tr></tbody></table>",
+        @"date-ish": @"http://x.com/a?b=1&amp;c=2",
+    };
+    XCTAssertEqual(inputs.count, expected.count);
+    for (NSString *name in inputs)
+        XCTAssertEqualObjects([inputs[name] HTMLTable], expected[name], @"%@", name);
+
+    NSArray *keys = [[NSObject class] performSelector:NSSelectorFromString(@"validKeysForHandlebars")];
+    XCTAssertEqualObjects(keys, @[@"HTMLTable"]);
 }
 
 #pragma mark - NSString+LineOffsets
