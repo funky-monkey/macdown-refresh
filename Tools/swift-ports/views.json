@@ -1,0 +1,48 @@
+{
+  "ported": [
+    {
+      "swift": "MacDown/Code/Extension/NSTextView+Autocomplete.swift",
+      "removes": [
+        "MacDown/Code/Extension/NSTextView+Autocomplete.h",
+        "MacDown/Code/Extension/NSTextView+Autocomplete.m"
+      ]
+    },
+    {
+      "swift": "MacDown/Code/View/MPDocumentSplitView.swift",
+      "removes": [
+        "MacDown/Code/View/MPDocumentSplitView.h",
+        "MacDown/Code/View/MPDocumentSplitView.m"
+      ]
+    },
+    {
+      "swift": "MacDown/Code/View/MPEditorView.swift",
+      "removes": [
+        "MacDown/Code/View/MPEditorView.h",
+        "MacDown/Code/View/MPEditorView.m"
+      ]
+    },
+    {
+      "swift": "MacDown/Code/Extension/MPEditorView+LineHightlight.swift",
+      "removes": [
+        "MacDown/Code/Extension/MPEditorView+LineHightlight.h",
+        "MacDown/Code/Extension/MPEditorView+LineHightlight.m"
+      ]
+    },
+    {
+      "swift": "MacDown/Code/Application/MPToolbarController.swift",
+      "removes": [
+        "MacDown/Code/Application/MPToolbarController.h",
+        "MacDown/Code/Application/MPToolbarController.m"
+      ]
+    }
+  ],
+  "tests": [
+    "MacDownTests/MPSwiftPortViewsTests.m"
+  ],
+  "notes": [
+    "NSTextView+Autocomplete: suspected bugs kept as-is. toggleBlockWithPattern: on multi-line text with the caret/selection at or past the second line can raise NSRangeException (unsigned selection underflow) when un-toggling, e.g. text '* b\\n* c' selection {4,0} with pattern '^[\\\\*\\\\+-] \\\\S' prefix '- '. completeNextListItem: deletes the whole text before the caret on an empty list item (replaceRange is computed but unused). An invalid regex pattern in toggleBlockWithPattern behaves as 'every line matches' (nil regex in the original).",
+    "MPEditorView: @synchronized(self) around scrollsPastEnd/contentRect dropped; the class is @MainActor.",
+    "MPEditorView drawing: -drawViewBackgroundInRect: is overridden as drawBackground(in:) (Swift name of the same selector); verified by a test that the method differs from NSTextView's.",
+    "MPToolbarController: the group action invoked document's method via methodForSelector: with only self; now document.perform(action) (sender nil)."
+  ]
+}
