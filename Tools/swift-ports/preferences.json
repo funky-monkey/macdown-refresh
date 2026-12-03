@@ -1,0 +1,22 @@
+{
+  "ported": [
+    { "swift": "MacDown/Code/Preferences/MPPreferences.swift",
+      "removes": ["MacDown/Code/Preferences/MPPreferences.h", "MacDown/Code/Preferences/MPPreferences.m"] },
+    { "swift": "MacDown/Code/Preferences/MPPreferencesViewController.swift",
+      "removes": ["MacDown/Code/Preferences/MPPreferencesViewController.h", "MacDown/Code/Preferences/MPPreferencesViewController.m"] },
+    { "swift": "MacDown/Code/Preferences/MPGeneralPreferencesViewController.swift",
+      "removes": ["MacDown/Code/Preferences/MPGeneralPreferencesViewController.h", "MacDown/Code/Preferences/MPGeneralPreferencesViewController.m"] },
+    { "swift": "MacDown/Code/Preferences/MPMarkdownPreferencesViewController.swift",
+      "removes": ["MacDown/Code/Preferences/MPMarkdownPreferencesViewController.h", "MacDown/Code/Preferences/MPMarkdownPreferencesViewController.m"] },
+    { "swift": "MacDown/Code/Preferences/MPEditorPreferencesViewController.swift",
+      "removes": ["MacDown/Code/Preferences/MPEditorPreferencesViewController.h", "MacDown/Code/Preferences/MPEditorPreferencesViewController.m"] },
+    { "swift": "MacDown/Code/Preferences/MPHtmlPreferencesViewController.swift",
+      "removes": ["MacDown/Code/Preferences/MPHtmlPreferencesViewController.h", "MacDown/Code/Preferences/MPHtmlPreferencesViewController.m"] },
+    { "swift": "MacDown/Code/Preferences/MPTerminalPreferencesViewController.swift",
+      "removes": ["MacDown/Code/Preferences/MPTerminalPreferencesViewController.h", "MacDown/Code/Preferences/MPTerminalPreferencesViewController.m"] },
+    { "swift": "MacDown/Code/Application/MPExportPanelAccessoryViewController.swift",
+      "removes": ["MacDown/Code/Application/MPExportPanelAccessoryViewController.h", "MacDown/Code/Application/MPExportPanelAccessoryViewController.m"] }
+  ],
+  "tests": [ "MacDownTests/MPSwiftPortPreferencesTests.m" ],
+  "notes": "MPPreferences uses @NSManaged properties (PAPreferences resolves them at runtime like @dynamic). The extern notification constants moved to Preferences/MPPreferencesConstants.h (header-only static constants, imported through Bridging/Preferences.h)."
+}
