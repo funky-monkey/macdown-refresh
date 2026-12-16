@@ -73,7 +73,8 @@ class MPMainController: NSObject, NSApplicationDelegate {
     private var _preferencesWindowController: NSWindowController?
 
     /// Files that were open when the app was last quit; they are opened again on the next launch.
-    private static let openDocumentsKey = "MPOpenDocumentPaths"
+    private static let openDocumentsKey = "MPOpenDocuments"
+    private var sessionRestored = false
 
     @objc var preferences: MPPreferences {
         return MPPreferences.sharedInstance()
@@ -86,6 +87,14 @@ class MPMainController: NSObject, NSApplicationDelegate {
             forEventClass: AEEventClass(kInternetEventClass),
             andEventID: AEEventID(kAEGetURL))
 
+        // Quit from the Dock, a script or the system arrives as an Apple event, and AppKit closes the
+        // documents before it terminates. Take the snapshot of the session first.
+        NSAppleEventManager.shared().setEventHandler(
+            self,
+            andSelector: #selector(quitAppleEvent(_:withReplyEvent:)),
+            forEventClass: AEEventClass(kCoreEventClass),
+            andEventID: AEEventID(kAEQuitApplication))
+
         // The command-line tool (macdown) writes pending files to the preferences
         // suite and posts this notification, so they open even when the app is not
         // (or cannot become) the active app. Also pick up anything written before
@@ -97,9 +106,17 @@ class MPMainController: NSObject, NSApplicationDelegate {
             suspensionBehavior: .deliverImmediately)
         openPendingPipedContent()
         openPendingFiles()
+        // A normal launch restored the session in applicationShouldOpenUntitledFile; when the app was
+        // started to open a file, bring back the rest of the last session next to it.
+        restoreOpenDocuments()
 
         installAppearanceMenu()
         applyAppAppearance()
+    }
+
+    @objc(quitAppleEvent:withReplyEvent:)
+    func quitAppleEvent(_ event: NSAppleEventDescriptor, withReplyEvent reply: NSAppleEventDescriptor) {
+        NSApp.terminate(nil)
     }
 
     @objc func handoffNotificationReceived(_ notification: Notification) {
@@ -202,11 +219,6 @@ class MPMainController: NSObject, NSApplicationDelegate {
 
     // MARK: - NSApplicationDelegate
 
-    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
-        rememberOpenDocuments()
-        return .terminateNow
-    }
-
     func applicationShouldOpenUntitledFile(_ sender: NSApplication) -> Bool {
         if (preferences.filesToOpen?.count ?? 0) != 0 || preferences.pipedContentFileToOpen != nil {
             return false
@@ -304,22 +316,48 @@ class MPMainController: NSObject, NSApplicationDelegate {
         }
     }
 
-    private func rememberOpenDocuments() {
+    /// Remembers what is open: the path of every saved document and the draft of every untitled one,
+    /// so quitting never loses anything. Untitled documents are marked clean so quitting does not ask.
+    @discardableResult
+    func rememberOpenDocuments() -> [NSDocument] {
         // The help and contribute pages live in the temporary directory; they are not worth reopening.
         let temporary = FileManager.default.temporaryDirectory.resolvingSymlinksInPath().path
-        let paths = NSDocumentController.shared.documents.compactMap { $0.fileURL?.path }
-            .filter { !URL(fileURLWithPath: $0).resolvingSymlinksInPath().path.hasPrefix(temporary) }
-        UserDefaults.standard.set(paths, forKey: Self.openDocumentsKey)
+        var entries: [[String: String]] = []
+        var cleared: [NSDocument] = []
+        for document in NSDocumentController.shared.documents {
+            if let url = document.fileURL {
+                if !url.resolvingSymlinksInPath().path.hasPrefix(temporary) { entries.append(["path": url.path]) }
+            } else if let document = document as? MPDocument, MPDraftStore.save(document), let name = document.draftName {
+                entries.append(["draft": name])
+                document.updateChangeCount(.changeCleared)
+                cleared.append(document)
+            }
+        }
+        UserDefaults.standard.set(entries, forKey: Self.openDocumentsKey)
+        return cleared
     }
 
-    /// Opens the files of the previous session, unless the app was started to open something else.
+    /// Opens what was open when the app was last quit. Returns whether anything was opened.
+    @discardableResult
     private func restoreOpenDocuments() -> Bool {
-        let paths = (UserDefaults.standard.stringArray(forKey: Self.openDocumentsKey) ?? [])
-            .filter { FileManager.default.fileExists(atPath: $0) }
-        for path in paths {
-            NSDocumentController.shared.openDocument(withContentsOf: URL(fileURLWithPath: path), display: true) { _, _, _ in }
+        guard !sessionRestored else { return false }
+        sessionRestored = true
+        let c = NSDocumentController.shared
+        var opened = false
+        let entries = UserDefaults.standard.array(forKey: Self.openDocumentsKey) as? [[String: String]] ?? []
+        for entry in entries {
+            if let path = entry["path"], FileManager.default.fileExists(atPath: path) {
+                c.openDocument(withContentsOf: URL(fileURLWithPath: path), display: true) { _, _, _ in }
+                opened = true
+            } else if let name = entry["draft"], let text = MPDraftStore.text(named: name),
+                      let document = try? c.openUntitledDocumentAndDisplay(true) as? MPDocument {
+                document.markdown = text
+                document.draftName = name
+                document.updateChangeCount(.changeDone)
+                opened = true
+            }
         }
-        return !paths.isEmpty
+        return opened
     }
 
     private func openPendingFiles() {
@@ -379,5 +417,56 @@ extension MPMainController: NSMenuItemValidation {
             item.state = (item.representedObject as? String) == MPWindowAppearance.current.rawValue ? .on : .off
         }
         return true
+    }
+}
+
+/// The text of untitled documents, kept in Application Support. Drafts are only ever written, never
+/// deleted by the app, so nothing typed in an untitled document is lost.
+enum MPDraftStore {
+    private static var directory: URL {
+        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        return base.appendingPathComponent(Bundle.main.bundleIdentifier ?? "MacDown Refresh").appendingPathComponent("Drafts")
+    }
+
+    /// Writes the text of an untitled document to its draft file. False when there was nothing to keep.
+    @MainActor
+    static func save(_ document: MPDocument) -> Bool {
+        guard document.fileURL == nil, let text = document.markdown, !text.isEmpty else { return false }
+        if document.draftName == nil {
+            let stamp = ISO8601DateFormatter().string(from: Date()).replacingOccurrences(of: ":", with: "-")
+            document.draftName = "draft-\(stamp)-\(UUID().uuidString.prefix(6)).md"
+        }
+        let manager = FileManager.default
+        try? manager.createDirectory(at: directory, withIntermediateDirectories: true)
+        return (try? text.write(to: directory.appendingPathComponent(document.draftName!), atomically: true, encoding: .utf8)) != nil
+    }
+
+    static func text(named name: String) -> String? {
+        try? String(contentsOf: directory.appendingPathComponent(name), encoding: .utf8)
+    }
+}
+
+/// Quitting asks about unsaved documents before the app delegate hears about it, so the session is
+/// remembered here first. Untitled documents are kept in the session, so they do not need that question.
+@objc(MPApplication)
+final class MPApplication: NSApplication {
+    override func terminate(_ sender: Any?) {
+        let kept = (delegate as? MPMainController)?.rememberOpenDocuments() ?? []
+        super.terminate(sender)
+        // Only reached when quitting was cancelled (another document asked and the user said no).
+        kept.forEach { $0.updateChangeCount(.changeDone) }
+    }
+
+    /// Quit from the Dock, a script or the system closes the documents (through the scripting `quit`
+    /// command) before it terminates, so the session has to be taken here as well.
+    @objc(handleQuitScriptCommand:)
+    func handleQuitScriptCommand(_ command: NSScriptCommand) {
+        let kept = (delegate as? MPMainController)?.rememberOpenDocuments() ?? []
+        let selector = NSSelectorFromString("handleQuitScriptCommand:")
+        if let method = class_getInstanceMethod(NSApplication.self, selector) {
+            typealias Quit = @convention(c) (AnyObject, Selector, NSScriptCommand) -> Void
+            unsafeBitCast(method_getImplementation(method), to: Quit.self)(self, selector, command)
+        }
+        kept.forEach { $0.updateChangeCount(.changeDone) }
     }
 }

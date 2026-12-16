@@ -166,6 +166,8 @@ class MPDocument: NSDocument, NSSplitViewDelegate, NSTextViewDelegate,
     /// Paper mode (distraction-free writing in full screen): whether it is on, and whether it hid the
     /// preview pane, so that leaving full screen can bring it back.
     var paperModeActive = false
+    /// File name of this untitled document's draft in the drafts folder (see `MPDraftStore`).
+    var draftName: String?
     var paperModeHidPreview = false
     var manualRender = false
     var copying = false
@@ -378,6 +380,13 @@ class MPDocument: NSDocument, NSSplitViewDelegate, NSTextViewDelegate,
             renderer.parseAndRenderNow()
             highlighter.parseAndHighlightNow()
         }
+    }
+
+    /// An untitled document is never lost: closing it keeps its text as a draft instead of asking to save.
+    override func canClose(withDelegate delegate: Any, shouldClose shouldCloseSelector: Selector?,
+                           contextInfo: UnsafeMutableRawPointer?) {
+        if MPDraftStore.save(self) { updateChangeCount(.changeCleared) }
+        super.canClose(withDelegate: delegate, shouldClose: shouldCloseSelector, contextInfo: contextInfo)
     }
 
     override func close() {

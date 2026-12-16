@@ -4,6 +4,10 @@ A modernized continuation of [MacDown](https://github.com/MacDownApp/macdown), t
 
 **MacDown Refresh is a fork**, maintained by [Sidney de Koning (@funky-monkey)](https://github.com/funky-monkey). MacDown was created by [Tzu-ping Chung (@uranusjr)](https://github.com/uranusjr) and built by many contributors; the full history is kept here. See [CREDITS.md](CREDITS.md) for the original authors and a thank-you to everyone whose pull requests were merged.
 
+## Unreleased
+
+- The documents that were open when you quit open again on the next launch. Untitled documents are kept as drafts (in `~/Library/Application Support/nl.funky-monkey.macdown-refresh/Drafts`) and closing or quitting no longer asks to save them; the app never deletes a draft
+
 ## What's new in 1.0.6
 
 - **Distraction-free writing:** in full screen the preview hides and the text sits on a sheet of paper in the middle of the window, with optional dashed page-break lines. Both can be switched off in Preferences > Editor. View > Distraction-Free Writing (Shift-Command-D) toggles it in any window
