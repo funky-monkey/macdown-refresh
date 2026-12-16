@@ -72,6 +72,9 @@ class MPMainController: NSObject, NSApplicationDelegate {
 
     private var _preferencesWindowController: NSWindowController?
 
+    /// Files that were open when the app was last quit; they are opened again on the next launch.
+    private static let openDocumentsKey = "MPOpenDocumentPaths"
+
     @objc var preferences: MPPreferences {
         return MPPreferences.sharedInstance()
     }
@@ -199,10 +202,17 @@ class MPMainController: NSObject, NSApplicationDelegate {
 
     // MARK: - NSApplicationDelegate
 
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        rememberOpenDocuments()
+        return .terminateNow
+    }
+
     func applicationShouldOpenUntitledFile(_ sender: NSApplication) -> Bool {
         if (preferences.filesToOpen?.count ?? 0) != 0 || preferences.pipedContentFileToOpen != nil {
             return false
         }
+        // AppKit asks this at launch when nothing else was opened: bring back the last session.
+        if restoreOpenDocuments() { return false }
         return !preferences.supressesUntitledDocumentOnLaunch
     }
 
@@ -292,6 +302,24 @@ class MPMainController: NSObject, NSApplicationDelegate {
                 }
             }
         }
+    }
+
+    private func rememberOpenDocuments() {
+        // The help and contribute pages live in the temporary directory; they are not worth reopening.
+        let temporary = FileManager.default.temporaryDirectory.resolvingSymlinksInPath().path
+        let paths = NSDocumentController.shared.documents.compactMap { $0.fileURL?.path }
+            .filter { !URL(fileURLWithPath: $0).resolvingSymlinksInPath().path.hasPrefix(temporary) }
+        UserDefaults.standard.set(paths, forKey: Self.openDocumentsKey)
+    }
+
+    /// Opens the files of the previous session, unless the app was started to open something else.
+    private func restoreOpenDocuments() -> Bool {
+        let paths = (UserDefaults.standard.stringArray(forKey: Self.openDocumentsKey) ?? [])
+            .filter { FileManager.default.fileExists(atPath: $0) }
+        for path in paths {
+            NSDocumentController.shared.openDocument(withContentsOf: URL(fileURLWithPath: path), display: true) { _, _, _ in }
+        }
+        return !paths.isEmpty
     }
 
     private func openPendingFiles() {
