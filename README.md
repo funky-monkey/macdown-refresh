@@ -6,7 +6,7 @@ A modernized continuation of [MacDown](https://github.com/MacDownApp/macdown), t
 
 ## Unreleased
 
-- The documents that were open when you quit open again on the next launch. Untitled documents are kept as drafts (in `~/Library/Application Support/nl.funky-monkey.macdown-refresh/Drafts`) and closing or quitting no longer asks to save them; the app never deletes a draft
+- The documents that were open when you quit open again on the next launch. Untitled documents are kept as drafts (in `~/Library/Application Support/nl.funky-monkey.macdown-refresh/Drafts`) and closing or quitting no longer asks to save them; drafts are also saved about a second after you stop typing, so a crash or power loss does not lose them, and the app never deletes a draft
 
 ## What's new in 1.0.6
 

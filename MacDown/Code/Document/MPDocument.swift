@@ -168,6 +168,7 @@ class MPDocument: NSDocument, NSSplitViewDelegate, NSTextViewDelegate,
     var paperModeActive = false
     /// File name of this untitled document's draft in the drafts folder (see `MPDraftStore`).
     var draftName: String?
+    var draftSaveItem: DispatchWorkItem?
     var paperModeHidPreview = false
     var manualRender = false
     var copying = false
@@ -416,6 +417,7 @@ class MPDocument: NSDocument, NSSplitViewDelegate, NSTextViewDelegate,
         }
 
         super.close()
+        (NSApp.delegate as? MPMainController)?.snapshotSession()
     }
 
     override class var autosavesInPlace: Bool {
@@ -485,6 +487,7 @@ class MPDocument: NSDocument, NSSplitViewDelegate, NSTextViewDelegate,
         // Ensure the file is registered for the system "Open Recent" menu.
         let controller = NSDocumentController.shared
         controller.mp_noteNewRecentDocumentURL(fileURL)
+        DispatchQueue.main.async { (NSApp.delegate as? MPMainController)?.snapshotSession() }
     }
 
     override func prepareSavePanel(_ savePanel: NSSavePanel) -> Bool {

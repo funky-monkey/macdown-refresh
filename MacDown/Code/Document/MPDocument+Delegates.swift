@@ -408,6 +408,7 @@ extension MPDocument {
         if needsHtml {
             renderer?.parseAndRenderLater()
         }
+        MPDraftStore.scheduleSave(self)
     }
 
     // NSUserDefaultsDidChangeNotification is posted on whichever thread changed a default, and

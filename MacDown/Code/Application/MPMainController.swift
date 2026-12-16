@@ -316,25 +316,43 @@ class MPMainController: NSObject, NSApplicationDelegate {
         }
     }
 
-    /// Remembers what is open: the path of every saved document and the draft of every untitled one,
-    /// so quitting never loses anything. Untitled documents are marked clean so quitting does not ask.
-    @discardableResult
-    func rememberOpenDocuments() -> [NSDocument] {
+    /// Set while the app is quitting: the documents then close one by one, which must not shrink the session.
+    private var sessionFrozen = false
+
+    /// Writes down what is open: the path of every saved document and the draft of every untitled one.
+    /// Called while working too, so a crash or power loss still leaves a session to come back to.
+    func snapshotSession() {
+        guard !sessionFrozen else { return }
         // The help and contribute pages live in the temporary directory; they are not worth reopening.
         let temporary = FileManager.default.temporaryDirectory.resolvingSymlinksInPath().path
         var entries: [[String: String]] = []
-        var cleared: [NSDocument] = []
         for document in NSDocumentController.shared.documents {
             if let url = document.fileURL {
                 if !url.resolvingSymlinksInPath().path.hasPrefix(temporary) { entries.append(["path": url.path]) }
-            } else if let document = document as? MPDocument, MPDraftStore.save(document), let name = document.draftName {
+            } else if let document = document as? MPDocument, let name = document.draftName {
                 entries.append(["draft": name])
-                document.updateChangeCount(.changeCleared)
-                cleared.append(document)
             }
         }
         UserDefaults.standard.set(entries, forKey: Self.openDocumentsKey)
+    }
+
+    /// Takes the final snapshot when quitting: untitled documents are saved as drafts and marked clean,
+    /// so quitting does not ask. Returns those documents, in case the quit is cancelled.
+    func rememberOpenDocuments() -> [NSDocument] {
+        var cleared: [NSDocument] = []
+        for case let document as MPDocument in NSDocumentController.shared.documents where MPDraftStore.save(document) {
+            document.updateChangeCount(.changeCleared)
+            cleared.append(document)
+        }
+        snapshotSession()
+        sessionFrozen = true
         return cleared
+    }
+
+    /// The quit was cancelled: the session follows the documents again.
+    func quitWasCancelled() {
+        sessionFrozen = false
+        snapshotSession()
     }
 
     /// Opens what was open when the app was last quit. Returns whether anything was opened.
@@ -441,6 +459,21 @@ enum MPDraftStore {
         return (try? text.write(to: directory.appendingPathComponent(document.draftName!), atomically: true, encoding: .utf8)) != nil
     }
 
+    /// Saves the draft a moment after the last keystroke, so a crash loses at most a second or two.
+    @MainActor
+    static func scheduleSave(_ document: MPDocument) {
+        guard document.fileURL == nil else { return }
+        document.draftSaveItem?.cancel()
+        let item = DispatchWorkItem { [weak document] in
+            MainActor.assumeIsolated {
+                guard let document, MPDraftStore.save(document) else { return }
+                (NSApp.delegate as? MPMainController)?.snapshotSession()
+            }
+        }
+        document.draftSaveItem = item
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: item)
+    }
+
     static func text(named name: String) -> String? {
         try? String(contentsOf: directory.appendingPathComponent(name), encoding: .utf8)
     }
@@ -455,6 +488,7 @@ final class MPApplication: NSApplication {
         super.terminate(sender)
         // Only reached when quitting was cancelled (another document asked and the user said no).
         kept.forEach { $0.updateChangeCount(.changeDone) }
+        (delegate as? MPMainController)?.quitWasCancelled()
     }
 
     /// Quit from the Dock, a script or the system closes the documents (through the scripting `quit`
@@ -468,5 +502,6 @@ final class MPApplication: NSApplication {
             unsafeBitCast(method_getImplementation(method), to: Quit.self)(self, selector, command)
         }
         kept.forEach { $0.updateChangeCount(.changeDone) }
+        (delegate as? MPMainController)?.quitWasCancelled()
     }
 }
