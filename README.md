@@ -4,7 +4,7 @@ A modernized continuation of [MacDown](https://github.com/MacDownApp/macdown), t
 
 **MacDown Refresh is a fork**, maintained by [Sidney de Koning (@funky-monkey)](https://github.com/funky-monkey). MacDown was created by [Tzu-ping Chung (@uranusjr)](https://github.com/uranusjr) and built by many contributors; the full history is kept here. See [CREDITS.md](CREDITS.md) for the original authors and a thank-you to everyone whose pull requests were merged.
 
-## Unreleased
+## What's new in 1.0.7
 
 - The documents that were open when you quit open again on the next launch. Untitled documents are kept as drafts (in `~/Library/Application Support/nl.funky-monkey.macdown-refresh/Drafts`) and closing or quitting no longer asks to save them; drafts are also saved about a second after you stop typing, so a crash or power loss does not lose them, and the app never deletes a draft
 
